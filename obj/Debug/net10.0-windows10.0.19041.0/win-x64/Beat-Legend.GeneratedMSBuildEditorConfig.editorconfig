@@ -86,6 +86,26 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/AccueilPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.AccueilPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\AccueilPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\AccueilPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/CollectionPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.CollectionPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\CollectionPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\CollectionPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/ConnexionPageVue.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ConnexionPageVue.xaml
@@ -96,11 +116,51 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangeChoixPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangeChoixPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\EchangeChoixPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\EchangeChoixPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangeFinalPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangeFinalPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\EchangeFinalPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\EchangeFinalPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\EchangePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\EchangePage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/InscriptionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.InscriptionPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\InscriptionPage.xaml
 build_metadata.AdditionalFiles.RelativePath = Vues\InscriptionPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/ProfilPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ProfilPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\ProfilPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\ProfilPage.xaml
 build_metadata.AdditionalFiles.Inflator = SourceGen
 build_metadata.AdditionalFiles.NoWarn = 
 build_metadata.AdditionalFiles.EnableDiagnostics = 

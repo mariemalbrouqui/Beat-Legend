@@ -14,7 +14,7 @@
 
     <ShellContent
         Title="Accueil"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        ContentTemplate="{DataTemplate vues:AccueilPage}"
+        Route="AccueilPage" />
 
 </Shell>

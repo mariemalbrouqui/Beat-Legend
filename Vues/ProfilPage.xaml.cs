@@ -1,0 +1,42 @@
+using Beat_Legend.VuesModeles;
+
+namespace Beat_Legend.Vues;
+
+public partial class ProfilPage : ContentPage
+{
+	public ProfilPage()
+	{
+		InitializeComponent();
+        BindingContext = new ProfilVuesModeles();
+    }
+
+    private async void Accueil_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AccueilPage));
+    }
+
+    private async void Echange_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(EchangePage));
+    }
+
+    private async void MenuButton_Clicked(object sender, EventArgs e)
+    {
+        MenuOverlay.IsVisible = true;
+    }
+
+    private async void CloseMenu_Clicked(object sender, EventArgs e)
+    {
+        MenuOverlay.IsVisible = false;
+    }
+
+    private async void Collection_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CollectionPage));
+    }
+
+    private void Profil_Clicked(object sender, EventArgs e)
+    {
+        Shell.Current.GoToAsync(nameof(ProfilPage));
+    }
+}

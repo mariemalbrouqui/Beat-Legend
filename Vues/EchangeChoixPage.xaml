@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage
+    x:Class="Beat_Legend.Vues.EchangeChoixPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="40,1,*,44">
+
+        <!-- EN-TÊTE -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="25,*,Auto"
+              Padding="8,0"
+              BackgroundColor="White">
+
+            <Button Grid.Column="0"
+                    Text="☰"
+                    FontSize="16"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    VerticalOptions="Center"/>
+
+            <Label Grid.Column="1"
+                   Text="Beat Legend"
+                   FontSize="10"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Grid.Column="2"
+                                   Spacing="3"
+                                   VerticalOptions="Center">
+
+                <Label Text="🎤"
+                       FontSize="12"
+                       TextColor="Black"
+                       VerticalOptions="Center"/>
+
+                <Label Text="1,000,000"
+                       FontSize="9"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+        </Grid>
+
+        <BoxView Grid.Row="1"
+                 HeightRequest="1"
+                 BackgroundColor="#888888"/>
+
+        <!-- CONTENU PRINCIPAL -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*,Auto"
+              Padding="0">
+
+            <!-- TITRE -->
+            <Label Grid.Row="0"
+                   Text="Échange"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   Margin="12,7,0,7"/>
+
+            <!-- VITRINE CENTRÉE -->
+            <Grid Grid.Row="1"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="Center">
+
+                <Border WidthRequest="260"
+                        HeightRequest="410"
+                        MaximumWidthRequest="320"
+                        BackgroundColor="#D9D9D9"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 6"
+                        Padding="12"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                    <Grid RowDefinitions="Auto,Auto,*"
+                          RowSpacing="5">
+
+                        <!-- TITRE DE LA VITRINE -->
+                        <Label Grid.Row="0"
+                               Text="Vitrine de (pseudo)"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+
+                        <!-- INSTRUCTIONS -->
+                        <Label Grid.Row="1"
+                               Text="Sélectionnez la carte que&#10;vous souhaitez échanger :"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               LineBreakMode="WordWrap"/>
+
+                        <!-- SÉLECTION DES CARTES -->
+                        <Grid Grid.Row="2"
+                              ColumnDefinitions="*,*"
+                              RowDefinitions="*,*,*"
+                              ColumnSpacing="22"
+                              RowSpacing="12"
+                              Padding="10,8,10,0">
+
+                            <!-- CARTE 1 -->
+                            <Border Grid.Row="0"
+                                    Grid.Column="0"
+                                    WidthRequest="62"
+                                    HeightRequest="76"
+                                    BackgroundColor="#555555"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 3"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            <!-- CARTE 2 -->
+                            <Border Grid.Row="0"
+                                    Grid.Column="1"
+                                    WidthRequest="62"
+                                    HeightRequest="76"
+                                    BackgroundColor="#555555"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 3"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            <!-- CARTE 3 SÉLECTIONNÉE -->
+                            <Grid Grid.Row="1"
+                                  Grid.Column="0"
+                                  WidthRequest="62"
+                                  HeightRequest="76"
+                                  HorizontalOptions="Center"
+                                  VerticalOptions="Center">
+
+                                <Border BackgroundColor="#555555"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 3"/>
+
+                                
+
+                            </Grid>
+
+                            <!-- CARTE 4 -->
+                            <Border Grid.Row="1"
+                                    Grid.Column="1"
+                                    WidthRequest="62"
+                                    HeightRequest="76"
+                                    BackgroundColor="#555555"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 3"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            <!-- CARTE 5 -->
+                            <Border Grid.Row="2"
+                                    Grid.Column="0"
+                                    WidthRequest="62"
+                                    HeightRequest="76"
+                                    BackgroundColor="#555555"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 3"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                            <!-- CARTE 6 -->
+                            <Border Grid.Row="2"
+                                    Grid.Column="1"
+                                    WidthRequest="62"
+                                    HeightRequest="76"
+                                    BackgroundColor="#555555"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 3"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- CONFIRMER EN BAS À DROITE -->
+            <Button Grid.Row="2"
+                    Text="Confirmer"
+                    FontSize="9"
+                    HeightRequest="28"
+                    WidthRequest="85"
+                    Padding="5,0"
+                    CornerRadius="2"
+                    BackgroundColor="#D9D9D9"
+                    TextColor="#333333"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Margin="0,0,8,4"
+                    Clicked="Confirmer_Clicked"/>
+
+        </Grid>
+
+        <!-- NAVIGATION EN BAS -->
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*,*,*"
+              BackgroundColor="White">
+
+            <BoxView Grid.ColumnSpan="5"
+                     HeightRequest="1"
+                     BackgroundColor="#888888"
+                     VerticalOptions="Start"/>
+
+            <!-- COLLECTION -->
+            <Button Grid.Column="0"
+                    Text="Collection"
+                    FontSize="7"
+                    Padding="0"
+                    TextColor="Black"
+                    BackgroundColor="White"
+                    BorderWidth="0"/>
+
+            <!-- ÉCHANGE -->
+            <Button Grid.Column="1"
+                    Text="Échange"
+                    FontSize="7"
+                    Padding="0"
+                    TextColor="Black"
+                    BackgroundColor="#B8C2F0"
+                    BorderWidth="0"/>
+
+            <!-- VINYLE -->
+            <Button Grid.Column="2"
+                    x:Name="AccueilButton"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Button.ImageSource>
+                    <FileImageSource File="vinyl.png"/>
+                </Button.ImageSource>
+
+            </Button>
+
+            <!-- ENCHÈRE -->
+            <Button Grid.Column="3"
+                    Text="Boutique"
+                    FontSize="7"
+                    Padding="0"
+                    TextColor="Black"
+                    BackgroundColor="White"
+                    BorderWidth="0"/>
+
+            <!-- Profil -->
+            <Button Grid.Column="4"
+                    Text="Profil"
+                    FontSize="7"
+                    Padding="0"
+                    TextColor="Black"
+                    BackgroundColor="White"
+                    BorderWidth="0"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
