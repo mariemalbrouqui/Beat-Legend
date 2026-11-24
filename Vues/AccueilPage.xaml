@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Beat_Legend.Vues.AccueilPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="64,66,*,48">
+
+        <!-- ========================= -->
+        <!-- HEADER -->
+        <!-- ========================= -->
+        <Grid Grid.Row="0"
+              Padding="15,0"
+              BackgroundColor="White"
+              ColumnDefinitions="45,*,Auto"
+              VerticalOptions="Center">
+
+            <!-- Menu Button -->
+            <Button Grid.Column="0"
+            Text="☰"
+            FontSize="28"
+            BackgroundColor="Transparent"
+            TextColor="#222"
+            BorderWidth="0"
+            Padding="0"
+            Clicked="MenuButton_Clicked"/>
+
+            <!-- Titre -->
+            <Label Grid.Column="1"
+                   Text="Beat Legend"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#111"
+                   VerticalOptions="Center"/>
+
+            <!-- Solde -->
+            <HorizontalStackLayout Grid.Column="2"
+                                   Spacing="5"
+                                   VerticalOptions="Center">
+
+                <Label Text="🎤"
+                       FontSize="21"
+                       TextColor="#222"/>
+
+                <Label Text="1,000,000"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#222"/>
+            </HorizontalStackLayout>
+
+            <!-- Ligne basse -->
+            <BoxView Grid.ColumnSpan="3"
+                     HeightRequest="1"
+                     BackgroundColor="#DDDDDD"
+                     VerticalOptions="End"/>
+        </Grid>
+
+
+        <!-- ========================= -->
+        <!-- ARTISTE / ENCHERE -->
+        <!-- ========================= -->
+        <Grid Grid.Row="1"
+              Padding="15,5"
+              ColumnDefinitions="60,*,Auto"
+              BackgroundColor="White">
+
+            <!-- Image -->
+            <Border Grid.Column="0"
+                    WidthRequest="42"
+                    HeightRequest="55"
+                    BackgroundColor="#D9D9D9"
+                    StrokeThickness="0"
+                    VerticalOptions="Center">
+
+                <Label Text="Carte mise&#10;aux enchère"
+                       FontSize="7"
+                       TextColor="#555"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
+            </Border>
+
+            <!-- Informations artiste -->
+            <VerticalStackLayout Grid.Column="1"
+                                 Margin="15,0,0,0"
+                                 VerticalOptions="Center">
+
+                <Label Text="Nom de l'artiste"
+                       FontSize="10"
+                       TextColor="#222"/>
+
+                <Label Text="Rareté"
+                       FontSize="10"
+                       TextColor="#222"/>
+
+                <Label Text="A retrouvé au enchère dans : 21:32"
+                       FontSize="9"
+                       TextColor="#D71920"
+                       HorizontalOptions="End"
+                       Margin="0,7,0,0"/>
+            </VerticalStackLayout>
+
+            <BoxView Grid.ColumnSpan="3"
+                     HeightRequest="1"
+                     BackgroundColor="#DDDDDD"
+                     VerticalOptions="End"/>
+        </Grid>
+
+
+        <!-- ========================= -->
+        <!-- CONTENU -->
+        <!-- ========================= -->
+        <Grid Grid.Row="2"
+              BackgroundColor="White">
+
+            <!-- Carte Booster -->
+            <Border
+                WidthRequest="202"
+                HeightRequest="290"
+                BackgroundColor="#D3D3D3"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 4"
+                VerticalOptions="Center"
+                HorizontalOptions="Center">
+
+                <Label Text="Booster"
+                       FontSize="16"
+                       TextColor="#111"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+
+
+            <!-- Petit avatar -->
+            <VerticalStackLayout
+                HorizontalOptions="Start"
+                VerticalOptions="End"
+                Margin="70,0,0,68"
+                Spacing="0">
+
+            </VerticalStackLayout>
+
+
+            <!-- Notification -->
+            <Border
+                WidthRequest="40"
+                HeightRequest="40"
+                BackgroundColor="#EEEEEE"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,12,18">
+
+                <Grid>
+                    <Label Text="🔔"
+                           FontSize="20"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                </Grid>
+            </Border>
+
+
+
+
+        </Grid>
+
+
+        <!-- ========================= -->
+        <!-- NAVIGATION BAS -->
+        <!-- ========================= -->
+        <Grid Grid.Row="3"
+      BackgroundColor="White"
+      ColumnDefinitions="*,*,*,*,*">
+
+            <!-- Ligne supérieure -->
+            <BoxView Grid.ColumnSpan="5"
+             HeightRequest="1"
+             BackgroundColor="#999999"
+             VerticalOptions="Start"/>
+
+
+            <!-- ========================= -->
+            <!-- COLLECTION -->
+            <!-- ========================= -->
+            <Button Grid.Column="0"
+            Text="Collection"
+            FontSize="9"
+            TextColor="#222222"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            Padding="0"
+            Clicked="Collection_Clicked"/>
+
+
+            <!-- ========================= -->
+            <!-- ÉCHANGE -->
+            <!-- ========================= -->
+            <Button Grid.Column="1"
+            Text="Échange"
+            FontSize="9"
+            TextColor="#222222"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            Padding="0"
+            Clicked="Echange_Clicked"/>
+
+
+            <!-- ========================= -->
+            <!-- ACCUEIL / VINYLE -->
+            <!-- ========================= -->
+            <Grid Grid.Column="2">
+
+                <Button
+            x:Name="AccueilButton"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            Padding="0"
+            Clicked="Accueil_Clicked"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+                    <Button.ImageSource>
+                        <FileImageSource File="vinyl.png"/>
+                    </Button.ImageSource>
+
+                </Button>
+
+            </Grid>
+
+
+            <!-- ========================= -->
+            <!-- Boutique -->
+            <!-- ========================= -->
+            <Button Grid.Column="3"
+            Text="Boutique"
+            FontSize="9"
+            TextColor="#222222"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            Padding="0"
+            />
+            <!--Clicked="Boutique_Clicked"-->
+
+
+            <!-- ========================= -->
+            <!-- Profil -->
+            <!-- ========================= -->
+            <Button Grid.Column="4"
+                Text="Profil"
+                FontSize="9"
+                Padding="0"
+                TextColor="Black"
+                BackgroundColor="White"
+                BorderWidth="0"
+                Clicked="Profil_Clicked"/>
+
+
+            <!-- Séparateurs -->
+            <BoxView Grid.Column="0"
+             WidthRequest="1"
+             BackgroundColor="#999999"
+             HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="1"
+             WidthRequest="1"
+             BackgroundColor="#999999"
+             HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="3"
+             WidthRequest="1"
+             BackgroundColor="#999999"
+             HorizontalOptions="Start"/>
+
+            <BoxView Grid.Column="4"
+             WidthRequest="1"
+             BackgroundColor="#999999"
+             HorizontalOptions="Start"/>
+
+        </Grid>
+
+        <!-- ========================= -->
+        <!-- MENU DÉROULANT -->
+        <!-- ========================= -->
+        <Grid x:Name="MenuOverlay"
+          Grid.RowSpan="4"
+          IsVisible="False"
+          ZIndex="100"
+          BackgroundColor="Transparent">
+
+            <!-- Zone permettant de fermer le menu -->
+            <BoxView
+            BackgroundColor="#00000000"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer
+                    Tapped="CloseMenu_Clicked"
+                />
+                </BoxView.GestureRecognizers>
+
+            </BoxView>
+
+
+            <!-- Menu -->
+            <Border
+            WidthRequest="190"
+            HeightRequest="250"
+            BackgroundColor="#D3D3D3"
+            StrokeThickness="0"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="8,5,0,0">
+
+                <ScrollView>
+
+                    <VerticalStackLayout
+            Padding="10"
+            Spacing="0">
+
+                        <!-- Trois lignes -->
+                        <Button Text="☰" 
+                                FontSize="32"
+                                BackgroundColor="Transparent"
+                                TextColor="#222"
+                                BorderWidth="0"
+                                Padding="0"
+                                HeightRequest="45"
+                                HorizontalOptions="Start"
+                                Clicked="CloseMenu_Clicked"
+                                />
+
+                        <!-- Mode d'emploi -->
+                        <Button Text="Mode d'emploi" 
+                                FontSize="20"
+                                TextColor="#111"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                HorizontalOptions="Start"
+                                Padding="0"
+                                HeightRequest="50"
+                                />
+                        <!--Clicked="ModeEmploi_Clicked"-->
+
+                        <!-- Paramètre -->
+                        <Button Text="Paramètre" 
+                                FontSize="20"
+                                TextColor="#111"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                HorizontalOptions="Start"
+                                Padding="0"
+                                HeightRequest="50"
+                                />
+                        <!--Clicked="Parametre_Clicked"-->
+
+                        <!-- Déconnexion -->
+                        <Button Text="Déconnexion" 
+                                FontSize="20"
+                                TextColor="#C62828"
+                                BackgroundColor="Transparent"
+                                BorderWidth="0"
+                                HorizontalOptions="Start"
+                                Padding="0"
+                                HeightRequest="50"
+                                />
+                        <!--Clicked="Deconnexion_Clicked"-->
+
+                        <!-- D'autres options si besoin -->
+
+                    </VerticalStackLayout>
+
+                </ScrollView>
+
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
+

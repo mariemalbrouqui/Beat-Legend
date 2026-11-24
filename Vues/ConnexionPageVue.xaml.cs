@@ -9,4 +9,9 @@ public partial class ConnexionPage : ContentPage
         InitializeComponent();
         BindingContext = new ConnexionVueModeles();   // relie la Vue au VueModèle
     }
+
+    private async void Accueil_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AccueilPage));
+    }
 }

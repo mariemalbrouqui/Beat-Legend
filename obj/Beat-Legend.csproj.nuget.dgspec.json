@@ -1,24 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend\\Beat-Legend.csproj": {}
+    "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend\\Beat-Legend.csproj": {
+    "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend\\Beat-Legend.csproj",
+        "projectUniqueName": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
         "projectName": "Beat-Legend",
-        "projectPath": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend\\Beat-Legend.csproj",
-        "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend\\obj\\",
+        "projectPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
+        "packagesPath": "C:\\Users\\mmalb\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\mmalb\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -47,7 +47,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0-windows10.0.19041.0": {
@@ -85,7 +85,7 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.Windows.SDK.NET.Ref",
-              "version": "[10.0.19041.57, 10.0.19041.57]"
+              "version": "[10.0.19041.87, 10.0.19041.87]"
             }
           ],
           "frameworkReferences": {
@@ -96,7 +96,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
