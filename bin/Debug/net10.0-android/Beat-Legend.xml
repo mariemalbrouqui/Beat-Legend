@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Beat-Legend</name>
+    </assembly>
+    <members>
+        <member name="T:Beat_Legend.VuesModeles.ConnexionVueModeles">
+            <inheritdoc/>
+        </member>
+        <member name="F:Beat_Legend.VuesModeles.ConnexionVueModeles.seConnecterCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterAsync"/>.</summary>
+        </member>
+        <member name="T:Beat_Legend.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>
