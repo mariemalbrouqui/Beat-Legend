@@ -9,11 +9,10 @@ namespace Beat_Legend.Modeles
     {
         #region Attributs
         string id;
-        //Artiste artiste;
         Statut statut;
         string rarete;
         string imageUrl;
-        decimal prix;
+        Quote quote;
 
 
         #endregion
@@ -23,12 +22,12 @@ namespace Beat_Legend.Modeles
         {
         }
 
-        public Carte(string id, string rarete, string imageUrl, decimal prix)
+        public Carte(string id, string rarete, string imageUrl, Quote quote)
         {
             this.id = id;
             this.rarete = rarete;
             this.imageUrl = imageUrl;
-            this.prix = prix;
+            this.quote = quote;
         }
         #endregion
 
@@ -62,12 +61,14 @@ namespace Beat_Legend.Modeles
             set { statut = value; }
         }
         
-        [JsonPropertyName("price")]
-        public decimal Prix
+        [JsonPropertyName("quote")]
+        public Quote Quote
         {
-            get { return prix; }
-            set { prix = value; }
+            get { return quote; }
+            set { quote = value; }
         }
+
+
         #endregion
 
         #region Méthodes

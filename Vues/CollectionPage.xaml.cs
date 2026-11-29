@@ -35,4 +35,33 @@ public partial class CollectionPage : ContentPage
         await Shell.Current.GoToAsync(nameof(ProfilPage));
     }
 
+    private void Picker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        var picker = (Picker)sender;
+        var viewModel = (CollectionVuesModeles)BindingContext;
+
+        switch (picker.SelectedItem?.ToString())
+        {
+            case "Nom":
+                viewModel.Message = "Trié par nom";
+                viewModel.TrierParNom();
+                break;
+
+            case "Genre musical":
+                viewModel.Message = "Trié par genre musical";
+                viewModel.TrierParStyle();
+                break;
+
+            case "Valeur":
+                viewModel.Message = "Trié par valeur";
+                viewModel.TrierParValeur();
+                break;
+
+            case "Rareté":
+                viewModel.Message = "Trié par rareté";
+                viewModel.TrierParRarete();
+                break;
+        }
+    }
+
 }
