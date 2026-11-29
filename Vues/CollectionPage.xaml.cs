@@ -1,9 +1,10 @@
 using Beat_Legend.VuesModeles;
+using Beat_Legend.Modeles;
 namespace Beat_Legend.Vues;
 
 public partial class CollectionPage : ContentPage
 {
-	public CollectionPage()
+    public CollectionPage()
 	{
 		InitializeComponent();
         BindingContext = new CollectionVuesModeles();

@@ -171,6 +171,31 @@
                        FontAttributes="Bold"
                        TextColor="#222222"
                        Margin="20,10,0,10"/>
+                
+                <Label Text="{Binding Message}"
+                         TextColor="Red"
+                         Margin="20,0,0,10"/>
+
+                <CollectionView ItemsSource="{Binding Cartes}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Id}" />
+                                    <Label Text="{Binding Nom}" />
+                                    <Label Text="{Binding Nationalite}" />
+                                    <Label Text="{Binding Style}" />
+                                    <Label Text="{Binding Rarete}" />
+                                    <Image Source="https://picsum.photos/200"
+                                        HeightRequest="150" />
+
+                                    <Label Text="{Binding Rarete}" />
+                                    <Label Text="{Binding Prix, StringFormat='Prix : {0:F2}'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
 
                 <!-- Cartes Communes -->
