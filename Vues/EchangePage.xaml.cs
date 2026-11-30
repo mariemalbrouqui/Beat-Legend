@@ -38,4 +38,8 @@ public partial class EchangePage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(ProfilPage));
     }
+    private async void Deconnexion_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//ConnexionPage");
+    }
 }

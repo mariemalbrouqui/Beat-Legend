@@ -42,18 +42,10 @@ public partial class AccueilPage : ContentPage
         await Shell.Current.GoToAsync(nameof(ProfilPage));
     }
 
-    //// =========================
-    //// ENCHÈRE
-    //// =========================
-
-    //private async void Enchere_Clicked(object sender, EventArgs e)
-    //{
-    //    await DisplayAlert(
-    //        "Enchère",
-    //        "Ouverture des enchères",
-    //        "OK");
-    //}
-
+    private async void Deconnexion_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//ConnexionPage");
+    }
 
     //// =========================
     //// BOUTIQUE
