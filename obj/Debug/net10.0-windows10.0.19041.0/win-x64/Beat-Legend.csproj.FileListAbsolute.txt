@@ -1645,3 +1645,15 @@ C:\Users\mmalb\source\repos\rendus-2026-2027-malbrouqui-marie\Beat-Legend\obj\De
 C:\Users\mmalb\source\repos\rendus-2026-2027-malbrouqui-marie\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
 C:\Users\mmalb\source\repos\rendus-2026-2027-malbrouqui-marie\Beat-Legend\bin\Debug\net10.0-windows10.0.19041.0\win-x64\vinyl.scale-100.png
 C:\Users\mmalb\source\repos\rendus-2026-2027-malbrouqui-marie\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\resizetizer\r\vinyl.scale-100.png
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Beat-Legend.csproj.AssemblyReference.cache
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\mauiimage.inputs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\mauifont.inputs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\mauisplash.inputs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\mauimanifest.stamp
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Platforms\Windows\App.g.i.cs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Platforms\Windows\App.g.cs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\XamlTypeInfo.g.cs
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Platforms\Windows\App.xaml
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Platforms\Windows\App.xbf
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\XamlSaveStateFile.xml
+C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\obj\Debug\net10.0-windows10.0.19041.0\win-x64\Beat-Legend.GeneratedMSBuildEditorConfig.editorconfig

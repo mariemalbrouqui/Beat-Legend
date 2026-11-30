@@ -1,4 +1,7 @@
 ﻿using Beat_Legend.Vues;
+using Beat_Legend.VuesModeles;
+using System.Security.Cryptography.X509Certificates;
+
 
 namespace Beat_Legend
 {
@@ -7,6 +10,10 @@ namespace Beat_Legend
         public AppShell()
         {
             InitializeComponent();
+
+            
+            BindingContext = new DeconnexionVuesModeles();
+
             Routing.RegisterRoute(nameof(InscriptionPage), typeof(InscriptionPage));
             Routing.RegisterRoute(nameof(AccueilPage), typeof(AccueilPage));
             Routing.RegisterRoute(nameof(CollectionPage), typeof(CollectionPage));
@@ -14,6 +21,9 @@ namespace Beat_Legend
             Routing.RegisterRoute(nameof(EchangeChoixPage), typeof(EchangeChoixPage));
             Routing.RegisterRoute(nameof(EchangeFinalPage), typeof(EchangeFinalPage));
             Routing.RegisterRoute(nameof(ProfilPage), typeof(ProfilPage));
+
+
         }
     }
 }
+      

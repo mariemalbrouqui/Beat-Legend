@@ -1,24 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj": {}
+    "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj": {
+    "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
+        "projectUniqueName": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
         "projectName": "Beat-Legend",
-        "projectPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
-        "packagesPath": "C:\\Users\\mmalb\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\obj\\",
+        "projectPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
+        "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\mmalb\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
