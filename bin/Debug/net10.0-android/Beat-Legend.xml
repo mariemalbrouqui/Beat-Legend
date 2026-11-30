@@ -4,7 +4,30 @@
         <name>Beat-Legend</name>
     </assembly>
     <members>
+        <member name="T:Beat_Legend.VuesModeles.CollectionVuesModeles">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.Message">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.CollectionVuesModeles.message"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.ValeurTotale">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.CollectionVuesModeles.valeurTotale"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.AffichageParRarete">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.CollectionVuesModeles.affichageParRarete"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.AffichageTrie">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.CollectionVuesModeles.affichageTrie"/>
+        </member>
+        <member name="F:Beat_Legend.VuesModeles.CollectionVuesModeles.ouvrirCollectionCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.CollectionVuesModeles.OuvrirCollectionCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.OuvrirCollectionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.CollectionVuesModeles.OuvrirCollectionAsync(Beat_Legend.Modeles.Collection)"/>.</summary>
+        </member>
         <member name="T:Beat_Legend.VuesModeles.ConnexionVueModeles">
+            <inheritdoc/>
             <inheritdoc/>
         </member>
         <member name="F:Beat_Legend.VuesModeles.ConnexionVueModeles.seConnecterCommand">
@@ -13,11 +36,121 @@
         <member name="P:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterAsync"/>.</summary>
         </member>
+        <member name="F:Beat_Legend.VuesModeles.ConnexionVueModeles.allerVersInscriptionCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionAsync"/>.</summary>
+        </member>
+        <member name="T:Beat_Legend.VuesModeles.InscriptionPageVueModeles">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.Username">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.username"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.Password">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.password"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.ConfirmationMotDePasse">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.confirmationMotDePasse"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.MessageErreur">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.messageErreur"/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.EstOccupe">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.estOccupe"/>
+        </member>
+        <member name="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.inscrireCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.InscrireCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.InscrireCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.InscriptionPageVueModeles.InscrireAsync"/>.</summary>
+        </member>
+        <member name="F:Beat_Legend.VuesModeles.InscriptionPageVueModeles.allerVersConnexionCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.AllerVersConnexionCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.AllerVersConnexionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.InscriptionPageVueModeles.AllerVersConnexionAsync"/>.</summary>
+        </member>
         <member name="T:Beat_Legend.Resource">
             <summary>
             Android Resource Designer class.
             Exposes the Android Resource designer assembly into the project Namespace.
             </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Message">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Message" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ValeurTotale">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ValeurTotale" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AffichageParRarete">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AffichageParRarete" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AffichageTrie">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AffichageTrie" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Username">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Username" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmationMotDePasse">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmationMotDePasse" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MessageErreur">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MessageErreur" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EstOccupe">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EstOccupe" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EstDisponible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EstDisponible" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Message">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Message" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ValeurTotale">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ValeurTotale" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AffichageParRarete">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AffichageParRarete" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AffichageTrie">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AffichageTrie" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Username">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Username" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmationMotDePasse">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmationMotDePasse" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MessageErreur">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MessageErreur" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EstOccupe">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EstOccupe" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EstDisponible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EstDisponible" generated properties.</summary>
         </member>
     </members>
 </doc>
