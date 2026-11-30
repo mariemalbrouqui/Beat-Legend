@@ -115,15 +115,18 @@
                 <!-- ================================================= -->
 
                 <Grid Margin="20,12,10,0"
-                      ColumnDefinitions="*,Auto,75"
-                      HeightRequest="40">
+                      RowDefinitions="35, 40"
+                      ColumnDefinitions="*,Auto,155">
+
+                     <!--VALEUR TOTALE-->
 
                     <HorizontalStackLayout
-                        Grid.Column="0"
-                        Spacing="2"
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Spacing="4"
                         VerticalOptions="Center">
 
-                        <Label Text="Valeur totale : 56481"
+                        <Label Text="{Binding ValeurTotale, StringFormat='Valeur totale : {0:F2}'}"
                                FontSize="15"
                                TextColor="#333333"/>
 
@@ -133,22 +136,28 @@
 
                     </HorizontalStackLayout>
 
-
-                    <Label Grid.Column="1"
+                    <!-- TRIER PAR -->
+                    
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
                            Text="Trier par :"
                            FontSize="14"
                            TextColor="#333333"
-                           VerticalOptions="Center"
-                           Margin="0,0,5,0"/>
+                           VerticalOptions="Center"/>
 
 
                     <!-- Sélecteur -->
-                    <Picker Grid.Column="2"
-                            Title="Rareté"
-                            FontSize="14"
+                    <Picker Grid.Row="1"
+                            Grid.Column="1"
+                            x:Name="PickerTri"
+                            FontSize="13"
                             TextColor="#333333"
                             BackgroundColor="White"
-                            HeightRequest="40">
+                            HeightRequest="40"
+                            WidthRequest="145"
+                            HorizontalOptions="Fill"
+                            SelectedIndex="0"
+                            SelectedIndexChanged="Picker_SelectedIndexChanged">
 
                         <Picker.Items>
                             <x:String>Rareté</x:String>
@@ -170,35 +179,30 @@
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
-                       Margin="20,10,0,10"/>
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
 
 
                 <!-- Cartes Communes -->
 
-                <Grid ColumnDefinitions="*,*,*"
-                      ColumnSpacing="40"
-                      Padding="29,0,17,0">
-
-                    <Border Grid.Column="0"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                    <Border Grid.Column="1"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                    <Border Grid.Column="2"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                </Grid>
-
+                <CollectionView ItemsSource="{Binding CartesCommunes}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
                 <!-- ================================================= -->
                 <!-- RARE -->
@@ -208,72 +212,119 @@
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
-                       Margin="20,10,0,10"/>
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
 
 
                 <!-- Cartes Rares -->
 
-                <Grid ColumnDefinitions="*,*,*"
-                      ColumnSpacing="40"
-                      Padding="29,0,17,0">
-
-                    <Border Grid.Column="0"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                    <Border Grid.Column="1"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                    <Border Grid.Column="2"
-                            HeightRequest="112"
-                            BackgroundColor="#D5D5D5"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
-
-                </Grid>
+                <CollectionView ItemsSource="{Binding CartesRares}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
 
                 <!-- ================================================= -->
-                <!-- ULTRA RARE -->
+                <!-- Legendaires -->
                 <!-- ================================================= -->
 
-                <Label Text="Ultra-Rare : 10/20"
+                <Label Text="Legendaires : 10/20"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
-                       Margin="20,10,0,10"/>
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
 
 
-                <!-- Cartes Ultra-Rares -->
+                <!-- Cartes Legendaires -->
 
-                <Grid ColumnDefinitions="*,*,*"
-                      ColumnSpacing="40"
-                      Padding="29,0,17,0">
+                <CollectionView ItemsSource="{Binding CartesLegendaires}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
-                    <Border Grid.Column="0"
-                            HeightRequest="112"
-                            BackgroundColor="#E1E1E1"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
+                <!-- ================================================= -->
+                <!-- Epic -->
+                <!-- ================================================= -->
 
-                    <Border Grid.Column="1"
-                            HeightRequest="112"
-                            BackgroundColor="#E1E1E1"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
+                <Label Text="Epic : "
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
 
-                    <Border Grid.Column="2"
-                            HeightRequest="112"
-                            BackgroundColor="#E1E1E1"
-                            StrokeThickness="0"
-                            StrokeShape="RoundRectangle 4"/>
+                <!-- Cartes Epic -->
 
-                </Grid>
+                <CollectionView ItemsSource="{Binding CartesEpic}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <CollectionView ItemsSource="{Binding CartesTriees}"
+                                IsVisible="{Binding AffichageTrie}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix,
+                                          StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
 
                 <!-- espace pour éviter que la dernière ligne -->
                 <!-- passe sous la barre de navigation -->

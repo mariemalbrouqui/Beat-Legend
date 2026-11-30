@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using Beat_Legend.Modeles;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace Beat_Legend.Services;
@@ -75,7 +76,19 @@ public sealed class ServiceApi
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync();
     }
+
     private async Task<bool> SauverJetonsAsync(TokenResponse? result)
+
+
+    //Récupère une liste de carte depuis l'API
+    public async Task<List<Carte>?> GetCartesAsync()
+    {
+        var reponse = await _http.GetFromJsonAsync<ReponseCartes>("cards");
+        return reponse?.Items;
+    }
+
+    private bool SauverJetons(TokenResponse? result)
+
     {
         if (string.IsNullOrEmpty(result?.Token))
             return false;
