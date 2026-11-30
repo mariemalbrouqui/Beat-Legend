@@ -1,3 +1,5 @@
+using Beat_Legend.VuesModeles;
+
 namespace Beat_Legend.Vues;
 
 public partial class CollectionGeneralePage : ContentPage
@@ -6,4 +8,67 @@ public partial class CollectionGeneralePage : ContentPage
 	{
 		InitializeComponent();
 	}
+    private async void Accueil_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AccueilPage));
+    }
+
+    private async void Echange_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(EchangePage));
+    }
+
+    private void MenuButton_Clicked(object sender, EventArgs e)
+    {
+        MenuOverlay.IsVisible = true;
+    }
+
+    private void CloseMenu_Clicked(object sender, EventArgs e)
+    {
+        MenuOverlay.IsVisible = false;
+    }
+
+    private async void Profil_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ProfilPage));
+    }
+
+    private async void MesCartes_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CollectionPage));
+    }
+
+    private async void Catalogue_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CollectionGeneralePage));
+    }
+
+    private void Picker_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        var picker = (Picker)sender;
+        var viewModel = (CollectionVuesModeles)BindingContext;
+
+        switch (picker.SelectedItem?.ToString())
+        {
+            case "Nom":
+                viewModel.Message = "Trié par nom";
+                viewModel.TrierParNom();
+                break;
+
+            case "Genre musical":
+                viewModel.Message = "Trié par genre musical";
+                viewModel.TrierParStyle();
+                break;
+
+            case "Valeur":
+                viewModel.Message = "Trié par valeur";
+                viewModel.TrierParValeur();
+                break;
+
+            case "Rareté":
+                viewModel.Message = "Trié par rareté";
+                viewModel.TrierParRarete();
+                break;
+        }
+    }
 }

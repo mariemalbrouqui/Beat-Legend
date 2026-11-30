@@ -116,11 +116,11 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/ConnexionPageVue.xaml]
+[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/ConnexionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
-build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ConnexionPageVue.xaml
-build_metadata.AdditionalFiles.TargetPath = Vues\ConnexionPageVue.xaml
-build_metadata.AdditionalFiles.RelativePath = Vues\ConnexionPageVue.xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ConnexionPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\ConnexionPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\ConnexionPage.xaml
 build_metadata.AdditionalFiles.Inflator = SourceGen
 build_metadata.AdditionalFiles.NoWarn = 
 build_metadata.AdditionalFiles.EnableDiagnostics = 
