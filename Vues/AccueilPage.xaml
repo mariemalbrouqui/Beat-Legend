@@ -368,8 +368,8 @@
                                 HorizontalOptions="Start"
                                 Padding="0"
                                 HeightRequest="50"
-                                />
-                        <!--Clicked="Deconnexion_Clicked"-->
+                                Clicked="Deconnexion_Clicked"/>
+                        
 
                         <!-- D'autres options si besoin -->
 

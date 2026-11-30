@@ -44,6 +44,10 @@ public partial class CollectionPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(CollectionGeneralePage));
     }
+    private async void Deconnexion_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//ConnexionPage");
+    }
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {

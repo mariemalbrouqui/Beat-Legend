@@ -465,7 +465,8 @@
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
                                 Padding="0"
-                                HeightRequest="42"/>
+                                HeightRequest="42"
+                                Clicked="Deconnexion_Clicked"/>
 
                     </VerticalStackLayout>
 
