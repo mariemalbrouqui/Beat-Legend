@@ -25,7 +25,7 @@ namespace Beat_Legend.VuesModeles
             await ServiceApi.Instance.SeDeconnecterAsync();
             Shell.Current.FlyoutIsPresented = false;
             Shell.Current.FlyoutBehavior = FlyoutBehavior.Disabled;
-            await Shell.Current.GoToAsync($"//{nameof(ConnexionPageVue)}");
+            await Shell.Current.GoToAsync($"//{nameof(ConnexionPage)}");
         }
     }
 }

@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
-             x:Class="Beat_Legend.Vues.ConnexionPageVue"
+             x:Class="Beat_Legend.Vues.ConnexionPage"
              x:DataType="vm:ConnexionVuesModeles"
              BackgroundColor="#1E3A8A"
              Shell.FlyoutBehavior="Disabled"

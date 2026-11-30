@@ -95,7 +95,8 @@
                             BackgroundColor="White"
                             BorderColor="#333333"
                             BorderWidth="1"
-                            CornerRadius="0"/>
+                            CornerRadius="0"
+                            Clicked="MesCartes_Clicked"/>
 
                     <Button Grid.Column="1"
                             Text="Catalogue"
@@ -105,7 +106,8 @@
                             BackgroundColor="White"
                             BorderColor="#333333"
                             BorderWidth="1"
-                            CornerRadius="0"/>
+                            CornerRadius="0"
+                            Clicked="Catalogue_Clicked"/>
 
                 </Grid>
 

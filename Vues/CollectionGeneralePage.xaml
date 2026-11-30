@@ -1,10 +1,542 @@
 <?xml version="1.0" encoding="utf-8" ?>
-    
-    <ContentPage x:Class="Beat_Legend.Vues.CollectionGeneralePage"
-             Title="CollectionGeneralePage"
-             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="White">
-    
+
+<ContentPage
+    x:Class="Beat_Legend.Vues.CollectionGeneralePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="54,1,1*,47"
+          BackgroundColor="White">
+
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="48,*,Auto"
+              Padding="8,0"
+              BackgroundColor="White">
+
+            <!-- Menu -->
+            <Button Grid.Column="0"
+                    Text="☰"
+                    FontSize="28"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Clicked="MenuButton_Clicked"/>
+
+            <!-- Titre -->
+            <Label Grid.Column="1"
+                   Text="Beat Legend"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#111111"
+                   VerticalOptions="Center"/>
+
+            <!-- Argent -->
+            <HorizontalStackLayout Grid.Column="2"
+                                   Spacing="5"
+                                   VerticalOptions="Center">
+
+                <Label Text="🎤"
+                       FontSize="22"
+                       TextColor="#222222"/>
+
+                <Label Text="1,000,000"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       VerticalOptions="Center"/>
+
+            </HorizontalStackLayout>
+
+        </Grid>
+
+
+        <!-- Ligne sous header -->
+        <BoxView Grid.Row="1"
+                 HeightRequest="1"
+                 BackgroundColor="#999999"/>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTENU -->
+        <!-- ===================================================== -->
+
+        <ScrollView Grid.Row="2"
+                    BackgroundColor="White">
+
+            <VerticalStackLayout
+                Spacing="0"
+                Padding="0,20,0,10">
+
+
+                <!-- ================================================= -->
+                <!-- MES CARTES / CATALOGUE -->
+                <!-- ================================================= -->
+
+                <Grid ColumnDefinitions="*,*"
+                      WidthRequest="256"
+                      HorizontalOptions="Center"
+                      HeightRequest="46">
+
+                    <Button Grid.Column="0"
+                            Text="Mes cartes"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#111111"
+                            BackgroundColor="White"
+                            BorderColor="#333333"
+                            BorderWidth="1"
+                            CornerRadius="0"
+                            Clicked="MesCartes_Clicked"/>
+
+                    <Button Grid.Column="1"
+                            Text="Catalogue"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#111111"
+                            BackgroundColor="White"
+                            BorderColor="#333333"
+                            BorderWidth="1"
+                            CornerRadius="0"
+                            Clicked="Catalogue_Clicked"/>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- VALEUR + TRI -->
+                <!-- ================================================= -->
+
+                <Grid Margin="20,12,10,0"
+                      RowDefinitions="35, 40"
+                      ColumnDefinitions="*,Auto,155">
+
+                    <!--VALEUR TOTALE-->
+
+                    <HorizontalStackLayout
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Spacing="4"
+                        VerticalOptions="Center">
+
+                        <Label Text="{Binding ValeurTotale, StringFormat='Valeur totale : {0:F2}'}"
+                               FontSize="15"
+                               TextColor="#333333"/>
+
+                        <Label Text="🎤"
+                               FontSize="14"
+                               TextColor="#333333"/>
+
+                    </HorizontalStackLayout>
+
+                    <!-- TRIER PAR -->
+
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Text="Trier par :"
+                           FontSize="14"
+                           TextColor="#333333"
+                           VerticalOptions="Center"/>
+
+
+                    <!-- Sélecteur -->
+                    <Picker Grid.Row="1"
+                            Grid.Column="1"
+                            x:Name="PickerTri"
+                            FontSize="13"
+                            TextColor="#333333"
+                            BackgroundColor="White"
+                            HeightRequest="40"
+                            WidthRequest="145"
+                            HorizontalOptions="Fill"
+                            SelectedIndex="0"
+                            SelectedIndexChanged="Picker_SelectedIndexChanged">
+
+                        <Picker.Items>
+                            <x:String>Rareté</x:String>
+                            <x:String>Genre musical</x:String>
+                            <x:String>Nom</x:String>
+                            <x:String>Valeur</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </Grid>
+
+
+                <!-- ================================================= -->
+                <!-- COMMUN -->
+                <!-- ================================================= -->
+
+                <Label Text="Commun : 3/17"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
+
+
+                <!-- Cartes Communes -->
+
+                <CollectionView ItemsSource="{Binding CartesCommunes}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label TextColor="Black" Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- ================================================= -->
+                <!-- RARE -->
+                <!-- ================================================= -->
+
+                <Label Text="Rare : 6/20"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
+
+
+                <!-- Cartes Rares -->
+
+                <CollectionView ItemsSource="{Binding CartesRares}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label TextColor="Black" Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+
+                <!-- ================================================= -->
+                <!-- Legendaires -->
+                <!-- ================================================= -->
+
+                <Label Text="Legendaires : 10/20"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
+
+
+                <!-- Cartes Legendaires -->
+
+                <CollectionView ItemsSource="{Binding CartesLegendaires}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+
+                                <VerticalStackLayout>
+                                    <Label TextColor="Black" Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- ================================================= -->
+                <!-- Epic -->
+                <!-- ================================================= -->
+
+                <Label Text="Epic : "
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#222222"
+                       Margin="20,10,0,10"
+                       IsVisible="{Binding AffichageParRarete}"/>
+
+                <!-- Cartes Epic -->
+
+                <CollectionView ItemsSource="{Binding CartesEpic}"
+                                IsVisible="{Binding AffichageParRarete}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+                                <VerticalStackLayout>
+                                    <Label TextColor="Black" Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <CollectionView ItemsSource="{Binding CartesTriees}"
+                                IsVisible="{Binding AffichageTrie}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="5"
+                                   WidthRequest="180"
+                                   HeightRequest="320"
+                                   CornerRadius="10"
+                                   BorderColor="Black">
+
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nom}" />
+                                    <Image Source="{Binding ImageUrl}" />
+                                    <Label Text="{Binding Quote.Prix,
+                                          StringFormat='Prix : {0:F2} MIC'}" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- espace pour éviter que la dernière ligne -->
+                <!-- passe sous la barre de navigation -->
+                <BoxView HeightRequest="20"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- ===================================================== -->
+        <!-- BARRE DE NAVIGATION -->
+        <!-- ===================================================== -->
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*,*,*"
+              BackgroundColor="White"
+              ZIndex="10">
+
+            <!-- Ligne supérieure -->
+            <BoxView Grid.ColumnSpan="5"
+                     HeightRequest="1"
+                     BackgroundColor="#888888"
+                     VerticalOptions="Start"/>
+
+
+            <!-- COLLECTION -->
+            <Button Grid.Column="0"
+                    Text="Collection"
+                    FontSize="9"
+                    TextColor="#222222"
+                    BackgroundColor="#B8C2F0"
+                    BorderWidth="0"
+                    CornerRadius="0"
+                    Padding="0"/>
+
+
+            <!-- ÉCHANGE -->
+            <Button Grid.Column="1"
+                    Text="Échange"
+                    FontSize="9"
+                    TextColor="#222222"
+                    BackgroundColor="White"
+                    BorderWidth="0"
+                    CornerRadius="0"
+                    Padding="0"
+                    Clicked="Echange_Clicked"/>
+
+
+            <!-- ESPACE POUR LE VINYLE -->
+            <Grid Grid.Column="2">
+
+                <Button
+                    x:Name="AccueilButton"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Accueil_Clicked"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Button.ImageSource>
+                        <FileImageSource File="vinyl.png"/>
+                    </Button.ImageSource>
+
+                </Button>
+
+            </Grid>
+
+
+            <!-- BOUTIQUE -->
+            <Button Grid.Column="3"
+                Text="Boutique"
+                FontSize="9"
+                Padding="0"
+                TextColor="Black"
+                BackgroundColor="White"
+                BorderWidth="0"/>
+
+            <!-- Profil -->
+            <Button Grid.Column="4"
+                Text="Profil"
+                FontSize="9"
+                Padding="0"
+                TextColor="Black"
+                BackgroundColor="White"
+                BorderWidth="0"
+                Clicked="Profil_Clicked"/>
+
+
+            <!-- Séparateurs -->
+            <BoxView Grid.Column="0"
+                     WidthRequest="1"
+                     BackgroundColor="#888888"
+                     HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="1"
+                     WidthRequest="1"
+                     BackgroundColor="#888888"
+                     HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="3"
+                     WidthRequest="1"
+                     BackgroundColor="#888888"
+                     HorizontalOptions="Start"/>
+
+            <BoxView Grid.Column="4"
+                     WidthRequest="1"
+                     BackgroundColor="#888888"
+                     HorizontalOptions="Start"/>
+
+
+
+        </Grid>
+
+        <!-- ========================= -->
+        <!-- MENU DÉROULANT -->
+        <!-- ========================= -->
+        <Grid x:Name="MenuOverlay"
+      Grid.RowSpan="4"
+      IsVisible="False"
+      ZIndex="100"
+      BackgroundColor="Transparent">
+
+            <!-- Zone permettant de fermer le menu -->
+            <BoxView
+            BackgroundColor="#00000000"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer
+             Tapped="CloseMenu_Clicked"
+/>
+                </BoxView.GestureRecognizers>
+
+            </BoxView>
+
+            <!-- Menu -->
+            <Border
+        WidthRequest="190"
+        HeightRequest="250"
+        BackgroundColor="#D3D3D3"
+        StrokeThickness="0"
+        HorizontalOptions="Start"
+        VerticalOptions="Start"
+        Margin="8,5,0,0">
+
+                <ScrollView>
+
+                    <VerticalStackLayout
+                Padding="10"
+                Spacing="0">
+
+                        <!-- Trois lignes -->
+                        <Button Text="☰" 
+            FontSize="32"
+            BackgroundColor="Transparent"
+            TextColor="#222"
+            BorderWidth="0"
+            Padding="0"
+            HeightRequest="45"
+            HorizontalOptions="Start"
+            Clicked="CloseMenu_Clicked"
+            />
+                        <!-- Mode d'emploi -->
+                        <Button Text="Mode d'emploi" 
+            FontSize="20"
+            TextColor="#111"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            HorizontalOptions="Start"
+            Padding="0"
+            HeightRequest="50"
+            />
+                        <!--Clicked="ModeEmploi_Clicked"-->
+
+                        <!-- Paramètre -->
+                        <Button Text="Paramètre" 
+            FontSize="20"
+            TextColor="#111"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            HorizontalOptions="Start"
+            Padding="0"
+            HeightRequest="50"
+            />
+                        <!--Clicked="Parametre_Clicked"-->
+
+                        <!-- Déconnexion -->
+                        <Button Text="Déconnexion" 
+            FontSize="20"
+            TextColor="#C62828"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            HorizontalOptions="Start"
+            Padding="0"
+            HeightRequest="50"
+            />
+                        <!--Clicked="Deconnexion_Clicked"-->
+
+                        <!-- D'autres options si besoin -->
+
+                    </VerticalStackLayout>
+
+                </ScrollView>
+
+            </Border>
+        </Grid>
+
+    </Grid>
+
 </ContentPage>

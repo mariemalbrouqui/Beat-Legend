@@ -35,6 +35,16 @@ public partial class CollectionPage : ContentPage
         await Shell.Current.GoToAsync(nameof(ProfilPage));
     }
 
+    private async void MesCartes_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CollectionPage));
+    }
+
+    private async void Catalogue_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CollectionGeneralePage));
+    }
+
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
         var picker = (Picker)sender;
