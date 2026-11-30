@@ -11,6 +11,9 @@ namespace Beat_Legend.Modeles
         string nom;
         int argent;
         string token;
+
+     
+
         List<Carte> collCartes = new();
         #endregion
 
@@ -21,6 +24,7 @@ namespace Beat_Legend.Modeles
             this.nom = nom;
             this.argent = argent;
             this.token = token;
+
         }
 
         #endregion
@@ -29,6 +33,7 @@ namespace Beat_Legend.Modeles
         public string Nom { get => nom; set => nom = value; }
         public int Argent { get => argent; set => argent = value; }
         public string Token { get => token; set => token = value; }
+        
         public List<Carte> CollCartes { get => collCartes; set => collCartes = value; }
         #endregion
 
@@ -52,7 +57,24 @@ namespace Beat_Legend.Modeles
                 collCartes.Add(carte);
             }
         }
+        public static Profil? Actuel { get; private set; }
+
+        public static void Definir(Profil profil)
+        {
+            Actuel = profil;
+        }
+
+        public static void Vider()
+        {
+            Actuel = null;
+        }
+
+        }
+    }
+
+
+
         #endregion
 
-    }
-}
+
+
