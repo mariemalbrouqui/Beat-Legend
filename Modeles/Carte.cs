@@ -9,7 +9,6 @@ namespace Beat_Legend.Modeles
     {
         #region Attributs
         string id;
-        Statut statut;
         string rarete;
         string imageUrl;
         Quote quote;
@@ -54,12 +53,6 @@ namespace Beat_Legend.Modeles
         [JsonPropertyName("imageUrl")]
         public string ImageUrl { get; set; }
 
-
-        public Statut Statut
-        {
-            get { return statut; }
-            set { statut = value; }
-        }
         
         [JsonPropertyName("quote")]
         public Quote Quote

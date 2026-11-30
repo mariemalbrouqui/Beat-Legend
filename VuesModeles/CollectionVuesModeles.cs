@@ -6,14 +6,14 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
 using System.Linq;
+using System.Text;
 
 namespace Beat_Legend.VuesModeles
 {
     public partial class CollectionVuesModeles : ObservableObject
     {
-
+        #region Attributs
         public ObservableCollection<Carte> CartesCommunes { get; set; } = new ();
 
         public ObservableCollection<Carte> CartesRares { get; set; } = new();
@@ -37,12 +37,17 @@ namespace Beat_Legend.VuesModeles
         [ObservableProperty]
         private bool affichageTrie = false;
 
+        #endregion
+
+        #region Constructeurs
         public CollectionVuesModeles()
         {
             Collections = new ObservableCollection<Collection>();
-            _ = ChargerCartes();
+            _ = ChargerCartesPossedees();
         }
+        #endregion
 
+        #region Méthodes
         [RelayCommand]
 
         public async Task OuvrirCollectionAsync(Collection? collection)
@@ -59,48 +64,7 @@ namespace Beat_Legend.VuesModeles
             await Shell.Current.GoToAsync(nameof(CollectionPage), paramètres);
         }
 
-        public async Task ChargerCartes()
-        {
-
-            var cartes = await ServiceApi.Instance.GetCartesAsync();
-
-            if (cartes == null)
-            {
-                Message = "Aucune carte reçue";
-                return;
-            }
-
-            ValeurTotale = 0;
-
-            Message = $"Nombre de cartes : {cartes.Count}";
-
-            foreach (var carte in cartes)
-            {
-                CartesTriees.Add(carte);
-                switch (carte.Rarete.ToLower())//remplace un if
-                {
-                    case "common":
-                        CartesCommunes.Add(carte);
-                        break;
-
-                    case "rare":
-                        CartesRares.Add(carte);
-                        break;
-
-                    case "legendary":
-                        CartesLegendaires.Add(carte);
-                        break;
-
-                    case "epic":
-                        CartesEpic.Add(carte);
-                        break;
-                }
-                if (carte.Quote != null)
-                {
-                    ValeurTotale += carte.Quote.Prix;
-                }
-            }
-        }
+       
 
         public void TrierParNom()
         {
@@ -168,5 +132,38 @@ namespace Beat_Legend.VuesModeles
             AffichageParRarete = true;
             AffichageTrie = false;
         }
+
+        public async Task ChargerCartesPossedees() 
+        {
+            var cartes = Session.ProfilConnecte.CollCartes;
+
+            CartesCommunes.Clear();
+            CartesRares.Clear();
+            CartesEpic.Clear();
+            CartesLegendaires.Clear();
+
+            foreach (var carte in cartes)
+            {
+                switch (carte.Rarete.ToLower())
+                {
+                    case "common":
+                        CartesCommunes.Add(carte);
+                        break;
+
+                    case "rare":
+                        CartesRares.Add(carte);
+                        break;
+
+                    case "epic":
+                        CartesEpic.Add(carte);
+                        break;
+
+                    case "legendary":
+                        CartesLegendaires.Add(carte);
+                        break;
+                }
+            }
+        }
+        #endregion
     }
 }
