@@ -40,11 +40,11 @@ namespace Beat_Legend.VuesModeles
         #endregion
 
         #region Constructeurs
-        public CollectionVuesModeles()
-        {
-            Collections = new ObservableCollection<Collection>();
-            _ = ChargerCartesPossedees();
-        }
+        //public CollectionVuesModeles()
+        //{
+        //    Collections = new ObservableCollection<Collection>();
+        //    _ = ChargerCartesPossedees();
+        //}
         #endregion
 
         #region Méthodes
@@ -99,7 +99,7 @@ namespace Beat_Legend.VuesModeles
             AffichageTrie = true;
 
             var cartesTriees = CartesTriees
-                .OrderByDescending(c => c.Quote.Prix)
+                .OrderByDescending(c => c.Quote?.Prix ?? 0)
                 .ToList();
 
             CartesTriees.Clear();
@@ -133,37 +133,39 @@ namespace Beat_Legend.VuesModeles
             AffichageTrie = false;
         }
 
-        public async Task ChargerCartesPossedees() 
-        {
-            var cartes = Session.ProfilConnecte.CollCartes;
+        //public async Task ChargerCartesPossedees() 
+        //{
+        //    var cartes = Session.ProfilConnecte.CollCartes;
 
-            CartesCommunes.Clear();
-            CartesRares.Clear();
-            CartesEpic.Clear();
-            CartesLegendaires.Clear();
+        //    CartesCommunes.Clear();
+        //    CartesRares.Clear();
+        //    CartesEpic.Clear();
+        //    CartesLegendaires.Clear();
+        //    CartesTriees.Clear();
 
-            foreach (var carte in cartes)
-            {
-                switch (carte.Rarete.ToLower())
-                {
-                    case "common":
-                        CartesCommunes.Add(carte);
-                        break;
+        //    foreach (var carte in cartes)
+        //    {
+        //        CartesTriees.Add(carte);
+        //        switch (carte.Rarete.ToLower())
+        //        {
+        //            case "common":
+        //                CartesCommunes.Add(carte);
+        //                break;
 
-                    case "rare":
-                        CartesRares.Add(carte);
-                        break;
+        //            case "rare":
+        //                CartesRares.Add(carte);
+        //                break;
 
-                    case "epic":
-                        CartesEpic.Add(carte);
-                        break;
+        //            case "epic":
+        //                CartesEpic.Add(carte);
+        //                break;
 
-                    case "legendary":
-                        CartesLegendaires.Add(carte);
-                        break;
-                }
-            }
-        }
+        //            case "legendary":
+        //                CartesLegendaires.Add(carte);
+        //                break;
+        //        }
+        //    }
+        //}
         #endregion
     }
 }

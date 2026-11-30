@@ -13,10 +13,7 @@
         ContentTemplate="{DataTemplate vues:ConnexionPage}"
         Route="ConnexionPage" 
         FlyoutItemIsVisible="False" />
-    
-    <ShellContent
-    ContentTemplate="{DataTemplate local:ConnexionPageVue}"
-    FlyoutItemIsVisible="False"/>
+   
 
     <ShellContent
         Title="Accueil"

@@ -2,9 +2,9 @@ using Beat_Legend.VuesModeles;
 
 namespace Beat_Legend.Vues;
 
-public partial class ConnexionPageVue : ContentPage
+public partial class ConnexionPage : ContentPage
 {
-    public ConnexionPageVue()
+    public ConnexionPage()
     {
         InitializeComponent();
         BindingContext = new ConnexionVuesModeles();   // relie la Vue au VueModèle

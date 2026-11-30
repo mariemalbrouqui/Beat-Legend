@@ -1,3 +1,4 @@
+using Beat_Legend.VueModeles;
 using Beat_Legend.VuesModeles;
 
 namespace Beat_Legend.Vues;
@@ -7,7 +8,8 @@ public partial class CollectionGeneralePage : ContentPage
 	public CollectionGeneralePage()
 	{
 		InitializeComponent();
-	}
+        BindingContext = new CollectionGeneraleVuesModeles();
+    }
     private async void Accueil_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(AccueilPage));
@@ -46,7 +48,7 @@ public partial class CollectionGeneralePage : ContentPage
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
         var picker = (Picker)sender;
-        var viewModel = (CollectionVuesModeles)BindingContext;
+        var viewModel = (CollectionGeneraleVuesModeles)BindingContext;
 
         switch (picker.SelectedItem?.ToString())
         {
