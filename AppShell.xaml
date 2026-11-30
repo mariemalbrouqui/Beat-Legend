@@ -20,8 +20,8 @@
         ContentTemplate="{DataTemplate vues:AccueilPage}"
         Route="AccueilPage" />
 
-    <MenuItem Text="Déconnexion" 
-        Command="{Binding SeDeconnecterCommand}" />
+    <!--<MenuItem Text="Déconnexion" 
+        Command="{Binding SeDeconnecterCommand}" />-->
 
     
 </Shell>
