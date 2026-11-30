@@ -31,7 +31,12 @@ public sealed class ServiceApi
         var result = await response.Content.ReadFromJsonAsync<TokenResponse>();
         return await SauverJetonsAsync(result);
     }
-
+    public async Task<Profil?> GetProfilAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(() => _http.GetAsync(""));
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<Profil>();
+    }
     public async Task<string?> InscrireAsync(string username, string password)
     {
         var response = await _http.PostAsJsonAsync("auth/register", new { username, password });
