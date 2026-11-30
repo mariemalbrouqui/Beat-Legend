@@ -28,13 +28,13 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Beat_Legend
-build_property.ProjectDir = C:\Users\mmalb\source\repos\rendus-2026-2027-malbrouqui-marie\Beat-Legend\
+build_property.ProjectDir = C:\Users\Utilisateur\Documents\Best-Legend-Bis\Beat-Legend\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/App.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
@@ -44,7 +44,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/AppShell.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
@@ -54,7 +54,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/MainPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
@@ -64,7 +64,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Resources/Styles/Colors.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
@@ -74,7 +74,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Resources/Styles/Styles.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
@@ -84,7 +84,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/AccueilPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/AccueilPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.AccueilPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\AccueilPage.xaml
@@ -94,7 +94,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/CollectionGeneralePage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/CollectionGeneralePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.CollectionGeneralePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\CollectionGeneralePage.xaml
@@ -104,7 +104,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/CollectionPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/CollectionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.CollectionPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\CollectionPage.xaml
@@ -114,7 +114,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/ConnexionPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/ConnexionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ConnexionPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\ConnexionPage.xaml
@@ -124,7 +124,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/EchangeChoixPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangeChoixPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangeChoixPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\EchangeChoixPage.xaml
@@ -134,7 +134,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/EchangeFinalPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangeFinalPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangeFinalPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\EchangeFinalPage.xaml
@@ -144,7 +144,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/EchangePage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/EchangePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.EchangePage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\EchangePage.xaml
@@ -154,7 +154,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/InscriptionPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/InscriptionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.InscriptionPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\InscriptionPage.xaml
@@ -164,7 +164,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/ProfilPage.xaml]
+[C:/Users/Utilisateur/Documents/Best-Legend-Bis/Beat-Legend/Vues/ProfilPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.ProfilPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Vues\ProfilPage.xaml

@@ -4,14 +4,19 @@ namespace Beat_Legend.Vues;
 
 public partial class ConnexionPage : ContentPage
 {
+    public static ConnexionVuesModeles ViewModel { get; } = new();
+
     public ConnexionPage()
     {
         InitializeComponent();
-        BindingContext = new ConnexionVuesModeles();   // relie la Vue au VueModèle
+        BindingContext = ViewModel;
     }
 
-    private async void Accueil_Clicked(object sender, EventArgs e)
+    protected override void OnAppearing()
     {
-        await Shell.Current.GoToAsync(nameof(AccueilPage));
+        base.OnAppearing();
+        ViewModel.ViderChamps();
     }
 }
+
+
