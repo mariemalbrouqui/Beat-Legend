@@ -94,6 +94,16 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/CollectionGeneralePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.CollectionGeneralePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Vues\CollectionGeneralePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Vues\CollectionGeneralePage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Users/mmalb/source/repos/rendus-2026-2027-malbrouqui-marie/Beat-Legend/Vues/CollectionPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Beat_Legend.Vues.CollectionPage.xaml

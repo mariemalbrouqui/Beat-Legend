@@ -30,6 +30,25 @@ namespace Beat_Legend.Modeles
         #endregion
 
         #region Méthodes
+        public bool PossedeCarte(string idCarte)
+        {
+            foreach (Carte carte in collCartes)
+            {
+                if (carte.Id == idCarte)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void AjouterCarte(Carte carte)
+        {
+            if (!PossedeCarte(carte.Id))
+            {
+                collCartes.Add(carte);
+            }
+        }
         #endregion
 
     }
