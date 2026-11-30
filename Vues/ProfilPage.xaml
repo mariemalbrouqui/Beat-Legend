@@ -92,7 +92,7 @@
                         Spacing="3"
                         VerticalOptions="Center">
 
-                        <Label Text="Pseudo"
+                        <Label Text="{Binding Profil.Nom}"
                                FontSize="23"
                                TextColor="#111111"/>
 
@@ -102,7 +102,7 @@
 
                         <HorizontalStackLayout Spacing="3">
 
-                            <Label Text="collection : 215132"
+                            <Label Text="{Binding Profil.ValeurTotale, StringFormat='collection : {0:F2}'}"
                                    FontSize="14"
                                    TextColor="#444444"/>
 

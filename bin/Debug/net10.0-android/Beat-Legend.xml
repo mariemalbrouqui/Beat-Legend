@@ -4,6 +4,21 @@
         <name>Beat-Legend</name>
     </assembly>
     <members>
+        <member name="T:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles">
+            <inheritdoc/>
+        </member>
+        <member name="P:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.Message">
+            <inheritdoc cref="F:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.message"/>
+        </member>
+        <member name="P:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.ValeurTotale">
+            <inheritdoc cref="F:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.valeurTotale"/>
+        </member>
+        <member name="P:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.AffichageParRarete">
+            <inheritdoc cref="F:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.affichageParRarete"/>
+        </member>
+        <member name="P:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.AffichageTrie">
+            <inheritdoc cref="F:Beat_Legend.VueModeles.CollectionGeneraleVuesModeles.affichageTrie"/>
+        </member>
         <member name="T:Beat_Legend.VuesModeles.CollectionVuesModeles">
             <inheritdoc/>
             <inheritdoc/>
@@ -26,21 +41,23 @@
         <member name="P:Beat_Legend.VuesModeles.CollectionVuesModeles.OuvrirCollectionCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.CollectionVuesModeles.OuvrirCollectionAsync(Beat_Legend.Modeles.Collection)"/>.</summary>
         </member>
-        <member name="T:Beat_Legend.VuesModeles.ConnexionVueModeles">
+        <member name="T:Beat_Legend.VuesModeles.ConnexionVuesModeles">
             <inheritdoc/>
+        </member>
+        <member name="F:Beat_Legend.VuesModeles.ConnexionVuesModeles.seConnecterCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.ConnexionVuesModeles.SeConnecterCommand"/>.</summary>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.ConnexionVuesModeles.SeConnecterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVuesModeles.SeConnecterAsync"/>.</summary>
+        </member>
+        <member name="T:Beat_Legend.VuesModeles.DeconnexionVuesModeles">
             <inheritdoc/>
         </member>
-        <member name="F:Beat_Legend.VuesModeles.ConnexionVueModeles.seConnecterCommand">
-            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterCommand"/>.</summary>
+        <member name="F:Beat_Legend.VuesModeles.DeconnexionVuesModeles.seDeconnecterCommand">
+            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.DeconnexionVuesModeles.SeDeconnecterCommand"/>.</summary>
         </member>
-        <member name="P:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterCommand">
-            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVueModeles.SeConnecterAsync"/>.</summary>
-        </member>
-        <member name="F:Beat_Legend.VuesModeles.ConnexionVueModeles.allerVersInscriptionCommand">
-            <summary>The backing field for <see cref="P:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionCommand"/>.</summary>
-        </member>
-        <member name="P:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionCommand">
-            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.ConnexionVueModeles.AllerVersInscriptionAsync"/>.</summary>
+        <member name="P:Beat_Legend.VuesModeles.DeconnexionVuesModeles.SeDeconnecterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.DeconnexionVuesModeles.SeDeconnecterAsync"/>.</summary>
         </member>
         <member name="T:Beat_Legend.VuesModeles.InscriptionPageVueModeles">
             <inheritdoc/>

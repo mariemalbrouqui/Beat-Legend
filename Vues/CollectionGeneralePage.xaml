@@ -113,30 +113,12 @@
 
 
                 <!-- ================================================= -->
-                <!-- VALEUR + TRI -->
+                <!-- TRI -->
                 <!-- ================================================= -->
 
                 <Grid Margin="20,12,10,0"
                       RowDefinitions="35, 40"
                       ColumnDefinitions="*,Auto,155">
-
-                    <!--VALEUR TOTALE-->
-
-                    <HorizontalStackLayout
-                        Grid.Row="0"
-                        Grid.ColumnSpan="2"
-                        Spacing="4"
-                        VerticalOptions="Center">
-
-                        <Label Text="{Binding ValeurTotale, StringFormat='Valeur totale : {0:F2}'}"
-                               FontSize="15"
-                               TextColor="#333333"/>
-
-                        <Label Text="🎤"
-                               FontSize="14"
-                               TextColor="#333333"/>
-
-                    </HorizontalStackLayout>
 
                     <!-- TRIER PAR -->
 
