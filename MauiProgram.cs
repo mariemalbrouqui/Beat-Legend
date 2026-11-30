@@ -22,7 +22,7 @@ namespace Beat_Legend
     		builder.Logging.AddDebug();
 
             builder.Services.AddSingleton<ServiceApi>();
-            builder.Services.AddTransient<ConnexionPage>();
+            builder.Services.AddTransient<ConnexionPageVue>();
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<InscriptionPageVueModeles>();
             builder.Services.AddTransient<InscriptionPage>();

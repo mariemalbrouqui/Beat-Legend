@@ -10,15 +10,17 @@ namespace Beat_Legend.Modeles
         int id;
         string nom;
         int argent;
+        string token;
         List<Carte> collCartes = new();
         #endregion
 
         #region Constructeurs
-        public Profil(int id, string nom, int argent)
+        public Profil(int id, string nom, int argent, string token)
         {
             this.id = id;
             this.nom = nom;
             this.argent = argent;
+            this.token = token;
         }
 
         #endregion
@@ -26,6 +28,7 @@ namespace Beat_Legend.Modeles
         public int Id { get => id; set => id = value; }
         public string Nom { get => nom; set => nom = value; }
         public int Argent { get => argent; set => argent = value; }
+        public string Token { get => token; set => token = value; }
         public List<Carte> CollCartes { get => collCartes; set => collCartes = value; }
         #endregion
 
