@@ -1,10 +1,12 @@
 ﻿using Beat_Legend.Modeles;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace Beat_Legend.Services;
 
 public record TokenResponse(string Token, string? RefreshToken);
+
 public sealed class ServiceApi
 {
     public static ServiceApi Instance { get; } = new();
@@ -14,7 +16,7 @@ public sealed class ServiceApi
         BaseAddress = new Uri("https://api-cartes-g1.fldsio.com/")
     };
 
-    
+    #region Authentification
 
     public async Task<bool> LoginAsync(string username, string password)
     {
@@ -54,41 +56,15 @@ public sealed class ServiceApi
         return await SauverJetonsAsync(result);
     }
 
-    // Exemple d'appel protégé : le jeton est envoyé automatiquement
-
-    public async Task<string> GetDonneesAsync()
+    public Task SeDeconnecterAsync()
     {
-        var response = await _http.GetAsync("cards");
-
-        if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-        {
-            // Une seule tentative de renouvellement, pas de boucle
-            if (await RefreshAsync())
-                response = await _http.GetAsync("cards");
-
-            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-            {
-                await SeDeconnecterAsync();
-                throw new UnauthorizedAccessException("Session expirée.");
-            }
-        }
-
-        response.EnsureSuccessStatusCode();
-        return await response.Content.ReadAsStringAsync();
+        _http.DefaultRequestHeaders.Authorization = null;
+        SecureStorage.Default.Remove("token");
+        SecureStorage.Default.Remove("refresh_token");
+        return Task.CompletedTask;
     }
 
     private async Task<bool> SauverJetonsAsync(TokenResponse? result)
-
-
-    //Récupère une liste de carte depuis l'API
-    public async Task<List<Carte>?> GetCartesAsync()
-    {
-        var reponse = await _http.GetFromJsonAsync<ReponseCartes>("cards");
-        return reponse?.Items;
-    }
-
-    private bool SauverJetons(TokenResponse? result)
-
     {
         if (string.IsNullOrEmpty(result?.Token))
             return false;
@@ -103,18 +79,49 @@ public sealed class ServiceApi
         return true;
     }
 
+    #endregion
 
-    public async Task SeDeconnecterAsync()
+    #region Appels protégés
+
+    // Règle commune : 401 -> un seul refresh -> sinon déconnexion + exception.
+    // Le ViewModel qui appelle attrape UnauthorizedAccessException et redirige.
+    private async Task<HttpResponseMessage> EnvoyerAvecRenouvellementAsync(
+        Func<Task<HttpResponseMessage>> envoyer)
     {
-        _http.DefaultRequestHeaders.Authorization = null;
-        SecureStorage.Default.Remove("token");
-        SecureStorage.Default.Remove("refresh_token");
-        return Task.CompletedTask;
+        var response = await envoyer();
 
+        if (response.StatusCode != HttpStatusCode.Unauthorized)
+            return response;
 
+        // Une seule tentative de renouvellement, pas de boucle
+        if (await RefreshAsync())
+            response = await envoyer();
+
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            await SeDeconnecterAsync();
+            throw new UnauthorizedAccessException("Session expirée.");
+        }
+
+        return response;
     }
+
+    public async Task<string> GetDonneesAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(() => _http.GetAsync("cards"));
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
+    }
+
+    // Récupère une liste de cartes depuis l'API
+    public async Task<List<Carte>?> GetCartesAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(() => _http.GetAsync("cards"));
+        response.EnsureSuccessStatusCode();
+
+        var reponse = await response.Content.ReadFromJsonAsync<ReponseCartes>();
+        return reponse?.Items;
+    }
+
+    #endregion
 }
-
-  
-
-
