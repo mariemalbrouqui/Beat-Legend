@@ -11,9 +11,6 @@ namespace Beat_Legend.Modeles
         string nom;
         int argent;
         string token;
-
-     
-
         List<Carte> collCartes = new();
         #endregion
 

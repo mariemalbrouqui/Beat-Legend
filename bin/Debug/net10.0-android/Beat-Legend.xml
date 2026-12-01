@@ -91,6 +91,12 @@
         <member name="P:Beat_Legend.VuesModeles.InscriptionPageVueModeles.AllerVersConnexionCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:Beat_Legend.VuesModeles.InscriptionPageVueModeles.AllerVersConnexionAsync"/>.</summary>
         </member>
+        <member name="T:Beat_Legend.VuesModeles.ProfilVuesModeles">
+            <inheritdoc/>
+        </member>
+        <member name="P:Beat_Legend.VuesModeles.ProfilVuesModeles.ValeurTotale">
+            <inheritdoc cref="F:Beat_Legend.VuesModeles.ProfilVuesModeles.valeurTotale"/>
+        </member>
         <member name="T:Beat_Legend.Resource">
             <summary>
             Android Resource Designer class.

@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Beat-Legend" mvid="22a9920867554a7bb74cd25148b9b819">
+<api type="debug" assembly-name="Beat-Legend" mvid="dbf629c5b0464c6ebf093b861301758c">
   <java-to-managed>
     <entry java-name="crc64fe965ab3aee34304/MainActivity" managed-name="Beat_Legend.MainActivity, Beat-Legend" managed-type-token-id="33554446" />
     <entry java-name="crc64fe965ab3aee34304/MainApplication" managed-name="Beat_Legend.MainApplication, Beat-Legend" managed-type-token-id="33554447" />

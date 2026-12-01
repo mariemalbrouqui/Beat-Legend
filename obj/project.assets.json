@@ -14046,7 +14046,7 @@
       ]
     },
     "Microsoft.Maui.Controls.Build.Tasks/10.0.110": {
-      "sha512": "nlx1MNJ0cilK96Ms5XV2lMv1d5Re35USbsH+TueRnyl2b8dHmPWX4BweWMFduZ+6UMZx0nVBXfVmVQOUzN6Czw==",
+      "sha512": "+7Jg5SjRq0FvZLI2fT7HqLA01D+iywvYqFcCdJiYUO3GHh6EdQczyBvdDBjxd40OBK+taJp81ttNy/6mTYxMpQ==",
       "type": "package",
       "path": "microsoft.maui.controls.build.tasks/10.0.110",
       "files": [
@@ -14682,7 +14682,7 @@
       ]
     },
     "Microsoft.Maui.Resizetizer/10.0.110": {
-      "sha512": "9bZazYscLysSfLG5Wg1nxiY8JgcfZbsnHVE+jvdGALPCWV8tdCRyIpjtE2PSrv+TG/TF32pc9DsmX/exD21AWg==",
+      "sha512": "8b911sZEcqcQcJbtUaeaPJSkg+9tIbJ1Wz2s9UY13eqZFAeCgqOQbb/03kdlaV7cRTU/shS1ot52+536mlsp/g==",
       "type": "package",
       "path": "microsoft.maui.resizetizer/10.0.110",
       "files": [
@@ -19133,24 +19133,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Utilisateur\\.nuget\\packages\\": {},
+    "C:\\Users\\mmalb\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
+      "projectUniqueName": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
       "projectName": "Beat-Legend",
-      "projectPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
-      "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\obj\\",
+      "projectPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\Beat-Legend.csproj",
+      "packagesPath": "C:\\Users\\mmalb\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\mmalb\\source\\repos\\rendus-2026-2027-malbrouqui-marie\\Beat-Legend\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\mmalb\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
