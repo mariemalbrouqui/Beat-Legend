@@ -1,24 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj": {}
+    "C:\\Users\\kprigent\\source\\repos\\Beat-Legend2\\Beat-Legend.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj": {
+    "C:\\Users\\kprigent\\source\\repos\\Beat-Legend2\\Beat-Legend.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
+        "projectUniqueName": "C:\\Users\\kprigent\\source\\repos\\Beat-Legend2\\Beat-Legend.csproj",
         "projectName": "Beat-Legend",
-        "projectPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\Beat-Legend.csproj",
-        "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Utilisateur\\Documents\\Best-Legend-Bis\\Beat-Legend\\obj\\",
+        "projectPath": "C:\\Users\\kprigent\\source\\repos\\Beat-Legend2\\Beat-Legend.csproj",
+        "packagesPath": "C:\\Users\\kprigent\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\kprigent\\source\\repos\\Beat-Legend2\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\kprigent\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -53,7 +53,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0-android": {
@@ -70,12 +70,12 @@
             },
             "Microsoft.Maui.Controls": {
               "target": "Package",
-              "version": "[10.0.110, )"
+              "version": "[10.0.20, )"
             },
             "Microsoft.NET.ILLink.Tasks": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.12, )",
               "autoReferenced": true
             },
             "Newtonsoft.Json": {
@@ -94,24 +94,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.Android.Ref.36",
-              "version": "[36.1.118, 36.1.118]"
-            },
-            {
-              "name": "Microsoft.Android.Runtime.36.android",
-              "version": "[36.1.118, 36.1.118]"
-            },
-            {
-              "name": "Microsoft.Android.Runtime.Mono.36.android-arm64",
-              "version": "[36.1.118, 36.1.118]"
-            },
-            {
-              "name": "Microsoft.Android.Runtime.Mono.36.android-x64",
-              "version": "[36.1.118, 36.1.118]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.Android": {
               "privateAssets": "all"
@@ -123,7 +105,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -413,7 +395,7 @@
             },
             "Microsoft.Maui.Controls": {
               "target": "Package",
-              "version": "[10.0.110, )"
+              "version": "[10.0.20, )"
             },
             "Newtonsoft.Json": {
               "target": "Package",
@@ -434,7 +416,7 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.Windows.SDK.NET.Ref",
-              "version": "[10.0.19041.87, 10.0.19041.87]"
+              "version": "[10.0.19041.57, 10.0.19041.57]"
             }
           ],
           "frameworkReferences": {
@@ -445,7 +427,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
