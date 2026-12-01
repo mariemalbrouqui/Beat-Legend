@@ -11,28 +11,45 @@ namespace Beat_Legend.VuesModeles
         #region Attributs
         [ObservableProperty]
         private decimal valeurTotale;
+        [ObservableProperty]
+        private string nomUtilisateur;
 
-        
+        [ObservableProperty]
+        private string argentUtilisateur;
         #endregion
 
         #region Constructeurs
-            public ProfilVuesModeles()
+        public ProfilVuesModeles()
                     {
                     }
         #endregion
+
+        #region Getters et Setters
+        #endregion
+
         #region Méthodes
-        //public void CalculerValeurTotale()
-        //{
-        //    if (Profil.Actuel != null)
-        //    {
-        //        decimal total = 0;
-        //        foreach (var carte in Profil.Actuel.CollCartes)
-        //        {
-        //            total += carte.Quote?.Prix ?? 0;
-        //        }
-        //        ValeurTotale = total;
-        //    }
-        //}
+        public void CalculerValeurTotale()
+        {
+            if (Profil.Actuel != null)
+            {
+                decimal total = 0;
+                foreach (var carte in Profil.Actuel.CollCartes)
+                {
+                    total += carte.Quote?.Prix ?? 0;
+                }
+                ValeurTotale = total;
+            }
+        }
+
+        private void ChargerProfil()
+        {
+            if (Profil.Actuel != null)
+            {
+                NomUtilisateur = Profil.Actuel.Nom;
+                ArgentUtilisateur = Profil.Actuel.Argent.ToString();
+            }
+        }
+
         #endregion
     }
 }

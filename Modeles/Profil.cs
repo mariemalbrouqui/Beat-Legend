@@ -15,6 +15,9 @@ namespace Beat_Legend.Modeles
         #endregion
 
         #region Constructeurs
+        public Profil()
+        {
+        }
         public Profil(int id, string nom, int argent, string token)
         {
             this.id = id;
@@ -67,11 +70,5 @@ namespace Beat_Legend.Modeles
         }
 
         }
-    }
-
-
-
         #endregion
-
-
-
+}
