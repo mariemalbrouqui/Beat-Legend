@@ -23,19 +23,43 @@ public sealed class ServiceApi
         return await SeConnecterAsync(username, password);
     }
 
+ 
     public async Task<bool> SeConnecterAsync(string username, string password)
     {
-        var response = await _http.PostAsJsonAsync("auth/login", new { username, password });
-        if (!response.IsSuccessStatusCode) return false;
+        var response = await _http.PostAsJsonAsync(
+            "auth/login",
+            new { username, password }
+        );
+
+        if (!response.IsSuccessStatusCode)
+            return false;
 
         var result = await response.Content.ReadFromJsonAsync<TokenResponse>();
-        return await SauverJetonsAsync(result);
+
+        if (!await SauverJetonsAsync(result))
+            return false;
+
+        var profil = await GetProfilAsync();
+
+        return profil != null;
     }
     public async Task<Profil?> GetProfilAsync()
+
     {
-        var response = await EnvoyerAvecRenouvellementAsync(() => _http.GetAsync(""));
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync("")
+        );
+
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<Profil>();
+
+        var profil = await response.Content.ReadFromJsonAsync<Profil>();
+
+        if (profil != null)
+        {
+            Profil.Definir(profil);
+        }
+
+        return profil;
     }
     public async Task<string?> InscrireAsync(string username, string password)
     {

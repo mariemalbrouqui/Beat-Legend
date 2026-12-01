@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    x:Class="Beat_Legend.Vues.CarteView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Spacing="4" HorizontalOptions="Fill">
+
+        <Border
+            x:Name="Card"
+            WidthRequest="110"
+            HeightRequest="175"
+            HorizontalOptions="Fill"
+            BackgroundColor="{Binding Rarete.CouleurFond}"
+            Stroke="{Binding Rarete.CouleurBordure}"
+            StrokeThickness="2"
+            StrokeShape="RoundRectangle 10"
+            Padding="0">
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="{Binding Rarete.CouleurOmbre}"
+                    Offset="0,3"
+                    Radius="6"
+                    Opacity="{Binding Rarete.OpaciteOmbre}" />
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCardTapped" />
+            </Border.GestureRecognizers>
+
+            <Grid>
+
+                <!-- RECTO -->
+                <Grid
+                    x:Name="FrontFace"
+                    IsVisible="True"
+                    Padding="5"
+                    RowDefinitions="Auto,Auto,*,Auto"
+                    RowSpacing="3">
+
+                    <Grid
+                        Grid.Row="0"
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="2">
+
+                        <Label
+                            Text="{Binding Artiste.Nom}"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="{Binding Rarete.CouleurTexte}"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="✦"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="{Binding Rarete.CouleurSecondaire}"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <HorizontalStackLayout
+                        Grid.Row="1"
+                        Spacing="3">
+
+                        <Label
+                            Text="{Binding Artiste.Drapeau}"
+                            FontSize="9"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Text="{Binding Artiste.Nationalite}"
+                            FontSize="7"
+                            FontAttributes="Bold"
+                            TextColor="{Binding Rarete.CouleurSecondaire}"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="1"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Border
+                        Grid.Row="2"
+                        BackgroundColor="#242424"
+                        Stroke="{Binding Rarete.CouleurBordure}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 5"
+                        Padding="0"
+                        Margin="0,2">
+
+                        <Grid>
+                            <Image
+                                Source="{Binding Artiste.Image}"
+                                Aspect="AspectFill"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Fill" />
+
+                            <BoxView>
+                                <BoxView.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="0,0"
+                                        EndPoint="0,1">
+                                        <GradientStop
+                                            Color="#00000000"
+                                            Offset="0.4" />
+                                        <GradientStop
+                                            Color="#50000000"
+                                            Offset="1" />
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+                            <BoxView>
+                                <BoxView.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="0,0"
+                                        EndPoint="1,1">
+                                        <GradientStop
+                                            Color="#18FFFFFF"
+                                            Offset="0" />
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="0.4" />
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="1" />
+                                    </LinearGradientBrush>
+                                </BoxView.Background>
+                            </BoxView>
+
+                            <Border
+                                Margin="3"
+                                BackgroundColor="Transparent"
+                                Stroke="#35FFFFFF"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 3" />
+                        </Grid>
+                    </Border>
+
+                    <Grid
+                        Grid.Row="3"
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="2"
+                        Margin="0,2,0,0">
+
+                        <HorizontalStackLayout
+                            Spacing="2"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="✦"
+                                TextColor="{Binding Rarete.CouleurSecondaire}"
+                                FontSize="8" />
+
+                            <Label
+                                Text="{Binding Rarete.Nom}"
+                                TextColor="{Binding Rarete.CouleurSecondaire}"
+                                FontSize="6"
+                                FontAttributes="Bold"
+                                LineBreakMode="TailTruncation"
+                                MaxLines="1" />
+                        </HorizontalStackLayout>
+
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="#FFFFFF30"
+                            Stroke="{Binding Rarete.CouleurBordure}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 4"
+                            Padding="3,1">
+
+                            <Label
+                                Text="{Binding Artiste.Style}"
+                                TextColor="{Binding Rarete.CouleurTexte}"
+                                FontSize="6"
+                                FontAttributes="Bold"
+                                LineBreakMode="TailTruncation"
+                                MaxLines="1" />
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- VERSO -->
+                <Grid
+                    x:Name="BackFace"
+                    IsVisible="False"
+                    Padding="9"
+                    RowDefinitions="Auto,Auto,*,Auto"
+                    RowSpacing="5">
+
+                    <Label
+                        Grid.Row="0"
+                        Text="INFORMATIONS"
+                        FontSize="9"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{Binding Rarete.CouleurSecondaire}" />
+
+                    <BoxView
+                        Grid.Row="1"
+                        HeightRequest="1"
+                        Color="{Binding Rarete.CouleurBordure}" />
+
+                    <VerticalStackLayout
+                        Grid.Row="2"
+                        Spacing="5"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="{Binding Artiste.Nom}"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{Binding Rarete.CouleurTexte}"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="2" />
+
+                        <Label
+                            Text="{Binding Artiste.Drapeau}"
+                            FontSize="16"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="{Binding Artiste.Nationalite}"
+                            FontSize="8"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{Binding Rarete.CouleurSecondaire}" />
+
+                        <Label
+                            Text="{Binding Artiste.Style}"
+                            FontSize="8"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{Binding Rarete.CouleurTexte}" />
+
+                        <BoxView
+                            HeightRequest="1"
+                            Color="{Binding Rarete.CouleurBordure}"
+                            Margin="0,2" />
+
+                        <Label
+                            Text="PRIX ACTUEL"
+                            FontSize="7"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center"
+                            TextColor="{Binding Rarete.CouleurSecondaire}" />
+
+                        <HorizontalStackLayout
+                            Spacing="4"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="{Binding Artiste.Quote.Prix, StringFormat='{0:F2}'}"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="{Binding Rarete.CouleurTexte}"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Text="{Binding Artiste.Quote.Devise}"
+                                FontSize="8"
+                                FontAttributes="Bold"
+                                TextColor="{Binding Rarete.CouleurSecondaire}"
+                                VerticalOptions="Center" />
+
+                        </HorizontalStackLayout>
+
+
+
+                    </VerticalStackLayout>
+
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentView>

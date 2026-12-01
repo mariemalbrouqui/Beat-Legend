@@ -23,20 +23,32 @@
                TextColor="Black"
                PlaceholderColor="Gray" />
 
-        <Entry Placeholder="Password"
-               IsPassword="True"
-               Text="{Binding Password}"
-               BackgroundColor="White"
-               TextColor="Black"
-               PlaceholderColor="Gray" />
+        <Grid ColumnDefinitions="*,Auto"
+      BackgroundColor="White">
+
+            <Entry Grid.Column="0"
+           Placeholder="Password"
+           Text="{Binding Password}"
+           IsPassword="{Binding MotDePasseMasque}"
+           TextColor="Black"
+           PlaceholderColor="Gray"/>
+
+            <Button Grid.Column="1"
+            Text="👁"
+            WidthRequest="50"
+            BackgroundColor="Red"
+            TextColor="White"
+            Command="{Binding ChangerVisibiliteMotDePasseCommand}" />
+
+        </Grid>
 
         <Button Text="Se connecter"
                 Command="{Binding SeConnecterCommand}"
                 IsEnabled="{Binding EstDisponible}"
                 BackgroundColor="White"
-                TextColor="#1E3A8A" 
-                Clicked="Accueil_Clicked"/>
-        
+                TextColor="#1E3A8A" />
+
+
         <Button Text="S'inscrire"
                 Command="{Binding AllerVersInscriptionCommand}" 
                 BackgroundColor="White"
