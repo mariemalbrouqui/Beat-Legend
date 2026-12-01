@@ -1,6 +1,7 @@
 using Beat_Legend.Modeles;
 using Beat_Legend.Services;
 using Beat_Legend.Vues;
+using Beat_Legend.VuesModeles;
 
 
 namespace Beat_Legend.Vues;
@@ -12,7 +13,7 @@ public partial class AccueilPage : ContentPage
     public AccueilPage()
     {
         InitializeComponent();
-        BindingContext = this;
+        BindingContext = new AccueilVuesModeles();
     }
 
     private async void Collection_Clicked(object sender, EventArgs e)
@@ -50,31 +51,6 @@ public partial class AccueilPage : ContentPage
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 
-    private async void ChargerCartePlusChere()
-    {
-        List<Carte> cartes = await service.GetCartesAsync();
-
-        Carte cartePlusChere = null;
-
-        foreach (Carte carte in cartes)
-        {
-            if (carte.Quote == null)
-                continue;
-
-            if (cartePlusChere == null ||
-                carte.Quote.Prix > cartePlusChere.Quote.Prix)
-            {
-                cartePlusChere = carte;
-            }
-        }
-
-        if (cartePlusChere != null)
-        {
-            NomCarteLabel.Text = cartePlusChere.Nom;
-            PrixCarteLabel.Text = $"{cartePlusChere.Quote.Prix} {cartePlusChere.Quote.Currency}";
-            ImageCarte.Source = cartePlusChere.ImageUrl;
-        }
-    }
 }
 
     //// =========================
