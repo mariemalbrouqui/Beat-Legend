@@ -61,7 +61,7 @@
 
 
         <!-- ========================= -->
-        <!-- ARTISTE / ENCHERE -->
+        <!-- ARTISTE -->
         <!-- ========================= -->
         <Grid Grid.Row="1"
               Padding="15,5"
@@ -69,38 +69,23 @@
               BackgroundColor="White">
 
             <!-- Image -->
-            <Border Grid.Column="0"
-                    WidthRequest="42"
-                    HeightRequest="55"
-                    BackgroundColor="#D9D9D9"
-                    StrokeThickness="0"
-                    VerticalOptions="Center">
-
-                <Label Text="Carte mise&#10;aux enchère"
-                       FontSize="7"
-                       TextColor="#555"
-                       HorizontalTextAlignment="Center"
-                       VerticalTextAlignment="Center"/>
-            </Border>
+            <Image
+                x:Name="ImageCarte"
+                HeightRequest="200"/>
 
             <!-- Informations artiste -->
             <VerticalStackLayout Grid.Column="1"
                                  Margin="15,0,0,0"
                                  VerticalOptions="Center">
 
-                <Label Text="Nom de l'artiste"
-                       FontSize="10"
-                       TextColor="#222"/>
+                <Label
+                x:Name="NomCarteLabel"
+                FontSize="20"/>
 
-                <Label Text="Rareté"
-                       FontSize="10"
-                       TextColor="#222"/>
+                <Label
+                x:Name="PrixCarteLabel"
+                FontSize="16"/>
 
-                <Label Text="A retrouvé au enchère dans : 21:32"
-                       FontSize="9"
-                       TextColor="#D71920"
-                       HorizontalOptions="End"
-                       Margin="0,7,0,0"/>
             </VerticalStackLayout>
 
             <BoxView Grid.ColumnSpan="3"
