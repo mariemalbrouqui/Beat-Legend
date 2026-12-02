@@ -45,7 +45,7 @@
                        FontSize="21"
                        TextColor="#222"/>
 
-                <Label Text="1,000,000"
+                <Label Text="{Binding ArgentUtilisateur, StringFormat='Argent : {0}'}"
                        FontSize="14"
                        FontAttributes="Bold"
                        TextColor="#222"/>
@@ -96,13 +96,13 @@
                                FontSize="23"
                                TextColor="#111111"/>
 
-                        <Label Text="Valeur totale de la"
+                        <Label Text="{Binding ArgentUtilisateur, StringFormat='Valeur totale de la : {0:F2}'}"
                                FontSize="14"
                                TextColor="#444444"/>
 
                         <HorizontalStackLayout Spacing="3">
 
-                            <Label Text="{Binding Profil.ValeurTotale, StringFormat='collection : {0:F2}'}"
+                            <Label Text="{Binding ValeurTotale, StringFormat='Valeur de la collection : {0:F2}'}"
                                    FontSize="14"
                                    TextColor="#444444"/>
 

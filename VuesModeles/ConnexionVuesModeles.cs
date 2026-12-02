@@ -65,17 +65,16 @@ public partial class ConnexionVuesModeles : ObservableObject
         }
 
         EstOccupe = true;
-        Message = "";
+        Message = string.Empty;
 
         try
         {
+            bool reussite = await serviceApi.SeConnecterAsync(
+                Username.Trim(),
+                Password);
 
-            await serviceApi.SeConnecterAsync(
-                Username.Trim(), Password);
-            Password = "";
-            await Application.Current!.Windows[0].Page!.Navigation.PushAsync(new AppShell());
-
-            bool reussite = await serviceApi.SeConnecterAsync(Username.Trim(), Password);
+            System.Diagnostics.Debug.WriteLine(
+                $"Connexion réussie : {reussite}");
 
             if (!reussite)
             {
@@ -89,18 +88,17 @@ public partial class ConnexionVuesModeles : ObservableObject
             // Connexion réussie : on réactive le menu puis on va à l'accueil
             Shell.Current.FlyoutBehavior = FlyoutBehavior.Flyout;
             await Shell.Current.GoToAsync("//AccueilPage");
-
         }
-
         catch (Exception erreur)
         {
             Message = erreur.Message;
         }
         finally
         {
-            estOccupe = false;
+            EstOccupe = false;
         }
     }
+
 
 
 
@@ -114,4 +112,6 @@ public partial class ConnexionVuesModeles : ObservableObject
 
 
 }
+
     #endregion
+}

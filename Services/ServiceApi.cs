@@ -5,7 +5,11 @@ using System.Net.Http.Json;
 
 namespace Beat_Legend.Services;
 
-public record TokenResponse(string Token, string? RefreshToken);
+public record UserDto(Guid Id, string Username, string? DisplayName, int Balance);
+public record TokenResponse(string AccessToken,
+    string? RefreshToken,
+    int ExpiresIn,
+    UserDto? User);
 
 public sealed class ServiceApi
 {
@@ -26,10 +30,7 @@ public sealed class ServiceApi
  
     public async Task<bool> SeConnecterAsync(string username, string password)
     {
-        var response = await _http.PostAsJsonAsync(
-            "auth/login",
-            new { username, password }
-        );
+        var response = await _http.PostAsJsonAsync("auth/login", new { username, password });
 
         if (!response.IsSuccessStatusCode)
             return false;
@@ -39,28 +40,36 @@ public sealed class ServiceApi
         if (!await SauverJetonsAsync(result))
             return false;
 
-        var profil = await GetProfilAsync();
+        if (result!.User == null)
+            return false;
 
-        return profil != null;
+        Profil.Definir(new Profil(
+            result.User.Id,
+            result.User.DisplayName ?? result.User.Username,
+            result.User.Balance,
+            result.AccessToken));
+
+        return true;
+
     }
-    public async Task<Profil?> GetProfilAsync()
 
+
+    public async Task<Profil?> GetProfilAsync()
     {
         var response = await EnvoyerAvecRenouvellementAsync(
-            () => _http.GetAsync("")
-        );
+        () => _http.GetAsync("auth/me")
+    );
 
         response.EnsureSuccessStatusCode();
 
-        var profil = await response.Content.ReadFromJsonAsync<Profil>();
+        var json = await response.Content.ReadAsStringAsync();
 
-        if (profil != null)
-        {
-            Profil.Definir(profil);
-        }
+        System.Diagnostics.Debug.WriteLine("=== JSON ===");
+        System.Diagnostics.Debug.WriteLine(json);
 
-        return profil;
+        return null;
     }
+
     public async Task<string?> InscrireAsync(string username, string password)
     {
         var response = await _http.PostAsJsonAsync("auth/register", new { username, password });
@@ -96,16 +105,16 @@ public sealed class ServiceApi
 
     private async Task<bool> SauverJetonsAsync(TokenResponse? result)
     {
-        if (string.IsNullOrEmpty(result?.Token))
+        if (string.IsNullOrEmpty(result?.AccessToken))
             return false;
 
-        await SecureStorage.Default.SetAsync("token", result.Token);
+        await SecureStorage.Default.SetAsync("token", result.AccessToken);
 
         if (!string.IsNullOrEmpty(result.RefreshToken))
             await SecureStorage.Default.SetAsync("refresh_token", result.RefreshToken);
 
         _http.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", result.Token);
+            new AuthenticationHeaderValue("Bearer", result.AccessToken);
         return true;
     }
 

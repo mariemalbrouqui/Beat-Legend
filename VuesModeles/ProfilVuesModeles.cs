@@ -20,8 +20,10 @@ namespace Beat_Legend.VuesModeles
 
         #region Constructeurs
         public ProfilVuesModeles()
-                    {
-                    }
+        {
+            ChargerProfil();
+            CalculerValeurTotale();
+        }
         #endregion
 
         #region Getters et Setters
@@ -47,6 +49,14 @@ namespace Beat_Legend.VuesModeles
             {
                 NomUtilisateur = Profil.Actuel.Nom;
                 ArgentUtilisateur = Profil.Actuel.Argent.ToString();
+
+                System.Diagnostics.Debug.WriteLine(
+                    $"Nom = {NomUtilisateur}");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "Profil.Actuel est NULL");
             }
         }
 
