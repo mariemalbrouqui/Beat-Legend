@@ -1,7 +1,19 @@
 ﻿
 using Beat_Legend.Services;
 using Beat_Legend.Vues;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
+public partial class SeDeconnecterVueModeles : ObservableObject
+{
+    [RelayCommand]
+    private async Task SeDeconnecter()
+    {
+        ServiceApi.Instance.SeDeconnecter();
+        Application.Current.MainPage = new NavigationPage(new ConnexionPage());
+    }
+}
+
 
 namespace Beat_Legend.VuesModeles
 {
@@ -29,3 +41,4 @@ namespace Beat_Legend.VuesModeles
         }
     }
 }
+

@@ -94,12 +94,12 @@ public sealed class ServiceApi
         return await SauverJetonsAsync(result);
     }
 
-    public Task SeDeconnecterAsync()
+    public void SeDeconnecter()
     {
         _http.DefaultRequestHeaders.Authorization = null;
         SecureStorage.Default.Remove("token");
         SecureStorage.Default.Remove("refresh_token");
-        return Task.CompletedTask;
+        
     }
 
     private async Task<bool> SauverJetonsAsync(TokenResponse? result)
@@ -137,7 +137,7 @@ public sealed class ServiceApi
 
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            await SeDeconnecterAsync();
+            ServiceApi.Instance.SeDeconnecter();
             throw new UnauthorizedAccessException("Session expirée.");
         }
 
