@@ -70,33 +70,26 @@ public partial class ConnexionVuesModeles : ObservableObject
         }
 
         EstOccupe = true;
-        Message = string.Empty;
+        Message = "";
 
         try
         {
-            bool reussite = await serviceApi.SeConnecterAsync(
+            await serviceApi.SeConnecterAsync(
                 Username.Trim(), Password);
-
-            if (!reussite)
-            {
-                Message = "Identifiants incorrects.";
-                return;
-            }
-
-            Password = string.Empty;
-
-            Shell.Current.FlyoutBehavior = FlyoutBehavior.Flyout;
-            await Shell.Current.GoToAsync("//AccueilPage");
+            Password = "";
+            await Application.Current!.Windows[0].Page!.Navigation.PushAsync(new AppShell());
         }
+
         catch (Exception erreur)
         {
             Message = erreur.Message;
         }
         finally
         {
-            EstOccupe = false;
+            estOccupe = false;
         }
     }
+
 
     // Effacer les champs de connexion
     public void ViderChamps()

@@ -12,7 +12,7 @@ namespace Beat_Legend
             InitializeComponent();
 
             
-            BindingContext = new DeconnexionVuesModeles();
+            BindingContext = new SeDeconnecterVueModeles();
 
             Routing.RegisterRoute(nameof(InscriptionPage), typeof(InscriptionPage));
             Routing.RegisterRoute(nameof(AccueilPage), typeof(AccueilPage));
