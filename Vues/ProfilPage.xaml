@@ -92,7 +92,7 @@
                         Spacing="3"
                         VerticalOptions="Center">
 
-                        <Label Text="{Binding Profil.Nom}"
+                        <Label Text="{Binding NomUtilisateur}"
                                FontSize="23"
                                TextColor="#111111"/>
 

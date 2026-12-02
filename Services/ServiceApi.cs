@@ -152,5 +152,26 @@ public sealed class ServiceApi
         return reponse?.Items;
     }
 
+    public async Task<Carte> GetCartePlusChereAsync()
+    {
+        List<Carte> cartes = await GetCartesAsync();
+
+        Carte cartePlusChere = null;
+
+        foreach (Carte carte in cartes)
+        {
+            if (carte.Quote == null)
+                continue;
+
+            if (cartePlusChere == null ||
+                carte.Quote.Prix > cartePlusChere.Quote.Prix)
+            {
+                cartePlusChere = carte;
+            }
+        }
+
+        return cartePlusChere;
+    }
+
     #endregion
 }

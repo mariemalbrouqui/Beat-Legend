@@ -7,7 +7,7 @@
              BackgroundColor="#1E3A8A"
              Shell.FlyoutBehavior="Disabled"
              Title="Connexion">
-            
+
 
     <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
 
@@ -23,31 +23,19 @@
                TextColor="Black"
                PlaceholderColor="Gray" />
 
-        <Grid ColumnDefinitions="*,Auto"
-      BackgroundColor="White">
-
-            <Entry Grid.Column="0"
-           Placeholder="Password"
-           Text="{Binding Password}"
-           IsPassword="{Binding MotDePasseMasque}"
-           TextColor="Black"
-           PlaceholderColor="Gray"/>
-
-            <Button Grid.Column="1"
-            Text="👁"
-            WidthRequest="50"
-            BackgroundColor="Red"
-            TextColor="White"
-            Command="{Binding ChangerVisibiliteMotDePasseCommand}" />
-
-        </Grid>
+        <Entry Placeholder="Password"
+               IsPassword="True"
+               Text="{Binding Password}"
+               BackgroundColor="White"
+               TextColor="Black"
+               PlaceholderColor="Gray" />
 
         <Button Text="Se connecter"
                 Command="{Binding SeConnecterCommand}"
                 IsEnabled="{Binding EstDisponible}"
                 BackgroundColor="White"
-                TextColor="#1E3A8A" />
-
+                TextColor="#1E3A8A" 
+                Clicked="Accueil_Clicked"/>
 
         <Button Text="S'inscrire"
                 Command="{Binding AllerVersInscriptionCommand}" 

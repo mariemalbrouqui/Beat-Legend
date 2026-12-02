@@ -3,6 +3,7 @@ using Beat_Legend.Services;
 using Beat_Legend.Vues;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+
 public partial class SeDeconnecterVueModeles : ObservableObject
 {
     [RelayCommand]
@@ -12,3 +13,32 @@ public partial class SeDeconnecterVueModeles : ObservableObject
         Application.Current.MainPage = new NavigationPage(new ConnexionPage());
     }
 }
+
+
+namespace Beat_Legend.VuesModeles
+{
+    public partial class DeconnexionVuesModeles
+    {
+        [RelayCommand]
+        private async Task SeDeconnecterAsync()
+        {
+            bool confirme = await Shell.Current.DisplayAlertAsync(
+                "Déconnexion",
+                "Êtes-vous sûr de vouloir vous déconnecter ?",
+                "Oui",
+                "Non");
+
+            if (!confirme)
+            {
+                return;
+            }
+
+            SecureStorage.Default.Remove("token");
+            await ServiceApi.Instance.SeDeconnecterAsync();
+            Shell.Current.FlyoutIsPresented = false;
+            Shell.Current.FlyoutBehavior = FlyoutBehavior.Disabled;
+            await Shell.Current.GoToAsync($"//{nameof(ConnexionPage)}");
+        }
+    }
+}
+

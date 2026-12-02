@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "common",
+    "Nom": "Commune",
+    "CouleurFond": "#30343B",
+    "CouleurTexte": "#FFFFFF",
+    "CouleurBordure": "#9AA0A6",
+    "CouleurSecondaire": "#D0D4D8",
+    "CouleurOmbre": "#000000",
+    "OpaciteOmbre": 0.35
+  },
+  {
+    "Id": "rare",
+    "Nom": "Rare",
+    "CouleurFond": "#172B50",
+    "CouleurTexte": "#FFFFFF",
+    "CouleurBordure": "#4F8FE8",
+    "CouleurSecondaire": "#A9CCFF",
+    "CouleurOmbre": "#2368C4",
+    "OpaciteOmbre": 0.45
+  },
+  {
+    "Id": "epic",
+    "Nom": "Epique",
+    "CouleurFond": "#3A1F50",
+    "CouleurTexte": "#FFFFFF",
+    "CouleurBordure": "#B36AE2",
+    "CouleurSecondaire": "#E1B8FF",
+    "CouleurOmbre": "#8D35C7",
+    "OpaciteOmbre": 0.5
+  },
+  {
+    "Id": "legendary",
+    "Nom": "Légendaire",
+    "CouleurFond": "#503817",
+    "CouleurTexte": "#FFFFFF",
+    "CouleurBordure": "#F2C14E",
+    "CouleurSecondaire": "#FFE29A",
+    "CouleurOmbre": "#D99A18",
+    "OpaciteOmbre": 0.55
+  }
+]

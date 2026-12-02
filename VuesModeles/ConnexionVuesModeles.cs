@@ -7,16 +7,23 @@ namespace Beat_Legend.VuesModeles;
 
 public partial class ConnexionVuesModeles : ObservableObject
 {
+    #region Attributs
     private readonly ServiceApi serviceApi = ServiceApi.Instance;
-
-    [ObservableProperty]
     private string username = string.Empty;
+    public string Username
+    {
+        get => username;
+        set => SetProperty(ref username, value);
+    }
 
-    [ObservableProperty]
     private string password = string.Empty;
+    public string Password
+    {
+        get => password;
+        set => SetProperty(ref password, value);
+    }
 
     private string message = string.Empty;
-
     public string Message
     {
         get => message;
@@ -24,24 +31,7 @@ public partial class ConnexionVuesModeles : ObservableObject
     }
 
     private bool estOccupe;
-
-    [ObservableProperty]
-    private bool motDePasseVisible;
-
-    public bool MotDePasseMasque => !motDePasseVisible;
-
-    partial void OnMotDePasseVisibleChanged(bool value)
-    {
-        OnPropertyChanged(nameof(MotDePasseMasque));
-    }
-
-    [RelayCommand]
-    private void ChangerVisibiliteMotDePasse()
-    {
-        MotDePasseVisible = !MotDePasseVisible;
-    }
-
-    public bool EstOccupe
+        public bool EstOccupe
     {
         get => estOccupe;
         set
@@ -49,21 +39,26 @@ public partial class ConnexionVuesModeles : ObservableObject
             if (SetProperty(ref estOccupe, value))
             {
                 OnPropertyChanged(nameof(EstDisponible));
-                SeConnecterCommand.NotifyCanExecuteChanged();
+                (SeConnecterCommand as IRelayCommand)?.NotifyCanExecuteChanged();
             }
         }
     }
+    #endregion
 
-    public bool EstDisponible => !EstOccupe;
+    #region Propriétés calculées
+    public bool EstDisponible => !EstOccupe; // elle sert à désactiver le bouton pendant l'appel réseau.
+    #endregion
 
-    [RelayCommand]
+    #region Méthodes
+    [RelayCommand] // [RelayCommand]  génère une propirété SeConnecterCommand  à laquelle le bouton se liera. le if empêche un double clic de lancer deux connexions.
+
+
     private async Task SeConnecterAsync()
     {
         if (EstOccupe)
             return;
 
-        if (string.IsNullOrWhiteSpace(Username) ||
-            string.IsNullOrWhiteSpace(Password))
+        if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
         {
             Message = "Saisissez les deux identifiants.";
             return;
@@ -74,10 +69,27 @@ public partial class ConnexionVuesModeles : ObservableObject
 
         try
         {
+
             await serviceApi.SeConnecterAsync(
                 Username.Trim(), Password);
             Password = "";
             await Application.Current!.Windows[0].Page!.Navigation.PushAsync(new AppShell());
+
+            bool reussite = await serviceApi.SeConnecterAsync(Username.Trim(), Password);
+
+            if (!reussite)
+            {
+                Message = "Identifiants incorrects.";
+                return;
+            }
+
+            // Effacer le mot de passe (la propriété met aussi l'écran à jour)
+            Password = string.Empty;
+
+            // Connexion réussie : on réactive le menu puis on va à l'accueil
+            Shell.Current.FlyoutBehavior = FlyoutBehavior.Flyout;
+            await Shell.Current.GoToAsync("//AccueilPage");
+
         }
 
         catch (Exception erreur)
@@ -91,6 +103,7 @@ public partial class ConnexionVuesModeles : ObservableObject
     }
 
 
+
     // Effacer les champs de connexion
     public void ViderChamps()
     {
@@ -98,4 +111,7 @@ public partial class ConnexionVuesModeles : ObservableObject
         Password = string.Empty;
         Message = string.Empty;
     }
+
+
 }
+    #endregion

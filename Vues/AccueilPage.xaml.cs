@@ -1,4 +1,7 @@
+using Beat_Legend.Modeles;
+using Beat_Legend.Services;
 using Beat_Legend.Vues;
+using Beat_Legend.VuesModeles;
 
 
 namespace Beat_Legend.Vues;
@@ -6,10 +9,11 @@ namespace Beat_Legend.Vues;
 
 public partial class AccueilPage : ContentPage
 {
+    ServiceApi service = new ServiceApi();
     public AccueilPage()
     {
         InitializeComponent();
-        BindingContext = this;
+        BindingContext = new AccueilVuesModeles();
     }
 
     private async void Collection_Clicked(object sender, EventArgs e)
@@ -47,6 +51,8 @@ public partial class AccueilPage : ContentPage
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 
+}
+
     //// =========================
     //// BOUTIQUE
     //// =========================
@@ -58,4 +64,3 @@ public partial class AccueilPage : ContentPage
     //        "Ouverture de la boutique",
     //        "OK");
     //}
-}
