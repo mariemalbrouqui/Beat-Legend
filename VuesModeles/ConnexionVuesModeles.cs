@@ -69,7 +69,12 @@ public partial class ConnexionVuesModeles : ObservableObject
 
         try
         {
-            bool reussite = await serviceApi.SeConnecterAsync(Username.Trim(), Password);
+            bool reussite = await serviceApi.SeConnecterAsync(
+                Username.Trim(),
+                Password);
+
+            System.Diagnostics.Debug.WriteLine(
+                $"Connexion réussie : {reussite}");
 
             if (!reussite)
             {
@@ -93,5 +98,5 @@ public partial class ConnexionVuesModeles : ObservableObject
             EstOccupe = false;
         }
     }
-}
     #endregion
+}

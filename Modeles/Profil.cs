@@ -7,7 +7,7 @@ namespace Beat_Legend.Modeles
     public class Profil
     {
         #region Attributs
-        int id;
+        Guid id;
         string nom;
         int argent;
         string token;
@@ -18,7 +18,7 @@ namespace Beat_Legend.Modeles
         public Profil()
         {
         }
-        public Profil(int id, string nom, int argent, string token)
+        public Profil(Guid id, string nom, int argent, string token)
         {
             this.id = id;
             this.nom = nom;
@@ -29,11 +29,11 @@ namespace Beat_Legend.Modeles
 
         #endregion
         #region Getters/Setters
-        public int Id { get => id; set => id = value; }
+        public Guid Id { get => id; set => id = value; }
         public string Nom { get => nom; set => nom = value; }
         public int Argent { get => argent; set => argent = value; }
         public string Token { get => token; set => token = value; }
-        
+
         public List<Carte> CollCartes { get => collCartes; set => collCartes = value; }
         #endregion
 
@@ -61,6 +61,9 @@ namespace Beat_Legend.Modeles
 
         public static void Definir(Profil profil)
         {
+            System.Diagnostics.Debug.WriteLine(
+             $"Definir appelé : {profil.Nom}");
+
             Actuel = profil;
         }
 
@@ -69,6 +72,6 @@ namespace Beat_Legend.Modeles
             Actuel = null;
         }
 
-        }
         #endregion
+    }
 }

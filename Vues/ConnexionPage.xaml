@@ -35,7 +35,7 @@
                 IsEnabled="{Binding EstDisponible}"
                 BackgroundColor="White"
                 TextColor="#1E3A8A" 
-                Clicked="Accueil_Clicked"/>
+                />
 
         <Button Text="S'inscrire"
                 Command="{Binding AllerVersInscriptionCommand}" 
