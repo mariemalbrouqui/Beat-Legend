@@ -105,7 +105,7 @@ public partial class ConnexionVuesModeles : ObservableObject
 
 
     // Effacer les champs de connexion
-    public void ViderChamps()
+    public void ReinitialiserChamps()
     {
         Username = string.Empty;
         Password = string.Empty;
