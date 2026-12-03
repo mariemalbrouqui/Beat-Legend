@@ -7,9 +7,13 @@ using CommunityToolkit.Mvvm.Input;
 public partial class SeDeconnecterVueModeles : ObservableObject
 {
     [RelayCommand]
-    private async Task SeDeconnecter()
+    private async Task SeDeconnecterAsync()
     {
+
+        ServiceApi.Instance.SeDeconnecterAsync();
+
         await ServiceApi.Instance.SeDeconnecterAsync();
+
         Application.Current.MainPage = new NavigationPage(new ConnexionPage());
     }
 }
@@ -32,6 +36,7 @@ namespace Beat_Legend.VuesModeles
             {
                 return;
             }
+            await ServiceNotifications.Instance.DesenregistrerAsync();
 
             SecureStorage.Default.Remove("token");
             await ServiceApi.Instance.SeDeconnecterAsync();

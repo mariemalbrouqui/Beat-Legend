@@ -14,6 +14,13 @@ public partial class ConnexionPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(AccueilPage));
     }
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is ConnexionVuesModeles vm)
+            vm.ReinitialiserChamps();
+    }
 }
 
 

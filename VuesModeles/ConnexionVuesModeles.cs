@@ -84,6 +84,7 @@ public partial class ConnexionVuesModeles : ObservableObject
 
             // Effacer le mot de passe (la propriété met aussi l'écran à jour)
             Password = string.Empty;
+            _ = ServiceNotifications.Instance.EnregistrerAsync();
 
             // Connexion réussie : on réactive le menu puis on va à l'accueil
             Shell.Current.FlyoutBehavior = FlyoutBehavior.Flyout;
@@ -98,5 +99,20 @@ public partial class ConnexionVuesModeles : ObservableObject
             EstOccupe = false;
         }
     }
-    #endregion
+
+
+
+
+    // Effacer les champs de connexion
+    public void ReinitialiserChamps()
+    {
+        Username = string.Empty;
+        Password = string.Empty;
+        Message = string.Empty;
+    }
+
+
 }
+
+    #endregion
+
