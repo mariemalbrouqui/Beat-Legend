@@ -9,7 +9,11 @@ public partial class SeDeconnecterVueModeles : ObservableObject
     [RelayCommand]
     private async Task SeDeconnecter()
     {
+
         ServiceApi.Instance.SeDeconnecterAsync();
+
+        await ServiceApi.Instance.SeDeconnecterAsync();
+
         Application.Current.MainPage = new NavigationPage(new ConnexionPage());
     }
 }
