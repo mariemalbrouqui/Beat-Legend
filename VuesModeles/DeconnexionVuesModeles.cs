@@ -7,7 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 public partial class SeDeconnecterVueModeles : ObservableObject
 {
     [RelayCommand]
-    private async Task SeDeconnecter()
+    private async Task SeDeconnecterAsync()
     {
 
         ServiceApi.Instance.SeDeconnecterAsync();
