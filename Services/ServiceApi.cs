@@ -11,6 +11,22 @@ public record TokenResponse(string AccessToken,
     int ExpiresIn,
     UserDto? User);
 
+public record PositionDto(
+    string Id,
+    string State,
+    decimal AcquisitionCost,
+    Carte Card,
+    decimal CurrentValue,
+    decimal Performance);
+
+public record PortfolioResponse(
+    decimal Balance,
+    string? Currency,
+    List<PositionDto> Positions,
+    decimal AcquisitionCost,
+    decimal CurrentValue,
+    decimal Performance);
+
 public sealed class ServiceApi
 {
     public static ServiceApi Instance { get; } = new();
@@ -49,6 +65,9 @@ public sealed class ServiceApi
             result.User.Balance,
             result.AccessToken));
 
+        try { await ChargerCollectionAsync(); }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Collection KO : " + ex.Message); }
+
         return true;
 
     }
@@ -63,9 +82,6 @@ public sealed class ServiceApi
         response.EnsureSuccessStatusCode();
 
         var json = await response.Content.ReadAsStringAsync();
-
-        System.Diagnostics.Debug.WriteLine("=== JSON ===");
-        System.Diagnostics.Debug.WriteLine(json);
 
         return null;
     }
@@ -192,6 +208,45 @@ public sealed class ServiceApi
         }
 
         return cartePlusChere;
+    }
+
+    public async Task<string> GetPortfolioBrutAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync("portfolio"));
+        response.EnsureSuccessStatusCode();
+
+        var json = await response.Content.ReadAsStringAsync();
+        System.Diagnostics.Debug.WriteLine("=== PORTFOLIO === " + json);
+        return json;
+    }
+    public async Task<PortfolioResponse?> GetPortfolioAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync("portfolio"));
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadFromJsonAsync<PortfolioResponse>();
+    }
+
+    public async Task ChargerCollectionAsync()
+    {
+        var portfolio = await GetPortfolioAsync();
+        if (portfolio == null || Profil.Actuel == null) return;
+
+        var catalogue = await GetCartesAsync() ?? new();
+
+        Profil.Actuel.CollCartes.Clear();
+
+        foreach (var position in portfolio.Positions)
+        {
+            if (position.State != "owned") continue;
+
+            var carte = catalogue.FirstOrDefault(c => c.Id == position.Card.Id)
+                        ?? position.Card;
+
+            Profil.Actuel.AjouterCarte(carte);
+        }
     }
 
     #endregion

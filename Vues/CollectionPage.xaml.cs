@@ -12,7 +12,7 @@ public partial class CollectionPage : ContentPage
 
 	private async void Accueil_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(AccueilPage));
+        await Shell.Current.GoToAsync("//AccueilPage");
     }
 
     private async void Echange_Clicked(object sender, EventArgs e)
@@ -51,8 +51,10 @@ public partial class CollectionPage : ContentPage
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
+        if (BindingContext is not CollectionVuesModeles viewModel)
+            return;
+
         var picker = (Picker)sender;
-        var viewModel = (CollectionVuesModeles)BindingContext;
 
         switch (picker.SelectedItem?.ToString())
         {
