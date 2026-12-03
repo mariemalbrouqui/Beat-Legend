@@ -2,6 +2,7 @@
 using Beat_Legend.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Controls;
 
 namespace Beat_Legend.VuesModeles;
 
@@ -84,7 +85,7 @@ public partial class ConnexionVuesModeles : ObservableObject
 
             // Effacer le mot de passe (la propriété met aussi l'écran à jour)
             Password = string.Empty;
-            _ = ServiceNotifications.Instance.EnregistrerAsync();
+            await ServiceNotificationsApi.Instance.DemarrerNotifications();
 
             // Connexion réussie : on réactive le menu puis on va à l'accueil
             Shell.Current.FlyoutBehavior = FlyoutBehavior.Flyout;

@@ -1,7 +1,7 @@
-﻿
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Beat_Legend.Modeles;
+using Microsoft.Maui.Storage;
 
 namespace Beat_Legend.Services;
 
@@ -23,19 +23,15 @@ public class ArtisteService
         PropertyNameCaseInsensitive = true
     };
 
-    // Récupération des artistes depuis l'API
     public async Task<List<Artiste>> ChargerArtistesAsync()
     {
         var tousLesArtistes = new List<Artiste>();
-
         int page = 1;
 
         while (true)
         {
             string url = $"cards?page={page}&pageSize={PageSize}";
-
             using var response = await _httpClient.GetAsync(url);
-
             response.EnsureSuccessStatusCode();
 
             await using var stream =
@@ -46,14 +42,16 @@ public class ArtisteService
                     stream, _options);
 
             var artistes = resultat?.Items ?? new List<Artiste>();
-
             if (artistes.Count == 0)
+            {
                 break;
+            }
 
             tousLesArtistes.AddRange(artistes);
-
             if (artistes.Count < PageSize)
+            {
                 break;
+            }
 
             page++;
         }
@@ -61,7 +59,6 @@ public class ArtisteService
         return tousLesArtistes;
     }
 
-    // Les raretés restent chargées depuis le JSON local
     public async Task<List<Rarete>> ChargerRaretesAsync()
     {
         using var stream =

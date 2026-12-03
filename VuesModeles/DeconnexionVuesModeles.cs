@@ -3,6 +3,8 @@ using Beat_Legend.Services;
 using Beat_Legend.Vues;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Storage;
 
 public partial class SeDeconnecterVueModeles : ObservableObject
 {
@@ -36,7 +38,7 @@ namespace Beat_Legend.VuesModeles
             {
                 return;
             }
-            await ServiceNotifications.Instance.DesenregistrerAsync();
+            ServiceNotificationsApi.Instance.ArreterNotifications();
 
             SecureStorage.Default.Remove("token");
             await ServiceApi.Instance.SeDeconnecterAsync();
