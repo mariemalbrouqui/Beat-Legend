@@ -46,12 +46,8 @@ namespace Beat_Legend.VuesModeles
         public CollectionVuesModeles()
         {
             ChargerArgentProfil();
+            ChargerCartesPossedees();
         }
-        //public CollectionVuesModeles()
-        //{
-        //    Collections = new ObservableCollection<Collection>();
-        //    _ = ChargerCartesPossedees();
-        //}
         #endregion
 
         #region Méthodes
@@ -140,40 +136,6 @@ namespace Beat_Legend.VuesModeles
             AffichageTrie = false;
         }
 
-        //public async Task ChargerCartesPossedees() 
-        //{
-        //    var cartes = Session.ProfilConnecte.CollCartes;
-
-        //    CartesCommunes.Clear();
-        //    CartesRares.Clear();
-        //    CartesEpic.Clear();
-        //    CartesLegendaires.Clear();
-        //    CartesTriees.Clear();
-
-        //    foreach (var carte in cartes)
-        //    {
-        //        CartesTriees.Add(carte);
-        //        switch (carte.Rarete.ToLower())
-        //        {
-        //            case "common":
-        //                CartesCommunes.Add(carte);
-        //                break;
-
-        //            case "rare":
-        //                CartesRares.Add(carte);
-        //                break;
-
-        //            case "epic":
-        //                CartesEpic.Add(carte);
-        //                break;
-
-        //            case "legendary":
-        //                CartesLegendaires.Add(carte);
-        //                break;
-        //        }
-        //    }
-        //}
-
         private void ChargerArgentProfil()
         {
             if (Profil.Actuel != null)
@@ -185,6 +147,38 @@ namespace Beat_Legend.VuesModeles
                 System.Diagnostics.Debug.WriteLine(
                     "Profil.Actuel est NULL");
             }
+        }
+        private void ChargerCartesPossedees()
+        {
+            if (Profil.Actuel == null)
+            {
+                System.Diagnostics.Debug.WriteLine("Profil.Actuel est NULL");
+                return;
+            }
+
+            CartesCommunes.Clear();
+            CartesRares.Clear();
+            CartesEpic.Clear();
+            CartesLegendaires.Clear();
+            CartesTriees.Clear();
+
+            foreach (var carte in Profil.Actuel.CollCartes)
+            {
+                CartesTriees.Add(carte);
+
+                switch (carte.Rarete?.ToLower())
+                {
+                    case "common": CartesCommunes.Add(carte); break;
+                    case "rare": CartesRares.Add(carte); break;
+                    case "epic": CartesEpic.Add(carte); break;
+                    case "legendary": CartesLegendaires.Add(carte); break;
+                }
+            }
+
+            ValeurTotale = Profil.Actuel.CollCartes.Sum(c => c.Quote?.Prix ?? 0);
+
+            if (CartesTriees.Count == 0)
+                Message = "Vous n'avez pas encore de carte";
         }
         #endregion
     }

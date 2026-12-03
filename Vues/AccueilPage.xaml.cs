@@ -23,7 +23,7 @@ public partial class AccueilPage : ContentPage
 
     private async void Accueil_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(AccueilPage));
+        await Shell.Current.GoToAsync("//AccueilPage");
     }
 
     private async void Echange_Clicked(object sender, EventArgs e)
