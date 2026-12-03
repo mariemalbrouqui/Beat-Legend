@@ -28,6 +28,15 @@ public class ServiceNotificationsApi
         await LocalNotificationCenter.Current
             .RequestNotificationPermission();
 
+        // Test de notification temporaires pour vérifier que les notifications fonctionnent (à supprimer plus tard) faire avec un telephone
+        LocalNotificationCenter.Current.Show(
+            new NotificationRequest
+            {
+                NotificationId = 1,
+                Title = "Test notification",
+                Description = "Si vous voyez ceci, les notifications fonctionnent."
+            });
+
         timer?.Stop();
         timer = Application.Current.Dispatcher.CreateTimer();
 

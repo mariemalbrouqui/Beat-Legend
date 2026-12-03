@@ -2,6 +2,7 @@
 using Beat_Legend.Vues;
 using Beat_Legend.Services;
 using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 
 namespace Beat_Legend
 {
@@ -12,6 +13,7 @@ namespace Beat_Legend
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
