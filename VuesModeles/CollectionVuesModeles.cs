@@ -37,9 +37,16 @@ namespace Beat_Legend.VuesModeles
         [ObservableProperty]
         private bool affichageTrie = false;
 
+        [ObservableProperty]
+        private string argentUtilisateur;
+
         #endregion
 
         #region Constructeurs
+        public CollectionVuesModeles()
+        {
+            ChargerArgentProfil();
+        }
         //public CollectionVuesModeles()
         //{
         //    Collections = new ObservableCollection<Collection>();
@@ -166,6 +173,19 @@ namespace Beat_Legend.VuesModeles
         //        }
         //    }
         //}
+
+        private void ChargerArgentProfil()
+        {
+            if (Profil.Actuel != null)
+            {
+                ArgentUtilisateur = Profil.Actuel.Argent.ToString();
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "Profil.Actuel est NULL");
+            }
+        }
         #endregion
     }
 }

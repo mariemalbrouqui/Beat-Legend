@@ -96,10 +96,6 @@
                                FontSize="23"
                                TextColor="#111111"/>
 
-                        <Label Text="{Binding ArgentUtilisateur, StringFormat='Valeur totale de la : {0:F2}'}"
-                               FontSize="14"
-                               TextColor="#444444"/>
-
                         <HorizontalStackLayout Spacing="3">
 
                             <Label Text="{Binding ValeurTotale, StringFormat='Valeur de la collection : {0:F2}'}"

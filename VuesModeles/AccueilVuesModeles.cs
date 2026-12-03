@@ -20,12 +20,16 @@ namespace Beat_Legend.VuesModeles
 
         [ObservableProperty]
         private string imageCarte;
+
+        [ObservableProperty]
+        private string argentUtilisateur;
         #endregion
 
         #region Constructeurs
         public AccueilVuesModeles()
         {
             ChargerCartePlusChere();
+            ChargerArgentProfil();
         }
         #endregion
 
@@ -68,9 +72,22 @@ namespace Beat_Legend.VuesModeles
             {
                 Message = $"Erreur : {ex.Message}";
             }
-
-            
         }
+
+        private void ChargerArgentProfil()
+            {
+                if (Profil.Actuel != null)
+                {
+                    ArgentUtilisateur = Profil.Actuel.Argent.ToString();
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine(
+                        "Profil.Actuel est NULL");
+                }
+            }
+
+
         #endregion
     }
 }

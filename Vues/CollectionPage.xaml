@@ -49,11 +49,10 @@
                        FontSize="22"
                        TextColor="#222222"/>
 
-                <Label Text="1,000,000"
-                       FontSize="15"
+                <Label Text="{Binding ArgentUtilisateur, StringFormat='Argent : {0}'}"
+                       FontSize="14"
                        FontAttributes="Bold"
-                       TextColor="#222222"
-                       VerticalOptions="Center"/>
+                       TextColor="#222"/>
 
             </HorizontalStackLayout>
 
