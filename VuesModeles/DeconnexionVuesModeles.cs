@@ -32,6 +32,7 @@ namespace Beat_Legend.VuesModeles
             {
                 return;
             }
+            await ServiceNotifications.Instance.DesenregistrerAsync();
 
             SecureStorage.Default.Remove("token");
             await ServiceApi.Instance.SeDeconnecterAsync();
