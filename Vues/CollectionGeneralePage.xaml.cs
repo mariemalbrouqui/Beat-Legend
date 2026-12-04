@@ -50,6 +50,11 @@ public partial class CollectionGeneralePage : ContentPage
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 
+    private async void Boutique_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(BoutiquePage));
+    }
+
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
         var picker = (Picker)sender;

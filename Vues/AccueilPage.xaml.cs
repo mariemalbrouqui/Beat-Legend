@@ -51,6 +51,11 @@ public partial class AccueilPage : ContentPage
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 
+    private async void Boutique_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(BoutiquePage));
+    }
+
 }
 
     //// =========================

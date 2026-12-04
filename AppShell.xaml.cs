@@ -25,7 +25,8 @@ namespace Beat_Legend
             Routing.RegisterRoute(nameof(EchangeFinalPage), typeof(EchangeFinalPage));
             Routing.RegisterRoute(nameof(ProfilPage), typeof(ProfilPage));
             Routing.RegisterRoute(nameof(CollectionGeneralePage), typeof(CollectionGeneralePage));
-           
+            Routing.RegisterRoute(nameof(BoutiquePage), typeof(BoutiquePage));
+            Routing.RegisterRoute(nameof(ConnexionPage), typeof(ConnexionPage));
 
         }
     }

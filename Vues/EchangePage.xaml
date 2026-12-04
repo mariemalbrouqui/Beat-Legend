@@ -259,7 +259,8 @@
                     Padding="0"
                     TextColor="Black"
                     BackgroundColor="White"
-                    BorderWidth="0"/>
+                    BorderWidth="0"
+                    Clicked="Boutique_Clicked"/>
 
             <!-- Profil -->
             <Button Grid.Column="4"

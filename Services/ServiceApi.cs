@@ -234,6 +234,7 @@ public sealed class ServiceApi
     {
         var portfolio = await GetPortfolioAsync();
         if (portfolio == null || Profil.Actuel == null) return;
+        Profil.Actuel.Argent = (int)portfolio.Balance;
 
         var catalogue = await GetCartesAsync() ?? new();
 
@@ -247,7 +248,21 @@ public sealed class ServiceApi
                         ?? position.Card;
 
             Profil.Actuel.AjouterCarte(carte);
+
         }
+    }
+
+    // null = succès, sinon le message d'erreur renvoyé par l'API
+    public async Task<string?> AcheterCarteAsync(string idCarte, int quantite = 1)
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.PostAsJsonAsync("orders/buy", new { cardId = idCarte, quantity = quantite }));
+
+        if (response.IsSuccessStatusCode)
+            return null;
+
+        var erreur = await response.Content.ReadAsStringAsync();
+        return string.IsNullOrWhiteSpace(erreur) ? "Achat impossible." : erreur;
     }
 
     #endregion

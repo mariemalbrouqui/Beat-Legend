@@ -222,8 +222,7 @@
             BackgroundColor="Transparent"
             BorderWidth="0"
             Padding="0"
-            />
-            <!--Clicked="Boutique_Clicked"-->
+            Clicked="Boutique_Clicked"/>
 
 
             <!-- ========================= -->

@@ -158,7 +158,7 @@
                 <!-- COMMUN -->
                 <!-- ================================================= -->
 
-                <Label Text="Commun : 3/17"
+                <Label Text="{Binding CartesCommunes.Count, StringFormat='Commun : {0}'}"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
@@ -191,7 +191,7 @@
                 <!-- RARE -->
                 <!-- ================================================= -->
 
-                <Label Text="Rare : 6/20"
+                <Label Text="{Binding CartesRares.Count, StringFormat='Rare : {0}/20'}"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
@@ -225,7 +225,7 @@
                 <!-- Legendaires -->
                 <!-- ================================================= -->
 
-                <Label Text="Legendaires : 10/20"
+                <Label Text="{Binding CartesLegendaires.Count, StringFormat='Legendaires : {0}/20'}"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
@@ -259,7 +259,7 @@
                 <!-- Epic -->
                 <!-- ================================================= -->
 
-                <Label Text="Epic : "
+                <Label Text="{Binding CartesEpic.Count, StringFormat='Epic : {0}/20'}"
                        FontSize="16"
                        FontAttributes="Bold"
                        TextColor="#222222"
@@ -385,7 +385,8 @@
                 Padding="0"
                 TextColor="Black"
                 BackgroundColor="White"
-                BorderWidth="0"/>
+                BorderWidth="0"
+                Clicked="Boutique_Clicked"/>
 
             <!-- Profil -->
             <Button Grid.Column="4"

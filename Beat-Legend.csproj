@@ -81,6 +81,12 @@
 	  <MauiXaml Update="Vues\AccueilPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Vues\AnnoncePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Vues\BoutiquePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Vues\CollectionGeneralePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
