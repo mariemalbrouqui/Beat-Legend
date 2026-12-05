@@ -1,12 +1,9 @@
-﻿namespace Beat_Legend.Modeles;
-
-public class NotificationDto
+﻿public class NotificationDto
 {
-    public int Identifiant { get; set; }
-
-    public string Titre { get; set; }
-
-    public string Contenu { get; set; }
-
-    public bool EstLue { get; set; }
+    public Guid Id { get; set; }              // était "int"
+    public string Title { get; set; }
+    public string Message { get; set; }
+    public bool IsRead { get; set; }
+    public string Type { get; set; }
+    public DateTime CreatedAt { get; set; }
 }

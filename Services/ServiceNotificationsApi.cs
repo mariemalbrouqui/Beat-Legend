@@ -16,6 +16,9 @@ public class ServiceNotificationsApi
     private readonly HttpClient httpClient;
     private IDispatcherTimer? timer;
 
+    // Identifiants des notifications déjà affichées (évite les doublons toutes les 30 s)
+    private readonly List<Guid> dejaAffichees = new();
+
     public ServiceNotificationsApi()
     {
         httpClient = new HttpClient();
@@ -28,8 +31,8 @@ public class ServiceNotificationsApi
         await LocalNotificationCenter.Current
             .RequestNotificationPermission();
 
-        // Test de notification temporaires pour vérifier que les notifications fonctionnent (à supprimer plus tard) faire avec un telephone
-        LocalNotificationCenter.Current.Show(
+        // Test temporaire : à supprimer quand vous avez vu qu'il s'affiche
+        await LocalNotificationCenter.Current.Show(
             new NotificationRequest
             {
                 NotificationId = 1,
@@ -39,14 +42,11 @@ public class ServiceNotificationsApi
 
         timer?.Stop();
         timer = Application.Current.Dispatcher.CreateTimer();
-
         timer.Interval = TimeSpan.FromSeconds(30);
-
         timer.Tick += async (s, e) =>
         {
             await VerifierNotifications();
         };
-
         timer.Start();
 
         await VerifierNotifications();
@@ -56,8 +56,7 @@ public class ServiceNotificationsApi
     {
         try
         {
-            string token =
-                await SecureStorage.Default.GetAsync("token");
+            string token = await SecureStorage.Default.GetAsync("token");
 
             if (string.IsNullOrEmpty(token))
             {
@@ -70,29 +69,30 @@ public class ServiceNotificationsApi
             HttpResponseMessage reponse =
                 await httpClient.GetAsync("notifications");
 
+            // Pour voir ce que renvoie l'API (fenêtre Sortie de Visual Studio)
+            string json = await reponse.Content.ReadAsStringAsync();
+            System.Diagnostics.Debug.WriteLine("Notifs : " + (int)reponse.StatusCode + " " + json);
+
             if (reponse.IsSuccessStatusCode)
             {
                 List<NotificationDto> notifications =
-                    await reponse.Content
-                    .ReadFromJsonAsync<List<NotificationDto>>();
+                    await reponse.Content.ReadFromJsonAsync<List<NotificationDto>>();
 
                 if (notifications != null)
                 {
                     foreach (NotificationDto notification in notifications)
                     {
-                        if (!notification.EstLue)
+                        // Non lue ET pas encore affichée
+                        if (!notification.IsRead && !dejaAffichees.Contains(notification.Id))
                         {
-                            LocalNotificationCenter.Current.Show(
-                                new NotificationRequest
-                                {
-                                    NotificationId = notification.Identifiant,
-                                    Title = notification.Titre,
-                                    Description = notification.Contenu
-                                });
+                            await LocalNotificationCenter.Current.Show(new NotificationRequest
+                            {
+                                NotificationId = Math.Abs(notification.Id.GetHashCode()),
+                                Title = notification.Title,
+                                Description = notification.Message
+                            });
 
-                            await httpClient.PatchAsync(
-                                $"notifications/{notification.Identifiant}/read",
-                                null);
+                            dejaAffichees.Add(notification.Id);
                         }
                     }
                 }
@@ -107,5 +107,6 @@ public class ServiceNotificationsApi
     public void ArreterNotifications()
     {
         timer?.Stop();
+        dejaAffichees.Clear();
     }
 }
