@@ -68,27 +68,26 @@
                 <Border Grid.Column="0"
                         Stroke="#777777"
                         StrokeThickness="1"
-                        BackgroundColor="White">
+                        BackgroundColor="#D3D3D3">
 
-                    <Label Text="Boutique"
-                           FontSize="14"
-                           FontAttributes="Bold"
-                           TextColor="Black"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"/>
+                    <Button Text="Boutique"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            BackgroundColor="Transparent"/>
                 </Border>
 
                 <Border Grid.Column="1"
                         Stroke="#777777"
                         StrokeThickness="1"
-                        BackgroundColor="#D3D3D3">
+                        BackgroundColor="White">
 
-                    <Label Text="Mes annonces"
-                           FontSize="14"
-                           FontAttributes="Bold"
-                           TextColor="Black"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"/>
+                    <Button Text="Mes annonces"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            BackgroundColor="Transparent"
+                            Clicked="MesAnnonces_Clicked"/>
                 </Border>
             </Grid>
 
@@ -224,13 +223,13 @@
                     Clicked="Collection_Clicked"/>
 
             <Button Grid.Column="1"
-                    Text="Échange"
+                    Text="Vente"
                     FontSize="9"
                     TextColor="#222222"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
-                    Clicked="Echange_Clicked"/>
+                    Clicked="Vente_Clicked"/>
 
             <Grid Grid.Column="2">
                 <Button x:Name="AccueilButton"
@@ -259,7 +258,7 @@
                     Text="Profil"
                     FontSize="9"
                     TextColor="Black"
-                    BackgroundColor="#D5D9F5"
+                    BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="Profil_Clicked"/>

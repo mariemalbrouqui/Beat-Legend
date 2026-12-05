@@ -20,9 +20,9 @@ public partial class BoutiquePage : ContentPage
         await Shell.Current.GoToAsync("//AccueilPage");
     }
 
-    private async void Echange_Clicked(object sender, EventArgs e)
+    private async void Vente_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(EchangePage));
+        await Shell.Current.GoToAsync(nameof(MiseEnVentePage));
     }
 
     private void MenuButton_Clicked(object sender, EventArgs e)
@@ -43,6 +43,10 @@ public partial class BoutiquePage : ContentPage
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//ConnexionPage");
+    }
+    private async void MesAnnonces_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(MesAnnoncesPage));
     }
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
@@ -68,5 +72,10 @@ public partial class BoutiquePage : ContentPage
                 viewModel.TrierParPrixDecroissant();
                 break;
         }
+    }
+
+    private void Button_Clicked(object sender, EventArgs e)
+    {
+
     }
 }

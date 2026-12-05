@@ -15,9 +15,9 @@ public partial class CollectionPage : ContentPage
         await Shell.Current.GoToAsync("//AccueilPage");
     }
 
-    private async void Echange_Clicked(object sender, EventArgs e)
+    private async void Vente_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(EchangePage));
+        await Shell.Current.GoToAsync(nameof(MiseEnVentePage));
     }
 
     private void MenuButton_Clicked(object sender, EventArgs e)

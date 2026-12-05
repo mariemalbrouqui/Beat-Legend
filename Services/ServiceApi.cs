@@ -28,6 +28,9 @@ public record PortfolioResponse(
     decimal CurrentValue,
     decimal Performance);
 
+public record OffreDto(string Id, decimal Price, string Status, string CopyId, string CardId, string Seller);
+public record OffresReponse(string CardId, List<OffreDto> Items);
+
 public sealed class ServiceApi
 {
     public static ServiceApi Instance { get; } = new();
@@ -36,6 +39,7 @@ public sealed class ServiceApi
     {
         BaseAddress = new Uri("https://api-cartes-g1.fldsio.com/")
     };
+    private string _username = "";
 
     #region Authentification
 
@@ -48,6 +52,7 @@ public sealed class ServiceApi
     public async Task<bool> SeConnecterAsync(string username, string password)
     {
         var response = await _http.PostAsJsonAsync("auth/login", new { username, password });
+        _username = username;
 
         if (!response.IsSuccessStatusCode)
             return false;
@@ -65,6 +70,8 @@ public sealed class ServiceApi
             result.User.DisplayName ?? result.User.Username,
             result.User.Balance,
             result.AccessToken));
+
+
 
         try { await ChargerCollectionAsync(); }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Collection KO : " + ex.Message); }
@@ -163,8 +170,6 @@ public sealed class ServiceApi
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
 
-            ServiceApi.Instance.SeDeconnecterAsync();
-
             await ServiceApi.Instance.SeDeconnecterAsync();
 
             throw new UnauthorizedAccessException("Session expirée.");
@@ -244,10 +249,22 @@ public sealed class ServiceApi
         {
             if (position.State != "owned") continue;
 
-            var carte = catalogue.FirstOrDefault(c => c.Id == position.Card.Id)
-                        ?? position.Card;
+            var modele = catalogue.FirstOrDefault(c => c.Id == position.Card.Id) ?? position.Card;
 
-            Profil.Actuel.AjouterCarte(carte);
+            // une copie par position, pour pouvoir porter l'id de position
+            var carte = new Carte
+            {
+                Id = modele.Id,
+                Nom = modele.Nom,
+                Nationalite = modele.Nationalite,
+                Style = modele.Style,
+                Rarete = modele.Rarete,
+                ImageUrl = modele.ImageUrl,
+                Quote = modele.Quote,
+                PositionId = position.Id
+            };
+
+            Profil.Actuel.CollCartes.Add(carte);
 
         }
     }
@@ -263,6 +280,78 @@ public sealed class ServiceApi
 
         var erreur = await response.Content.ReadAsStringAsync();
         return string.IsNullOrWhiteSpace(erreur) ? "Achat impossible." : erreur;
+    }
+
+    public async Task<string?> MettreEnVenteAsync(string copyId, decimal prix)
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.PostAsJsonAsync("offers", new { copyId, price = prix }));
+
+        if (response.IsSuccessStatusCode)
+        {
+            var corps = await response.Content.ReadAsStringAsync();
+            System.Diagnostics.Debug.WriteLine("=== OFFRE CREEE === " + corps);
+            return null;
+        }
+
+        var erreur = await response.Content.ReadAsStringAsync();
+        System.Diagnostics.Debug.WriteLine($"POST /offers -> {(int)response.StatusCode} : {erreur}");
+        return string.IsNullOrWhiteSpace(erreur)
+            ? $"Mise en vente impossible ({(int)response.StatusCode})."
+            : erreur;
+    }
+
+    public async Task<List<Annonce>> GetMesAnnoncesAsync()
+    {
+        var resultat = new List<Annonce>();
+        var catalogue = await GetCartesAsync() ?? new();
+
+        foreach (var carte in catalogue)
+        {
+            var r = await EnvoyerAvecRenouvellementAsync(
+                () => _http.GetAsync($"cards/{carte.Id}/offers"));
+
+            if (!r.IsSuccessStatusCode) continue;
+
+            var reponse = await r.Content.ReadFromJsonAsync<OffresReponse>();
+            if (reponse?.Items == null) continue;
+
+            foreach (var o in reponse.Items)
+            {
+                System.Diagnostics.Debug.WriteLine($"Offre de '{o.Seller}' (moi : '{_username}' / '{Profil.Actuel?.Nom}')");
+
+                bool estMoi = string.Equals(o.Seller, _username, StringComparison.OrdinalIgnoreCase)
+                           || string.Equals(o.Seller, Profil.Actuel?.Nom, StringComparison.OrdinalIgnoreCase);
+
+                if (o.Status == "active" && estMoi)
+                {
+                    resultat.Add(new Annonce
+                    {
+                        OffreId = o.Id,
+                        Prix = o.Price,
+                        Carte = carte
+                    });
+                }
+            }
+        }
+
+        return resultat;
+    }
+
+    // null = succès, sinon le message d'erreur de l'API
+    public async Task<string?> AnnulerAnnonceAsync(string offerId)
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.DeleteAsync($"offers/{offerId}"));
+
+        if (response.IsSuccessStatusCode)
+            return null;
+
+        var erreur = await response.Content.ReadAsStringAsync();
+        System.Diagnostics.Debug.WriteLine($"DELETE /offers/{offerId} -> {(int)response.StatusCode} : {erreur}");
+        return string.IsNullOrWhiteSpace(erreur)
+            ? $"Annulation impossible ({(int)response.StatusCode})."
+            : erreur;
     }
 
     #endregion

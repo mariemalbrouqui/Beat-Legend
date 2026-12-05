@@ -296,15 +296,15 @@
                     Clicked="Collection_Clicked"/>
 
 
-            <!-- ÉCHANGE -->
+            <!-- VENTE -->
             <Button Grid.Column="1"
-                    Text="Échange"
+                    Text="Vente"
                     FontSize="9"
                     TextColor="#222222"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
-                    Clicked="Echange_Clicked"/>
+                    Clicked="Vente_Clicked"/>
 
 
             <!-- ACCUEIL / VINYLE -->
