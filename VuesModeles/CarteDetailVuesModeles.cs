@@ -21,8 +21,8 @@ namespace Beat_Legend.VuesModeles
             {
                 "common" => ("Commun", "#9E9E9E"),
                 "rare" => ("Rare", "#3768e6"),
-                "epic" => ("Epic", "#784bd1"),
-                "legendary" => ("Légendaire", "#FFD700"),
+                "epic" => ("Epic", "#FFD700"),
+                "legendary" => ("Légendaire", "#784bd1"),
                 _ => (c.Rarete ?? "Inconnue", "#999999")
             };
 

@@ -67,8 +67,10 @@ public partial class CollectionGeneralePage : ContentPage
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
+        if (BindingContext is not CollectionGeneraleVuesModeles viewModel)
+            return;
+
         var picker = (Picker)sender;
-        var viewModel = (CollectionGeneraleVuesModeles)BindingContext;
 
         switch (picker.SelectedItem?.ToString())
         {

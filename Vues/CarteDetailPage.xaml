@@ -45,7 +45,7 @@
                                        VerticalOptions="Center"/>
                             </Grid>
 
-                            <Image Source="{Binding Carte.ImageUrl}"
+                            <Image Source="{Binding Carte.Image}"
                                    HeightRequest="300" Aspect="AspectFit"/>
 
                             <Border BackgroundColor="{Binding CouleurRarete}"

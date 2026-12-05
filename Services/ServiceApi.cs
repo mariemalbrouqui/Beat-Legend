@@ -31,8 +31,11 @@ public record PortfolioResponse(
 public record OffreDto(string Id, decimal Price, string Status, string CopyId, string CardId, string Seller);
 public record OffresReponse(string CardId, List<OffreDto> Items);
 
+
+
 public sealed class ServiceApi
 {
+
     public static ServiceApi Instance { get; } = new();
 
     private readonly HttpClient _http = new()
@@ -40,6 +43,10 @@ public sealed class ServiceApi
         BaseAddress = new Uri("https://api-cartes-g1.fldsio.com/")
     };
     private string _username = "";
+    private List<Carte>? _cacheCartes;
+    private DateTime _cacheDate;
+    private Task<List<Carte>?>? _chargementEnCours;
+    private static readonly TimeSpan DureeCache = TimeSpan.FromMinutes(10);
 
     #region Authentification
 
@@ -186,13 +193,89 @@ public sealed class ServiceApi
     }
 
     // Récupère une liste de cartes depuis l'API
-    public async Task<List<Carte>?> GetCartesAsync()
+    public Task<List<Carte>?> GetCartesAsync(bool forcer = false)
     {
-        var response = await EnvoyerAvecRenouvellementAsync(() => _http.GetAsync("cards"));
-        response.EnsureSuccessStatusCode();
+        if (!forcer && _cacheCartes != null && DateTime.UtcNow - _cacheDate < DureeCache)
+            return Task.FromResult<List<Carte>?>(_cacheCartes);
 
-        var reponse = await response.Content.ReadFromJsonAsync<ReponseCartes>();
-        return reponse?.Items;
+        // si un chargement est déjà en cours, on le partage
+        _chargementEnCours ??= ChargerEtMettreEnCacheAsync();
+        return _chargementEnCours;
+    }
+
+    private async Task<List<Carte>?> ChargerEtMettreEnCacheAsync()
+    {
+        try
+        {
+            var cartes = await TelechargerCartesAsync();
+            _cacheCartes = cartes;
+            _cacheDate = DateTime.UtcNow;
+            return cartes;
+        }
+        finally
+        {
+            _chargementEnCours = null;
+        }
+    }
+
+    private async Task<List<Carte>> TelechargerCartesAsync()
+    {
+        const int taillePage = 100;
+        const int parallele = 4;
+
+        async Task<List<Carte>> Page(int numero)
+        {
+            var r = await EnvoyerAvecRenouvellementAsync(
+                () => _http.GetAsync($"cards?page={numero}&pageSize={taillePage}"));
+
+            if (!r.IsSuccessStatusCode)
+            {
+                if (numero == 1) r.EnsureSuccessStatusCode();
+                return new();   // page au-delà de la fin
+            }
+
+            var rep = await r.Content.ReadFromJsonAsync<ReponseCartes>();
+            return rep?.Items ?? new();
+        }
+
+        var toutes = new List<Carte>();
+
+        var premiere = await Page(1);
+        toutes.AddRange(premiere);
+
+        int taille = premiere.Count;   // taille de page réellement appliquée par l'API
+        if (taille == 0) return toutes;
+
+        int prochaine = 2;
+        bool fini = false;
+
+        while (!fini && prochaine < 60)
+        {
+            var pages = await Task.WhenAll(
+                Enumerable.Range(prochaine, parallele).Select(Page));
+
+            foreach (var items in pages)
+            {
+                // page vide, ou l'API ignore "page" et renvoie la première : on s'arrête
+                if (items.Count == 0 || toutes.Any(c => c.Id == items[0].Id))
+                {
+                    fini = true;
+                    break;
+                }
+
+                toutes.AddRange(items);
+
+                if (items.Count < taille)   // dernière page, incomplète
+                {
+                    fini = true;
+                    break;
+                }
+            }
+
+            prochaine += parallele;
+        }
+
+        return toutes;
     }
 
     public async Task<Carte> GetCartePlusChereAsync()

@@ -145,7 +145,7 @@
                                        TextColor="Black"/>
 
                                 <!-- Image de la carte -->
-                                <Image Source="{Binding Carte.ImageUrl}"
+                                <Image Source="{Binding Carte.Image}"
                                        Aspect="AspectFit"/>
 
                                 <!-- Prix de vente -->

@@ -160,7 +160,7 @@
 
                                 <!-- IMAGE -->
                                 <Image Grid.Row="1"
-                                       Source="{Binding ImageUrl}"
+                                       Source="{Binding Image}"
                                        Aspect="AspectFit"
                                        Margin="0,3"/>
 

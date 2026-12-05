@@ -4,8 +4,47 @@
     x:Class="Beat_Legend.Vues.CollectionPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
     Shell.NavBarIsVisible="False"
     BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="ModeleCarte" x:DataType="modeles:Carte">
+            <Border
+                WidthRequest="180"
+                HeightRequest="320"
+                Margin="5"
+                Padding="8"
+                BackgroundColor="{Binding CouleurRarete}"
+                Stroke="Black"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="{Binding Nom}"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        FontSize="13"/>
+
+                    <Image
+                        Source="{Binding Image}"
+                        HeightRequest="220"
+                        Aspect="AspectFit"/>
+
+                    <Label
+                        Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
+                        TextColor="Black"
+                        FontSize="12"/>
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
 
     <Grid RowDefinitions="54,1,1*,47"
           BackgroundColor="White">
@@ -119,7 +158,7 @@
                       RowDefinitions="35, 40"
                       ColumnDefinitions="*,Auto,155">
 
-                     <!--VALEUR TOTALE-->
+                    <!--VALEUR TOTALE-->
 
                     <HorizontalStackLayout
                         Grid.Row="0"
@@ -138,7 +177,7 @@
                     </HorizontalStackLayout>
 
                     <!-- TRIER PAR -->
-                    
+
                     <Label Grid.Row="1"
                            Grid.Column="0"
                            Text="Trier par :"
@@ -176,202 +215,70 @@
                 <!-- COMMUN -->
                 <!-- ================================================= -->
 
+                <!-- COMMUN -->
                 <Label Text="{Binding CartesCommunes.Count, StringFormat='Commun : {0}'}"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="#222222"
-                       Margin="20,10,0,10"
-                       IsVisible="{Binding AffichageParRarete}"/>
-
-
-                <!-- Cartes Communes -->
+       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesCommunes}"
-                                IsVisible="{Binding AffichageParRarete}">
-
+                IsVisible="{Binding AffichageParRarete}"
+                ItemTemplate="{StaticResource ModeleCarte}">
                     <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical"
-                                         Span="2"
-                                         HorizontalItemSpacing="5"
-                                         VerticalItemSpacing="5"/>  
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                         HorizontalItemSpacing="5" VerticalItemSpacing="5"/>
                     </CollectionView.ItemsLayout>
-                    
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame Margin="5"
-                                   WidthRequest="180"
-                                   HeightRequest="320"
-                                   CornerRadius="10"
-                                   BorderColor="Black"
-                                   BackgroundColor="Grey">
-
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
-                                </Frame.GestureRecognizers>
-                                
-                                <VerticalStackLayout>
-                                    <Label TextColor="Black" Text="{Binding Nom}" />
-                                    <Image Source="{Binding ImageUrl}" />
-                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
-                                </VerticalStackLayout>
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
                 </CollectionView>
 
-                <!-- ================================================= -->
                 <!-- RARE -->
-                <!-- ================================================= -->
-
                 <Label Text="{Binding CartesRares.Count, StringFormat='Rare : {0}'}"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="#222222"
-                       Margin="20,10,0,10"
-                       IsVisible="{Binding AffichageParRarete}"/>
-
-
-                <!-- Cartes Rares -->
+       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesRares}"
-                                IsVisible="{Binding AffichageParRarete}">
-
+                IsVisible="{Binding AffichageParRarete}"
+                ItemTemplate="{StaticResource ModeleCarte}">
                     <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical"
-                                         Span="2"
-                                         HorizontalItemSpacing="5"
-                                         VerticalItemSpacing="5"/>  
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                         HorizontalItemSpacing="5" VerticalItemSpacing="5"/>
                     </CollectionView.ItemsLayout>
-                    
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame Margin="5"
-                                   WidthRequest="180"
-                                   HeightRequest="320"
-                                   CornerRadius="10"
-                                   BorderColor="Black"
-                                   BackgroundColor="#3768e6">
-
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
-                                </Frame.GestureRecognizers>
-                                
-                                <VerticalStackLayout>
-                                    <Label TextColor="Black" Text="{Binding Nom}" />
-                                    <Image Source="{Binding ImageUrl}" />
-                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
-                                </VerticalStackLayout>
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
                 </CollectionView>
 
-
-                <!-- ================================================= -->
-                <!-- Legendaires -->
-                <!-- ================================================= -->
-
-                <Label Text="{Binding CartesLegendaires.Count, StringFormat='Legendaires : {0}'}"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="#222222"
-                       Margin="20,10,0,10"
-                       IsVisible="{Binding AffichageParRarete}"/>
-
-
-                <!-- Cartes Legendaires -->
-
-                <CollectionView ItemsSource="{Binding CartesLegendaires}"
-                                IsVisible="{Binding AffichageParRarete}">
-
-                    <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical"
-                                         Span="2"
-                                         HorizontalItemSpacing="5"
-                                         VerticalItemSpacing="5"/>      
-                    </CollectionView.ItemsLayout>
-                    
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame Margin="5"
-                                   WidthRequest="180"
-                                   HeightRequest="320"
-                                   CornerRadius="10"
-                                   BorderColor="Black"
-                                   BackgroundColor="#784bd1">
-
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
-                                </Frame.GestureRecognizers>
-                                
-                                <VerticalStackLayout>
-                                    <Label TextColor="Black" Text="{Binding Nom}" />
-                                    <Image Source="{Binding ImageUrl}" />
-                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
-                                </VerticalStackLayout>
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-
-                <!-- ================================================= -->
-                <!-- Epic -->
-                <!-- ================================================= -->
-
+                <!-- EPIC -->
                 <Label Text="{Binding CartesEpic.Count, StringFormat='Epic : {0}'}"
-                       FontSize="16"
-                       FontAttributes="Bold"
-                       TextColor="#222222"
-                       Margin="20,10,0,10"
-                       IsVisible="{Binding AffichageParRarete}"/>
-
-                <!-- Cartes Epic -->
+       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesEpic}"
-                                IsVisible="{Binding AffichageParRarete}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame Margin="5"
-                                   WidthRequest="180"
-                                   HeightRequest="320"
-                                   CornerRadius="10"
-                                   BorderColor="Black"
-                                   BackgroundColor="#FFD700">
-
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
-                                </Frame.GestureRecognizers>
-                                
-                                <VerticalStackLayout>
-                                    <Label TextColor="Black" Text="{Binding Nom}" />
-                                    <Image Source="{Binding ImageUrl}" />
-                                    <Label TextColor="Black" Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}" />
-                                </VerticalStackLayout>
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
+                IsVisible="{Binding AffichageParRarete}"
+                ItemTemplate="{StaticResource ModeleCarte}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                         HorizontalItemSpacing="5" VerticalItemSpacing="5"/>
+                    </CollectionView.ItemsLayout>
                 </CollectionView>
 
+                <!-- LÉGENDAIRE -->
+                <Label Text="{Binding CartesLegendaires.Count, StringFormat='Légendaire : {0}'}"
+       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
+
+                <CollectionView ItemsSource="{Binding CartesLegendaires}"
+                IsVisible="{Binding AffichageParRarete}"
+                ItemTemplate="{StaticResource ModeleCarte}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                         HorizontalItemSpacing="5" VerticalItemSpacing="5"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+
+                <!-- VUE TRIÉE -->
                 <CollectionView ItemsSource="{Binding CartesTriees}"
-                                IsVisible="{Binding AffichageTrie}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame Margin="5"
-                                   WidthRequest="180"
-                                   HeightRequest="320"
-                                   CornerRadius="10"
-                                   BorderColor="Black">
-
-                                <VerticalStackLayout>
-                                    <Label Text="{Binding Nom}" />
-                                    <Image Source="{Binding ImageUrl}" />
-                                    <Label Text="{Binding Quote.Prix,
-                                          StringFormat='Prix : {0:F2} MIC'}" />
-                                </VerticalStackLayout>
-
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
+                IsVisible="{Binding AffichageTrie}"
+                ItemTemplate="{StaticResource ModeleCarte}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2"
+                         HorizontalItemSpacing="5" VerticalItemSpacing="5"/>
+                    </CollectionView.ItemsLayout>
                 </CollectionView>
 
                 <!-- espace pour éviter que la dernière ligne -->
@@ -461,7 +368,7 @@
                 TextColor="Black"
                 BackgroundColor="White"
                 BorderWidth="0"
-                Clicked="Profil_Clicked"/>   
+                Clicked="Profil_Clicked"/>
 
 
             <!-- Séparateurs -->
@@ -485,7 +392,7 @@
                      BackgroundColor="#888888"
                      HorizontalOptions="Start"/>
 
-            
+
 
         </Grid>
 
@@ -573,7 +480,7 @@
             Padding="0"
             HeightRequest="50"
             Clicked="Deconnexion_Clicked"/>
-                        
+
 
                         <!-- D'autres options si besoin -->
 
@@ -583,7 +490,7 @@
 
             </Border>
         </Grid>
-            
+
     </Grid>
 
 </ContentPage>

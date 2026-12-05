@@ -1,20 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Beat_Legend.Services;
+using System.ComponentModel;
 using System.Text.Json.Serialization;
 
 namespace Beat_Legend.Modeles
 {
-    public class Carte
+    public class Carte : INotifyPropertyChanged
     {
         #region Attributs
         string id;
         string rarete;
         string imageUrl;
         Quote quote;
-        string positionId;
 
+        private ImageSource? image;
+        private bool imageDemandee;
 
+        public event PropertyChangedEventHandler? PropertyChanged;
         #endregion
 
         #region Constructeurs
@@ -54,7 +55,6 @@ namespace Beat_Legend.Modeles
         [JsonPropertyName("imageUrl")]
         public string ImageUrl { get; set; }
 
-        
         [JsonPropertyName("quote")]
         public Quote Quote
         {
@@ -65,9 +65,43 @@ namespace Beat_Legend.Modeles
         [JsonIgnore]
         public string? PositionId { get; set; }
 
+        // Se télécharge au premier affichage, puis prévient l'écran quand elle arrive
+        [JsonIgnore]
+        public ImageSource? Image
+        {
+            get
+            {
+                if (!imageDemandee)
+                {
+                    imageDemandee = true;
+                    _ = ChargerImageAsync();
+                }
+                return image;
+            }
+        }
+
+        [JsonIgnore]
+        public Color CouleurRarete => Rarete?.ToLower() switch
+        {
+            "common" => Color.FromArgb("#9E9E9E"),
+            "rare" => Color.FromArgb("#3768e6"),
+            "epic" => Color.FromArgb("#FFD700"),
+            "legendary" => Color.FromArgb("#784bd1"),
+            _ => Color.FromArgb("#D9D9D9")
+        };
         #endregion
 
         #region Méthodes
+        private async Task ChargerImageAsync()
+        {
+            var source = await ServiceImages.ObtenirAsync(ImageUrl);
+
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                image = source;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Image)));
+            });
+        }
         #endregion
     }
 }
