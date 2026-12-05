@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Beat_Legend.Vues.MiseEnVentePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
+    xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
+    x:DataType="vm:MiseEnVenteVuesModeles"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="64,1,*,62">
+
+        <!-- ================= EN-TÊTE ================= -->
+        <Grid Grid.Row="0"
+              Padding="12,0"
+              ColumnDefinitions="42,*,Auto"
+              BackgroundColor="White">
+
+            <Button Grid.Column="0"
+                    Text="←"
+                    FontSize="25"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Retour_Clicked"/>
+
+            <Label Grid.Column="1"
+                   Text="Mettre en vente"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Grid.Column="2"
+                                   Spacing="5"
+                                   VerticalOptions="Center">
+
+                <Label Text="🎤"
+                       FontSize="19"/>
+
+                <Label Text="{Binding ArgentUtilisateur}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="Black"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <BoxView Grid.Row="1"
+                 BackgroundColor="#CCCCCC"
+                 HeightRequest="1"/>
+
+        <!-- ================= CONTENU ================= -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*,Auto"
+              Padding="12,8">
+
+            <!-- TITRE -->
+            <VerticalStackLayout Grid.Row="0"
+                                 Spacing="4">
+
+                <Label Text="1. Choisissez une carte"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+
+                <Label Text="Sélectionnez la carte que vous souhaitez vendre."
+                       FontSize="12"
+                       TextColor="#666666"/>
+            </VerticalStackLayout>
+
+            <!-- LISTE DES CARTES -->
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding MesCartes}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding CarteSelectionnee}"
+                            Margin="0,10,0,5">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     Span="2"
+                                     HorizontalItemSpacing="10"
+                                     VerticalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.EmptyView>
+                    <Label Text="{Binding Message}"
+                           TextColor="#555555"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate x:DataType="modeles:Carte">
+
+                        <Frame Margin="5"
+           WidthRequest="180"
+           HeightRequest="320"
+           CornerRadius="10"
+           BorderColor="Black"
+           BackgroundColor="Grey">
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+
+                                    <VisualState Name="Normal"/>
+
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor"
+                                                    Value="#B8C2F0"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
+
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <VerticalStackLayout>
+
+                                <Label Text="{Binding Nom}"
+                                       TextColor="Black"/>
+
+                                <Image Source="{Binding ImageUrl}"
+                                       Aspect="AspectFit"/>
+
+                                <Label Text="{Binding Quote.Prix,
+                                       StringFormat='Prix : {0:F2} MIC'}"
+                                       TextColor="Black"/>
+
+                            </VerticalStackLayout>
+
+                            <Frame.Triggers>
+
+                                <DataTrigger TargetType="Frame"
+                                             Binding="{Binding Rarete}"
+                                             Value="Rare">
+                                    <Setter Property="BackgroundColor"
+                                            Value="#3768e6"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Frame"
+                                             Binding="{Binding Rarete}"
+                                             Value="Epic">
+                                    <Setter Property="BackgroundColor"
+                                            Value="#784bd1"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Frame"
+                                             Binding="{Binding Rarete}"
+                                             Value="Legendaire">
+                                    <Setter Property="BackgroundColor"
+                                            Value="#FFD700"/>
+                                </DataTrigger>
+
+                            </Frame.Triggers>
+
+                        </Frame>
+
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- PRIX ET VALIDATION -->
+            <VerticalStackLayout Grid.Row="2"
+                                 Spacing="7"
+                                 Padding="0,8,0,0">
+
+                <BoxView HeightRequest="1"
+                         BackgroundColor="#CCCCCC"/>
+
+                <Label Text="2. Fixez votre prix"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="Black"/>
+
+                <Entry Placeholder="Entrez votre prix en MIC"
+                       Keyboard="Numeric"
+                       Text="{Binding PrixSaisi}"
+                       TextColor="Black"
+                       PlaceholderColor="Gray"
+                       BackgroundColor="#F2F2F2"
+                       HeightRequest="45"/>
+
+                <Button Text="Mettre en vente"
+                        Command="{Binding MettreEnVenteCommand}"
+                        BackgroundColor="#1E3A8A"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="45"
+                        CornerRadius="5"/>
+
+                <ActivityIndicator IsRunning="{Binding EstOccupe}"
+                                   IsVisible="{Binding EstOccupe}"
+                                   Color="#1E3A8A"/>
+
+                <Label Text="{Binding Message}"
+                       FontSize="12"
+                       TextColor="#555555"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <!-- ================= NAVIGATION BAS ================= -->
+        <Grid Grid.Row="3"
+              BackgroundColor="White"
+              ColumnDefinitions="*,*,*,*,*">
+
+            <BoxView Grid.ColumnSpan="5"
+                     HeightRequest="1"
+                     BackgroundColor="#999999"
+                     VerticalOptions="Start"/>
+
+            <Button Grid.Column="0"
+                    Text="Collection"
+                    FontSize="9"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Collection_Clicked"/>
+
+            <Button Grid.Column="1"
+                    Text="Vente"
+                    FontSize="9"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Vente_Clicked"/>
+
+            <Button Grid.Column="2"
+                    x:Name="AccueilButton"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Accueil_Clicked"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Button.ImageSource>
+                    <FileImageSource File="vinyl.png"/>
+                </Button.ImageSource>
+            </Button>
+
+            <Button Grid.Column="3"
+                    Text="Boutique"
+                    FontSize="9"
+                    TextColor="#222222"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Boutique_Clicked"/>
+
+            <Button Grid.Column="4"
+                    Text="Profil"
+                    FontSize="9"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    Clicked="Profil_Clicked"/>
+
+            <BoxView Grid.Column="0"
+                     WidthRequest="1"
+                     BackgroundColor="#999999"
+                     HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="1"
+                     WidthRequest="1"
+                     BackgroundColor="#999999"
+                     HorizontalOptions="End"/>
+
+            <BoxView Grid.Column="3"
+                     WidthRequest="1"
+                     BackgroundColor="#999999"
+                     HorizontalOptions="Start"/>
+
+            <BoxView Grid.Column="4"
+                     WidthRequest="1"
+                     BackgroundColor="#999999"
+                     HorizontalOptions="Start"/>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

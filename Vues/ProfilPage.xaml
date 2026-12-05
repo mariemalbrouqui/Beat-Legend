@@ -3,6 +3,8 @@
     x:Class="Beat_Legend.Vues.ProfilPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
+    xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
 
@@ -131,36 +133,6 @@
 
                 </Grid>
 
-
-                <!-- ========================= -->
-                <!-- BOUTONS -->
-                <!-- ========================= -->
-
-                <Grid ColumnDefinitions="*,*"
-                      ColumnSpacing="8"
-                      Margin="0,0,0,5">
-
-                    <Button Grid.Column="0"
-                            Text="Ajouter un ami"
-                            FontSize="9"
-                            TextColor="#333333"
-                            BackgroundColor="#DDDDDD"
-                            BorderWidth="0"
-                            Padding="5,3"
-                            HeightRequest="25"/>
-
-                    <Button Grid.Column="1"
-                            Text="Proposer un échange"
-                            FontSize="9"
-                            TextColor="#333333"
-                            BackgroundColor="#DDDDDD"
-                            BorderWidth="0"
-                            Padding="5,3"
-                            HeightRequest="25"/>
-
-                </Grid>
-
-
                 <!-- ========================= -->
                 <!-- CARTES RECHERCHÉES -->
                 <!-- ========================= -->
@@ -217,51 +189,39 @@
                         StrokeThickness="0"
                         Padding="10">
 
-                    <Grid RowDefinitions="88,88"
-                          ColumnDefinitions="*,*,*"
-                          ColumnSpacing="12"
-                          RowSpacing="12">
+                    <CollectionView ItemsSource="{Binding Vitrine}"
+                SelectionMode="None"
+                HeightRequest="190">
 
-                        <!-- Première ligne -->
-                        <Border Grid.Row="0"
-                                Grid.Column="0"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" Span="3"
+                         HorizontalItemSpacing="12" VerticalItemSpacing="12"/>
+                        </CollectionView.ItemsLayout>
 
-                        <Border Grid.Row="0"
-                                Grid.Column="1"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="modeles:Vitrine">
+                                <Border HeightRequest="88"
+                    BackgroundColor="#A0A0A0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 4">
 
-                        <Border Grid.Row="0"
-                                Grid.Column="2"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProfilVuesModeles}}, Path=ChoisirCarteVitrineCommand}"
+                        CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
 
+                                    <Grid>
+                                        <Label Text="+" FontSize="28" TextColor="White"
+                           IsVisible="{Binding EstVide}"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                        <!-- Deuxième ligne -->
-                        <Border Grid.Row="1"
-                                Grid.Column="0"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
-
-                        <Border Grid.Row="1"
-                                Grid.Column="1"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
-
-                        <Border Grid.Row="1"
-                                Grid.Column="2"
-                                BackgroundColor="#A0A0A0"
-                                StrokeThickness="0"
-                                StrokeShape="RoundRectangle 4"/>
-
-                    </Grid>
+                                        <Image Source="{Binding Carte.ImageUrl}" Aspect="AspectFill"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
 
                 </Border>
 
@@ -296,15 +256,15 @@
                     Clicked="Collection_Clicked"/>
 
 
-            <!-- ÉCHANGE -->
+            <!-- VENTE -->
             <Button Grid.Column="1"
-                    Text="Échange"
+                    Text="Vente"
                     FontSize="9"
                     TextColor="#222222"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
-                    Clicked="Echange_Clicked"/>
+                    Clicked="Vente_Clicked"/>
 
 
             <!-- ACCUEIL / VINYLE -->
@@ -333,7 +293,8 @@
                 Padding="0"
                 TextColor="Black"
                 BackgroundColor="White"
-                BorderWidth="0"/>   
+                BorderWidth="0"
+                Clicked="Boutique_Clicked"/>
 
             <!-- Profil -->
             <Button Grid.Column="4"

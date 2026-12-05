@@ -1,3 +1,4 @@
+using Beat_Legend.Modeles;
 using Beat_Legend.VueModeles;
 using Beat_Legend.VuesModeles;
 
@@ -15,9 +16,9 @@ public partial class CollectionGeneralePage : ContentPage
         await Shell.Current.GoToAsync("//AccueilPage");
     }
 
-    private async void Echange_Clicked(object sender, EventArgs e)
+    private async void Vente_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(EchangePage));
+        await Shell.Current.GoToAsync(nameof(MiseEnVentePage));
     }
 
     private void MenuButton_Clicked(object sender, EventArgs e)
@@ -48,6 +49,20 @@ public partial class CollectionGeneralePage : ContentPage
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//ConnexionPage");
+    }
+
+    private async void Boutique_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(BoutiquePage));
+    }
+
+    private async void Carte_Tapped(object sender, TappedEventArgs e)
+    {
+        if (sender is BindableObject { BindingContext: Carte carte })
+        {
+            await Shell.Current.GoToAsync(nameof(CarteDetailPage),
+                new ShellNavigationQueryParameters { { "Carte", carte } });
+        }
     }
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)

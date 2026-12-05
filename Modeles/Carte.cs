@@ -12,6 +12,7 @@ namespace Beat_Legend.Modeles
         string rarete;
         string imageUrl;
         Quote quote;
+        string positionId;
 
 
         #endregion
@@ -61,6 +62,8 @@ namespace Beat_Legend.Modeles
             set { quote = value; }
         }
 
+        [JsonIgnore]
+        public string? PositionId { get; set; }
 
         #endregion
 

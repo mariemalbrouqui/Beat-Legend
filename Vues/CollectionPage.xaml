@@ -188,13 +188,27 @@
 
                 <CollectionView ItemsSource="{Binding CartesCommunes}"
                                 IsVisible="{Binding AffichageParRarete}">
+
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="5"
+                                         VerticalItemSpacing="5"/>  
+                    </CollectionView.ItemsLayout>
+                    
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Frame Margin="5"
                                    WidthRequest="180"
                                    HeightRequest="320"
                                    CornerRadius="10"
-                                   BorderColor="Black">
+                                   BorderColor="Black"
+                                   BackgroundColor="Grey">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
@@ -221,13 +235,27 @@
 
                 <CollectionView ItemsSource="{Binding CartesRares}"
                                 IsVisible="{Binding AffichageParRarete}">
+
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="5"
+                                         VerticalItemSpacing="5"/>  
+                    </CollectionView.ItemsLayout>
+                    
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Frame Margin="5"
                                    WidthRequest="180"
                                    HeightRequest="320"
                                    CornerRadius="10"
-                                   BorderColor="Black">
+                                   BorderColor="Black"
+                                   BackgroundColor="#3768e6">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
@@ -255,13 +283,26 @@
 
                 <CollectionView ItemsSource="{Binding CartesLegendaires}"
                                 IsVisible="{Binding AffichageParRarete}">
+
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="5"
+                                         VerticalItemSpacing="5"/>      
+                    </CollectionView.ItemsLayout>
+                    
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Frame Margin="5"
                                    WidthRequest="180"
                                    HeightRequest="320"
                                    CornerRadius="10"
-                                   BorderColor="Black">
+                                   BorderColor="Black"
+                                   BackgroundColor="#784bd1">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
                                 
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
@@ -294,7 +335,13 @@
                                    WidthRequest="180"
                                    HeightRequest="320"
                                    CornerRadius="10"
-                                   BorderColor="Black">
+                                   BorderColor="Black"
+                                   BackgroundColor="#FFD700">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
@@ -363,16 +410,16 @@
                     Padding="0"/>
 
 
-            <!-- ÉCHANGE -->
+            <!-- VENTE -->
             <Button Grid.Column="1"
-                    Text="Échange"
+                    Text="Vente"
                     FontSize="9"
                     TextColor="#222222"
                     BackgroundColor="White"
                     BorderWidth="0"
                     CornerRadius="0"
                     Padding="0"
-                    Clicked="Echange_Clicked"/>
+                    Clicked="Vente_Clicked"/>
 
 
             <!-- ESPACE POUR LE VINYLE -->
@@ -403,7 +450,8 @@
                 Padding="0"
                 TextColor="Black"
                 BackgroundColor="White"
-                BorderWidth="0"/>
+                BorderWidth="0"
+                Clicked="Boutique_Clicked"/>
 
             <!-- Profil -->
             <Button Grid.Column="4"

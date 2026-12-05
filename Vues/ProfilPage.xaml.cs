@@ -15,9 +15,9 @@ public partial class ProfilPage : ContentPage
         await Shell.Current.GoToAsync("//AccueilPage");
     }
 
-    private async void Echange_Clicked(object sender, EventArgs e)
+    private async void Vente_Clicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(EchangePage));
+        await Shell.Current.GoToAsync(nameof(MiseEnVentePage));
     }
 
     private async void MenuButton_Clicked(object sender, EventArgs e)
@@ -42,5 +42,10 @@ public partial class ProfilPage : ContentPage
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//ConnexionPage");
+    }
+
+    private async void Boutique_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(BoutiquePage));
     }
 }

@@ -1,0 +1,199 @@
+﻿using Beat_Legend.Modeles;
+using Beat_Legend.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Text;
+
+namespace Beat_Legend.VuesModeles
+{
+    public partial class BoutiqueVuesModeles : ObservableObject
+    {
+        #region Attributs
+        private readonly ServiceApi serviceApi = ServiceApi.Instance;
+        private ObservableCollection<Carte> cartesEnVente = new();
+
+        public ObservableCollection<Carte> CartesCommunes { get; set; } = new();
+
+        public ObservableCollection<Carte> CartesRares { get; set; } = new();
+
+        public ObservableCollection<Carte> CartesLegendaires { get; set; } = new();
+        public ObservableCollection<Carte> CartesEpic { get; set; } = new();
+        public ObservableCollection<Carte> CartesTriees { get; set; } = new();
+
+        [ObservableProperty] 
+        private string argentUtilisateur = string.Empty;
+
+        [ObservableProperty] 
+        private string message = string.Empty;
+
+        [ObservableProperty] 
+        private bool estOccupe;
+
+        [ObservableProperty]
+        private bool affichageTrie = false;
+        #endregion
+
+        #region Constructeurs
+        public BoutiqueVuesModeles()
+        {
+            ActualiserArgent();
+            _ = ChargerCatalogueAsync();
+        }
+
+
+        #endregion
+
+        #region Getters/Setters
+        public ObservableCollection<Carte> CartesEnVente { get => cartesEnVente; set => cartesEnVente = value; }
+        #endregion
+
+        #region Méthodes
+        private void ActualiserArgent()
+        {
+            ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
+        }
+
+        [RelayCommand]
+        private async Task ChargerCatalogueAsync()
+        {
+            if (EstOccupe) return;
+            EstOccupe = true;
+            try
+            {
+                var cartes = await serviceApi.GetCartesAsync() ?? new();
+
+                CartesEnVente.Clear();
+                foreach (var carte in cartes.Where(c => c.Quote != null))
+                    CartesEnVente.Add(carte);
+            }
+            catch (Exception ex)
+            {
+                Message = ex.Message;
+            }
+            finally
+            {
+                EstOccupe = false;
+            }
+        }
+
+        [RelayCommand]
+        private async Task AcheterAsync(Carte? carte)
+        {
+            if (carte == null || EstOccupe) return;
+
+            decimal prix = carte.Quote?.Prix ?? 0;
+            if (Profil.Actuel != null && Profil.Actuel.Argent < prix)
+            {
+                Message = "Solde insuffisant.";
+                return;
+            }
+
+            EstOccupe = true;
+            Message = string.Empty;
+            try
+            {
+                var erreur = await serviceApi.AcheterCarteAsync(carte.Id);
+                if (erreur != null)
+                {
+                    Message = erreur;
+                    return;
+                }
+
+                // Recharge le solde et la collection depuis l'API
+                await serviceApi.ChargerCollectionAsync();
+                ActualiserArgent();
+                Message = $"{carte.Nom} ajoutée à votre collection !";
+            }
+            catch (UnauthorizedAccessException)
+            {
+                await Shell.Current.GoToAsync("//ConnexionPage");
+            }
+            catch (Exception ex)
+            {
+                Message = ex.Message;
+            }
+            finally
+            {
+                EstOccupe = false;
+            }
+        }
+
+        public async Task ChargerCartes()
+        {
+            try
+            {
+                CartesCommunes.Clear();
+                CartesRares.Clear();
+                CartesEpic.Clear();
+                CartesLegendaires.Clear();
+                CartesTriees.Clear();
+
+                var cartes = await ServiceApi.Instance.GetCartesAsync();
+
+                if (cartes == null)
+                {
+                    Message = "Aucune carte reçue";
+                    return;
+                }
+
+
+                foreach (var carte in cartes)
+                {
+                    CartesTriees.Add(carte);
+
+                    switch (carte.Rarete.ToLower())
+                    {
+                        case "common":
+                            CartesCommunes.Add(carte);
+                            break;
+
+                        case "rare":
+                            CartesRares.Add(carte);
+                            break;
+
+                        case "epic":
+                            CartesEpic.Add(carte);
+                            break;
+
+                        case "legendary":
+                            CartesLegendaires.Add(carte);
+                            break;
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Message = $"Erreur : {ex.Message}";
+            }
+        }
+        private void Retrier(IEnumerable<Carte> triees)
+        {
+            var liste = triees.ToList();   // ToList() obligatoire : Clear() vide la source sinon
+            CartesEnVente.Clear();
+            foreach (var carte in liste)
+                CartesEnVente.Add(carte);
+        }
+
+        public void TrierParNom()
+        {
+            Retrier(CartesEnVente.OrderBy(c => c.Nom));
+        }
+
+        public void TrierParPrixCroissant()
+        {
+            Retrier(CartesEnVente.OrderBy(c => c.Quote?.Prix ?? 0));
+        }
+
+        public void TrierParPrixDecroissant()
+        {
+            Retrier(CartesEnVente.OrderByDescending(c => c.Quote?.Prix ?? 0));
+        }
+        #endregion
+
+    }
+
+}

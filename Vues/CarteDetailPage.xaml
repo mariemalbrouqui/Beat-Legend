@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="Beat_Legend.Vues.CarteDetailPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
+             x:DataType="vm:CarteDetailVuesModeles"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2F2F2">
+
+    <Grid RowDefinitions="56,*">
+
+        <!-- En-tête -->
+        <Grid Grid.Row="0" Padding="12,0" ColumnDefinitions="Auto,*" BackgroundColor="White">
+            <Button Text="←" FontSize="24" BackgroundColor="Transparent"
+                    TextColor="#222" BorderWidth="0" Padding="0" Clicked="Retour_Clicked"/>
+            <Label Grid.Column="1" Text="Détail de la carte" FontSize="18"
+                   FontAttributes="Bold" TextColor="Black"
+                   VerticalOptions="Center" Margin="10,0"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="14" HorizontalOptions="Center">
+
+                <!-- Cadre de la couleur de la rareté -->
+                <Border BackgroundColor="{Binding CouleurRarete}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        WidthRequest="280"
+                        Padding="10">
+
+                    <!-- Intérieur de la carte -->
+                    <Border BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Carte.Nom}"
+                                       FontSize="22" FontAttributes="Bold" TextColor="Black"/>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Carte.Quote.Prix, StringFormat='{0:F2} 🎤'}"
+                                       FontSize="14" FontAttributes="Bold" TextColor="#333"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Image Source="{Binding Carte.ImageUrl}"
+                                   HeightRequest="300" Aspect="AspectFit"/>
+
+                            <Border BackgroundColor="{Binding CouleurRarete}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,4"
+                                    HorizontalOptions="Start">
+                                <Label Text="{Binding RareteTexte}"
+                                       FontSize="12" FontAttributes="Bold" TextColor="White"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </Border>
+
+                <!-- Informations -->
+                <Border BackgroundColor="White" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10" Padding="16" WidthRequest="280">
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                          ColumnSpacing="14" RowSpacing="8">
+
+                        <Label Text="Genre" TextColor="#777"/>
+                        <Label Grid.Column="1" Text="{Binding Carte.Style}"
+                               TextColor="Black" FontAttributes="Bold"/>
+
+                        <Label Grid.Row="1" Text="Nationalité" TextColor="#777"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Carte.Nationalite}"
+                               TextColor="Black" FontAttributes="Bold"/>
+
+                        <Label Grid.Row="2" Text="Rareté" TextColor="#777"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding RareteTexte}"
+                               TextColor="Black" FontAttributes="Bold"/>
+
+                        <Label Grid.Row="3" Text="Possédée" TextColor="#777"/>
+                        <Label Grid.Row="3" Grid.Column="1"
+                               Text="{Binding QuantitePossedee, StringFormat='{0} exemplaire(s)'}"
+                               TextColor="Black" FontAttributes="Bold"/>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
