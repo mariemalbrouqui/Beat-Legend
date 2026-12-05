@@ -54,6 +54,15 @@ public partial class CollectionPage : ContentPage
         await Shell.Current.GoToAsync(nameof(BoutiquePage));
     }
 
+    private async void Carte_Tapped(object sender, TappedEventArgs e)
+    {
+        if (sender is BindableObject { BindingContext: Carte carte })
+        {
+            await Shell.Current.GoToAsync(nameof(CarteDetailPage),
+                new ShellNavigationQueryParameters { { "Carte", carte } });
+        }
+    }
+
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (BindingContext is not CollectionVuesModeles viewModel)

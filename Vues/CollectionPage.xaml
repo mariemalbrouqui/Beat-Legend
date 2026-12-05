@@ -204,6 +204,11 @@
                                    CornerRadius="10"
                                    BorderColor="Black"
                                    BackgroundColor="Grey">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
@@ -246,6 +251,11 @@
                                    CornerRadius="10"
                                    BorderColor="Black"
                                    BackgroundColor="#3768e6">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
@@ -289,6 +299,10 @@
                                    CornerRadius="10"
                                    BorderColor="Black"
                                    BackgroundColor="#784bd1">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
                                 
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
@@ -323,6 +337,11 @@
                                    CornerRadius="10"
                                    BorderColor="Black"
                                    BackgroundColor="#FFD700">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Carte_Tapped"/>
+                                </Frame.GestureRecognizers>
+                                
                                 <VerticalStackLayout>
                                     <Label TextColor="Black" Text="{Binding Nom}" />
                                     <Image Source="{Binding ImageUrl}" />
