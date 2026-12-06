@@ -6,7 +6,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
     Shell.NavBarIsVisible="False"
-    BackgroundColor="White">
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
     <!-- ICI : les ressources -->
     <ContentPage.Resources>
@@ -47,7 +47,7 @@
     </ContentPage.Resources>
 
     <Grid RowDefinitions="54,1,1*,47"
-          BackgroundColor="White">
+          BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
 
         <!-- ===================================================== -->
@@ -57,13 +57,13 @@
         <Grid Grid.Row="0"
               ColumnDefinitions="48,*,Auto"
               Padding="8,0"
-              BackgroundColor="White">
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- Menu -->
             <Button Grid.Column="0"
                     Text="☰"
                     FontSize="28"
-                    TextColor="#222222"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
@@ -76,7 +76,7 @@
                    Text="Beat Legend"
                    FontSize="16"
                    FontAttributes="Bold"
-                   TextColor="#111111"
+                   TextColor="{AppThemeBinding Light=#111111, Dark=#EEEEEE}"
                    VerticalOptions="Center"/>
 
             <!-- Argent -->
@@ -86,12 +86,12 @@
 
                 <Label Text="🎤"
                        FontSize="22"
-                       TextColor="#222222"/>
+                       TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"/>
 
                 <Label Text="{Binding ArgentUtilisateur, StringFormat='Argent : {0}'}"
                        FontSize="14"
                        FontAttributes="Bold"
-                       TextColor="#222"/>
+                       TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
             </HorizontalStackLayout>
 
@@ -109,7 +109,7 @@
         <!-- ===================================================== -->
 
         <ScrollView Grid.Row="2"
-                    BackgroundColor="White">
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <VerticalStackLayout
                 Spacing="0"
@@ -129,8 +129,8 @@
                             Text="Mes cartes"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="#111111"
-                            BackgroundColor="White"
+                            TextColor="{AppThemeBinding Light=#111111, Dark=#EEEEEE}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                             BorderColor="#333333"
                             BorderWidth="1"
                             CornerRadius="0"
@@ -140,8 +140,8 @@
                             Text="Catalogue"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="#111111"
-                            BackgroundColor="White"
+                            TextColor="{AppThemeBinding Light=#111111, Dark=#EEEEEE}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                             BorderColor="#333333"
                             BorderWidth="1"
                             CornerRadius="0"
@@ -164,7 +164,7 @@
                            Grid.Column="0"
                            Text="Trier par :"
                            FontSize="14"
-                           TextColor="#333333"
+                           TextColor="{AppThemeBinding Light=#333333, Dark=#EEEEEE}"
                            VerticalOptions="Center"/>
 
 
@@ -173,8 +173,8 @@
                             Grid.Column="1"
                             x:Name="PickerTri"
                             FontSize="13"
-                            TextColor="#333333"
-                            BackgroundColor="White"
+                            TextColor="{AppThemeBinding Light=#333333, Dark=#EEEEEE}"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                             HeightRequest="40"
                             WidthRequest="145"
                             HorizontalOptions="Fill"
@@ -198,7 +198,7 @@
                 <!-- ================================================= -->
 
                 <Label Text="{Binding CartesCommunes.Count, StringFormat='Commun : {0}'}"
-       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
        Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesCommunes}"
@@ -212,7 +212,7 @@
 
                 <!-- RARE -->
                 <Label Text="{Binding CartesRares.Count, StringFormat='Rare : {0}'}"
-       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
        Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesRares}"
@@ -226,7 +226,7 @@
 
                 <!-- EPIC -->
                 <Label Text="{Binding CartesEpic.Count, StringFormat='Epic : {0}'}"
-       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
        Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesEpic}"
@@ -240,7 +240,7 @@
 
                 <!-- LÉGENDAIRE -->
                 <Label Text="{Binding CartesLegendaires.Count, StringFormat='Légendaire : {0}'}"
-       FontSize="16" FontAttributes="Bold" TextColor="#222222"
+       FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
        Margin="20,10,0,10" IsVisible="{Binding AffichageParRarete}"/>
 
                 <CollectionView ItemsSource="{Binding CartesLegendaires}"
@@ -277,7 +277,7 @@
 
         <Grid Grid.Row="3"
               ColumnDefinitions="*,*,*,*,*"
-              BackgroundColor="White"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
               ZIndex="10">
 
             <!-- Ligne supérieure -->
@@ -302,8 +302,8 @@
             <Button Grid.Column="1"
                     Text="Vente"
                     FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="White"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                     BorderWidth="0"
                     CornerRadius="0"
                     Padding="0"
@@ -336,8 +336,8 @@
                 Text="Boutique"
                 FontSize="9"
                 Padding="0"
-                TextColor="Black"
-                BackgroundColor="White"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                 BorderWidth="0"
                 Clicked="Boutique_Clicked"/>
 
@@ -346,8 +346,8 @@
                 Text="Profil"
                 FontSize="9"
                 Padding="0"
-                TextColor="Black"
-                BackgroundColor="White"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                 BorderWidth="0"
                 Clicked="Profil_Clicked"/>
 

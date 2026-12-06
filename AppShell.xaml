@@ -19,6 +19,11 @@
         Title="Accueil"
         ContentTemplate="{DataTemplate vues:AccueilPage}"
         Route="AccueilPage" />
+    
+    <ShellContent Title="Paramètres"
+               ContentTemplate="{DataTemplate vues:ParametresPage}"
+               Route="ParametresPage" />
+
 
     <!--<MenuItem Text="Déconnexion" 
         Command="{Binding SeDeconnecterCommand}" />-->

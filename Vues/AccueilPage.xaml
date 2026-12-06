@@ -3,7 +3,7 @@
     x:Class="Beat_Legend.Vues.AccueilPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="White"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
     Shell.NavBarIsVisible="False"
     Shell.FlyoutBehavior="Flyout"
     Title="AccueilPage">
@@ -15,7 +15,7 @@
         <!-- ========================= -->
         <Grid Grid.Row="0"
               Padding="15,0"
-              BackgroundColor="White"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
               ColumnDefinitions="45,*,Auto"
               VerticalOptions="Center">
 
@@ -24,19 +24,19 @@
             Text="☰"
             FontSize="28"
             BackgroundColor="Transparent"
-            TextColor="#222"
+            TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"
             BorderWidth="0"
             Padding="0"
             Clicked="MenuButton_Clicked"/>
 
 
-          
+
             <!-- Titre -->
             <Label Grid.Column="1"
                    Text="Beat Legend"
                    FontSize="16"
                    FontAttributes="Bold"
-                   TextColor="#111"
+                   TextColor="{AppThemeBinding Light=#111, Dark=#EEEEEE}"
                    VerticalOptions="Center"/>
 
             <!-- Solde -->
@@ -46,12 +46,12 @@
 
                 <Label Text="🎤"
                        FontSize="21"
-                       TextColor="#222"/>
+                       TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
                 <Label Text="{Binding ArgentUtilisateur, StringFormat='Argent : {0}'}"
                     FontSize="14"
                     FontAttributes="Bold"
-                    TextColor="#222"/>
+                    TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
             </HorizontalStackLayout>
 
             <!-- Ligne basse -->
@@ -68,7 +68,7 @@
         <Grid Grid.Row="1"
               Padding="50,5"
               ColumnDefinitions="60,*,Auto"
-              BackgroundColor="White">
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- Image -->
             <Image Source="{Binding ImageCarte}" />
@@ -78,9 +78,9 @@
                                  Margin="15,0"
                                  VerticalOptions="Center">
 
-                <Label Text="{Binding NomCarte}" TextColor="#222"/>
+                <Label Text="{Binding NomCarte}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
-                <Label Text="{Binding PrixCarte}" TextColor="#222" />
+                <Label Text="{Binding PrixCarte}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}" />
 
             </VerticalStackLayout>
 
@@ -95,7 +95,7 @@
         <!-- CONTENU -->
         <!-- ========================= -->
         <Grid Grid.Row="2"
-              BackgroundColor="White">
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- Carte Booster -->
             <Border
@@ -155,7 +155,7 @@
         <!-- NAVIGATION BAS -->
         <!-- ========================= -->
         <Grid Grid.Row="3"
-      BackgroundColor="White"
+      BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
       ColumnDefinitions="*,*,*,*,*">
 
             <!-- Ligne supérieure -->
@@ -171,7 +171,7 @@
             <Button Grid.Column="0"
             Text="Collection"
             FontSize="9"
-            TextColor="#222222"
+            TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
             BackgroundColor="Transparent"
             BorderWidth="0"
             Padding="0"
@@ -184,7 +184,7 @@
             <Button Grid.Column="1"
             Text="Vente"
             FontSize="9"
-            TextColor="#222222"
+            TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
             BackgroundColor="Transparent"
             BorderWidth="0"
             Padding="0"
@@ -220,7 +220,7 @@
             <Button Grid.Column="3"
             Text="Boutique"
             FontSize="9"
-            TextColor="#222222"
+            TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
             BackgroundColor="Transparent"
             BorderWidth="0"
             Padding="0"
@@ -234,8 +234,8 @@
                 Text="Profil"
                 FontSize="9"
                 Padding="0"
-                TextColor="Black"
-                BackgroundColor="White"
+                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                 BorderWidth="0"
                 Clicked="Profil_Clicked"/>
 
@@ -349,7 +349,7 @@
                                 Padding="0"
                                 HeightRequest="50"
                                 Clicked="Deconnexion_Clicked"/>
-                        
+
 
                         <!-- D'autres options si besoin -->
 
@@ -361,4 +361,3 @@
         </Grid>
     </Grid>
 </ContentPage>
-

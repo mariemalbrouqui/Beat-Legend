@@ -1,14 +1,15 @@
 ﻿// ===================== IMPORTATIONS (using) =====================
 // Chaque "using" donne accès à des classes dont on a besoin dans ce fichier.
 
-using Beat_Legend.Modeles;                       // Notre classe NotificationDto (les données d'une notification)
+using Beat_Legend.Modeles;
+using Beat_Legend.VuesModeles;
+using Microsoft.Maui.Controls;                   // Pour accéder à Application.Current
+using Microsoft.Maui.Dispatching;                // Pour utiliser le minuteur (IDispatcherTimer)
+using Microsoft.Maui.Storage;                    // Pour lire le jeton enregistré (SecureStorage)
 using Plugin.LocalNotification;                  // Le package qui affiche les notifications sur le téléphone
 using Plugin.LocalNotification.Core.Models;      // La classe NotificationRequest (le contenu d'une notification)
 using System.Net.Http.Headers;                   // Pour ajouter le jeton (JWT) dans la requête
 using System.Net.Http.Json;                      // Pour transformer le JSON de l'API en objets C#
-using Microsoft.Maui.Controls;                   // Pour accéder à Application.Current
-using Microsoft.Maui.Dispatching;                // Pour utiliser le minuteur (IDispatcherTimer)
-using Microsoft.Maui.Storage;                    // Pour lire le jeton enregistré (SecureStorage)
 
 namespace Beat_Legend.Services;
 
@@ -86,14 +87,25 @@ public class ServiceNotificationsApi
     // identifiant se remplacent au lieu de s'empiler.
     public async Task AfficherNotificationAsync(int id, string titre, string description)
     {
+        // Le joueur a coupé les notifications dans les paramètres : on n'affiche rien.
+        // (La cloche continue de se remplir grâce au stock.)
+        if (!ParametresVueModeles.Instance.NotificationsActives)
+        {
+            return;
+        }
+
         await LocalNotificationCenter.Current.Show(new NotificationRequest
         {
-            NotificationId = id,          // Identifiant de la notification
-            Title = titre,                // Titre en gras
-            Description = description     // Texte du message
+            NotificationId = id,
+            Title = titre,
+            Description = description,
+
+            // Mode silencieux : la notification s'affiche sans son.
+            // Si Visual Studio ne reconnaît pas "Silent", mettez à jour le package
+            // Plugin.LocalNotification dans NuGet.
+            Silent = ParametresVueModeles.Instance.ModeSilencieux
         });
     }
-
     // ===================== VÉRIFICATION AUPRÈS DE L'API =====================
     // Appelée toutes les 30 secondes : demande à l'API les notifications du joueur
     // et affiche celles qui sont nouvelles.
