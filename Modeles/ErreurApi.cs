@@ -7,12 +7,12 @@ namespace Beat_Legend.Modeles
     internal class ErreurApi
     {
         #region Attribut
-        private string message = "Erreur";
+        private string message = "Erreur";// message par défaut si l'API ne renvoie rien
         #endregion
         #region Constructeur
         #endregion
         #region Getter/Setter
-        [JsonProperty("message")]
+        [JsonProperty("message")] // jsonProperty indique le nom du champ dans le JSON (l'API renvoie "message")
         public string Message
         {
             get { return message;}

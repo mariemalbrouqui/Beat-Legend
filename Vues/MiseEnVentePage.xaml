@@ -129,7 +129,8 @@
                                 <Label Text="{Binding Quote.Prix,
                                        StringFormat='Prix : {0:F2} MIC'}"
                                        TextColor="Black"/>
-
+                                
+                              
                             </VerticalStackLayout>
 
                             <Frame.Triggers>
@@ -201,6 +202,10 @@
                        FontSize="12"
                        TextColor="#555555"
                        HorizontalOptions="Center"/>
+                
+                <Entry Placeholder="Identifiant du joueur" Text="{Binding Destinataire}" />
+                <Button Text="Offrir cette carte" Command="{Binding OffrirCommand}" />
+                <Label Text="{Binding MessageCadeau}" />
 
             </VerticalStackLayout>
 

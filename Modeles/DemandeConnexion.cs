@@ -4,7 +4,7 @@ namespace Beat_Legend.Modeles
 {
     internal class DemandeConnexion
     {
-        [JsonProperty("username")]
+        [JsonProperty("username")] // jsonProperty indique le nom du champ dans le JSON (l'API attend "username" et "password")
         public string Username { get; set; } = string.Empty;
 
         [JsonProperty("password")]

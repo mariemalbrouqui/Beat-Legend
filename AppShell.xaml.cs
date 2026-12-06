@@ -27,6 +27,7 @@ namespace Beat_Legend
             Routing.RegisterRoute(nameof(MiseEnVentePage), typeof(MiseEnVentePage));
             Routing.RegisterRoute(nameof(MesAnnoncesPage), typeof(MesAnnoncesPage));
             Routing.RegisterRoute(nameof(CarteDetailPage), typeof(CarteDetailPage));
+            Routing.RegisterRoute(nameof(ModeEmploiPage), typeof(ModeEmploiPage));
         }
     }
 }

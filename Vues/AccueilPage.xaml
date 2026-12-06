@@ -29,6 +29,8 @@
             Padding="0"
             Clicked="MenuButton_Clicked"/>
 
+
+          
             <!-- Titre -->
             <Label Grid.Column="1"
                    Text="Beat Legend"
@@ -322,7 +324,7 @@
                                 HorizontalOptions="Start"
                                 Padding="0"
                                 HeightRequest="50"
-                                />
+                                Clicked="ModeEmploi_Clicked"/>
                         <!--Clicked="ModeEmploi_Clicked"-->
 
                         <!-- Paramètre -->

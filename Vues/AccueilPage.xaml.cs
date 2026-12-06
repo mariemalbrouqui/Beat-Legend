@@ -56,6 +56,13 @@ public partial class AccueilPage : ContentPage
         await Shell.Current.GoToAsync(nameof(BoutiquePage));
     }
 
+    private async void ModeEmploi_Clicked(object sender, EventArgs e)
+    {
+        MenuOverlay.IsVisible = false;
+
+        await Navigation.PushAsync(new ModeEmploiPage());
+    }
+
 }
 
     //// =========================
