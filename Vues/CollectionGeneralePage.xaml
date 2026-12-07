@@ -435,7 +435,7 @@
             HorizontalOptions="Start"
             Padding="0"
             HeightRequest="50"
-            Clicked="ModeEmploi_Cliked"/>
+            Clicked="ModeEmploi_Clicked"/>
                        
 
                         <!-- Paramètre -->
