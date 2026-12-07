@@ -79,6 +79,9 @@ public partial class BoutiquePage : ContentPage
         await Navigation.PushAsync(new ParametresPage());
     }
 
+
+
+
     private async void ModeEmploi_Clicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new ModeEmploiPage());
