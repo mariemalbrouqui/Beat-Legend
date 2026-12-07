@@ -65,6 +65,13 @@ public partial class CollectionGeneralePage : ContentPage
         }
     }
 
+    private async void Parametre_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ParametresPage());
+    }
+
+
+
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (BindingContext is not CollectionGeneraleVuesModeles viewModel)

@@ -455,8 +455,8 @@
             HorizontalOptions="Start"
             Padding="0"
             HeightRequest="50"
-            />
-                        <!--Clicked="ModeEmploi_Clicked"-->
+            Clicked="ModeEmploi_Clicked"/>
+                       
 
                         <!-- Paramètre -->
                         <Button Text="Paramètre" 
@@ -467,8 +467,8 @@
             HorizontalOptions="Start"
             Padding="0"
             HeightRequest="50"
-            />
-                        <!--Clicked="Parametre_Clicked"-->
+            Clicked="Parametre_Clicked"/>
+                        
 
                         <!-- Déconnexion -->
                         <Button Text="Déconnexion" 

@@ -41,6 +41,7 @@
                         Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
                         TextColor="Black"
                         FontSize="12"/>
+                 
                 </VerticalStackLayout>
             </Border>
         </DataTemplate>
@@ -394,8 +395,7 @@
 
                 <BoxView.GestureRecognizers>
                     <TapGestureRecognizer
-             Tapped="CloseMenu_Clicked"
-/>
+             Tapped="CloseMenu_Clicked"/>
                 </BoxView.GestureRecognizers>
 
             </BoxView>
@@ -425,8 +425,7 @@
             Padding="0"
             HeightRequest="45"
             HorizontalOptions="Start"
-            Clicked="CloseMenu_Clicked"
-            />
+            Clicked="CloseMenu_Clicked" />
                         <!-- Mode d'emploi -->
                         <Button Text="Mode d'emploi" 
             FontSize="20"
@@ -436,8 +435,8 @@
             HorizontalOptions="Start"
             Padding="0"
             HeightRequest="50"
-            />
-                        <!--Clicked="ModeEmploi_Clicked"-->
+            Clicked="ModeEmploi_Cliked"/>
+                       
 
                         <!-- Paramètre -->
                         <Button Text="Paramètre" 
@@ -448,7 +447,7 @@
             HorizontalOptions="Start"
             Padding="0"
             HeightRequest="50"
-            />
+            Clicked="Parametre_Clicked"/>
                         <!--Clicked="Parametre_Clicked"-->
 
                         <!-- Déconnexion -->

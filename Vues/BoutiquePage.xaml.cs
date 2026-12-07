@@ -74,8 +74,9 @@ public partial class BoutiquePage : ContentPage
         }
     }
 
-    private void Button_Clicked(object sender, EventArgs e)
+    private async void Parametre_Clicked(object sender, EventArgs e)
     {
-
+        await Navigation.PushAsync(new ParametresPage());
     }
 }
+

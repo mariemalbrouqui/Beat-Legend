@@ -63,16 +63,27 @@ public partial class AccueilPage : ContentPage
         await Navigation.PushAsync(new ModeEmploiPage());
     }
 
+    private async void Cloche_Clicked(object sender, TappedEventArgs e)
+    {
+        string texte = "";
+
+        foreach (var notification in ServiceNotificationsApi.Instance.NonLues)
+        {
+            texte += $"{notification.Title}\n";
+            texte += $"{notification.Message}\n\n";
+        }
+
+        await DisplayAlert(
+            "🔔 Notifications",
+            string.IsNullOrWhiteSpace(texte)
+                ? "Aucune notification."
+                : texte,
+            "Fermer");
+    }
+
+    private async void Parametre_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ParametresPage());
+    }
 }
 
-    //// =========================
-    //// BOUTIQUE
-    //// =========================
-
-    //private async void Boutique_Clicked(object sender, EventArgs e)
-    //{
-    //    await DisplayAlert(
-    //        "Boutique",
-    //        "Ouverture de la boutique",
-    //        "OK");
-    //}

@@ -62,6 +62,11 @@ public partial class CollectionPage : ContentPage
                 new ShellNavigationQueryParameters { { "Carte", carte } });
         }
     }
+    private async void Parametre_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ParametresPage());
+    }
+
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {

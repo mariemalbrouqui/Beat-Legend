@@ -136,16 +136,23 @@
                 VerticalOptions="End"
                 Margin="0,0,12,18">
 
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Cloche_Clicked"/>
+                </Border.GestureRecognizers>
+
                 <Grid>
                     <Label Text="🔔"
                            FontSize="20"
                            HorizontalOptions="Center"
                            VerticalOptions="Center"/>
 
+                    <Label Text="{Binding NbNotifications}"
+                           FontSize="9"
+                           TextColor="Red"
+                           HorizontalOptions="End"
+                           VerticalOptions="Start"/>
                 </Grid>
             </Border>
-
-
 
 
         </Grid>
@@ -154,6 +161,7 @@
         <!-- ========================= -->
         <!-- NAVIGATION BAS -->
         <!-- ========================= -->
+                
         <Grid Grid.Row="3"
       BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
       ColumnDefinitions="*,*,*,*,*">
@@ -325,10 +333,10 @@
                                 Padding="0"
                                 HeightRequest="50"
                                 Clicked="ModeEmploi_Clicked"/>
-                        <!--Clicked="ModeEmploi_Clicked"-->
+                      
 
                         <!-- Paramètre -->
-                        <Button Text="Paramètre" 
+                                <Button Text="Paramètre" 
                                 FontSize="20"
                                 TextColor="#111"
                                 BackgroundColor="Transparent"
@@ -336,7 +344,8 @@
                                 HorizontalOptions="Start"
                                 Padding="0"
                                 HeightRequest="50"
-                                />
+                               Clicked="Parametre_Clicked"/>
+                              
                         <!--Clicked="Parametre_Clicked"-->
 
                         <!-- Déconnexion -->
@@ -360,4 +369,5 @@
             </Border>
         </Grid>
     </Grid>
+
 </ContentPage>

@@ -327,7 +327,8 @@
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HeightRequest="50"
-                                HorizontalOptions="Start"/>
+                                HorizontalOptions="Start"
+                                Clicked="ModeEmploi_Cliked"/>
 
                         <Button Text="Paramètre"
                                 FontSize="18"
@@ -335,7 +336,8 @@
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HeightRequest="50"
-                                HorizontalOptions="Start"/>
+                                HorizontalOptions="Start"
+                                Clicked="Parametre_Clicked"/>
 
                         <Button Text="Déconnexion"
                                 FontSize="18"

@@ -23,11 +23,16 @@ namespace Beat_Legend.VuesModeles
 
         [ObservableProperty]
         private string argentUtilisateur;
+
+        [ObservableProperty]
+        private int nbNotifications;
         #endregion
 
         #region Constructeurs
         public AccueilVuesModeles()
         {
+            ServiceNotificationsApi.Instance.StockChange += ActualiserNombreNotifications;
+            ActualiserNombreNotifications();
             ChargerCartePlusChere();
             ChargerArgentProfil();
         }
@@ -72,6 +77,16 @@ namespace Beat_Legend.VuesModeles
             {
                 Message = $"Erreur : {ex.Message}";
             }
+        }
+
+        private void ActualiserNombreNotifications()
+        {
+            int nombre = ServiceNotificationsApi.Instance.NonLues.Count;
+
+            if (MainThread.IsMainThread)
+                NbNotifications = nombre;
+            else
+                MainThread.BeginInvokeOnMainThread(() => NbNotifications = nombre);
         }
 
         private void ChargerArgentProfil()

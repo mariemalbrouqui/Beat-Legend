@@ -1,10 +1,10 @@
 ﻿// ===================== IMPORTATIONS (using) =====================
 using CommunityToolkit.Mvvm.ComponentModel;      // ObservableObject, OnPropertyChanged
 using CommunityToolkit.Mvvm.Input;               // [RelayCommand]
-using Plugin.LocalNotification;                  // Demande de permission pour les notifications
 using Microsoft.Maui.ApplicationModel;           // AppInfo (ouvrir les réglages du téléphone)
 using Microsoft.Maui.Controls;                   // Application, AppTheme
 using Microsoft.Maui.Storage;                    // Preferences : petite sauvegarde sur le téléphone
+using Plugin.LocalNotification;                  // Demande de permission pour les notifications
 
 namespace Beat_Legend.VuesModeles;
 
@@ -51,7 +51,7 @@ public partial class ParametresVueModeles : ObservableObject
             }
         }
     }
-
+    
     // ===================== MODE NUIT =====================
     // Par défaut : false (clair).
     public bool ModeSombre

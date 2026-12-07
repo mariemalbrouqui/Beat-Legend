@@ -37,6 +37,18 @@ public class ServiceNotificationsApi
     // Guid = type d'identifiant utilisé par l'API (un UUID).
     private readonly List<Guid> dejaAffichees = new();
 
+    // Stock des notifications non lues : c'est lui qui remplit la cloche,
+    // même si le joueur a coupé les notifications du téléphone.
+    private readonly List<NotificationDto> stock = new();
+
+    // Identifiants qu'on est en train de marquer comme lus (évite qu'un rafraîchissement les remette)
+    private readonly HashSet<Guid> marqueesLues = new();
+
+    public IReadOnlyList<NotificationDto> NonLues => stock;
+
+    // Prévient la cloche que le stock a changé
+    public event Action? StockChange;
+
     // ===================== CONSTRUCTEUR =====================
     // Appelé automatiquement à la création de l'objet : il prépare le HttpClient.
     public ServiceNotificationsApi()
@@ -110,7 +122,7 @@ public class ServiceNotificationsApi
     // Appelée toutes les 30 secondes : demande à l'API les notifications du joueur
     // et affiche celles qui sont nouvelles.
     // "private" : seule cette classe l'utilise.
-    private async Task VerifierNotifications()
+    public async Task VerifierNotifications()
     {
         // try/catch : si un problème arrive (pas de réseau, serveur arrêté...),
         // l'application ne plante pas, on note juste l'erreur.
@@ -149,6 +161,11 @@ public class ServiceNotificationsApi
                 // 8. Vérifier que la liste existe
                 if (notifications != null)
                 {
+                    // Mise à jour du stock de la cloche (indépendante de l'affichage sur le téléphone)
+                    stock.Clear();
+                    stock.AddRange(notifications.Where(n => !n.IsRead && !marqueesLues.Contains(n.Id)));
+                    StockChange?.Invoke();
+
                     // 9. Parcourir chaque notification reçue
                     foreach (NotificationDto notification in notifications)
                     {
@@ -177,7 +194,36 @@ public class ServiceNotificationsApi
             System.Diagnostics.Debug.WriteLine(ex.Message);
         }
     }
+    public async Task MarquerCommeLueAsync(NotificationDto notification)
+    {
+        // On la retire tout de suite de la cloche (l'interface réagit instantanément)
+        marqueesLues.Add(notification.Id);
+        stock.Remove(notification);
+        StockChange?.Invoke();
 
+        try
+        {
+            string token = await SecureStorage.Default.GetAsync("token");
+            if (string.IsNullOrEmpty(token))
+                throw new InvalidOperationException("Joueur non connecté");
+
+            httpClient.DefaultRequestHeaders.Authorization =
+                new AuthenticationHeaderValue("Bearer", token);
+
+            HttpResponseMessage reponse =
+                await httpClient.PatchAsync($"notifications/{notification.Id}/read", null);
+            reponse.EnsureSuccessStatusCode();
+        }
+        catch (Exception ex)
+        {
+            // L'API a refusé : on remet la notification dans la cloche
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+            marqueesLues.Remove(notification.Id);
+            stock.Add(notification);
+            StockChange?.Invoke();
+        }
+    }
+  
     // ===================== ARRÊT =====================
     // À appeler quand le joueur se déconnecte.
     public void ArreterNotifications()
@@ -187,5 +233,8 @@ public class ServiceNotificationsApi
 
         // Vider la liste pour que le prochain joueur reparte de zéro
         dejaAffichees.Clear();
+        stock.Clear(); // Vider la cloche
+        marqueesLues.Clear(); // Vider la liste des notifications en cours de marquage comme lues
+        StockChange?.Invoke(); // Prévenir la cloche que le stock a changé
     }
 }

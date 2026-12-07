@@ -76,4 +76,11 @@ public partial class MesAnnoncesPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(MesAnnoncesPage));
     }
+
+
+ private async void Parametre_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ParametresPage());
+    }
 }
+
