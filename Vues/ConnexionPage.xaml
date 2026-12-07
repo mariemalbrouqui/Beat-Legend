@@ -34,8 +34,7 @@
                 Command="{Binding SeConnecterCommand}"
                 IsEnabled="{Binding EstDisponible}"
                 BackgroundColor="White"
-                TextColor="#1E3A8A" 
-                />
+                TextColor="#1E3A8A"/>
 
         <Button Text="S'inscrire"
                 Command="{Binding AllerVersInscriptionCommand}" 

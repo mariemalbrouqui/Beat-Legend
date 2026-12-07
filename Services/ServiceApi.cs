@@ -142,19 +142,16 @@ public sealed class ServiceApi
     }
 
 
-    
+
     // Création d'un compte.
     // Renvoie null si tout s'est bien passé, sinon le message d'erreur de l'API.
-    public async Task<string?> InscrireAsync(string username, string password)
+    public async Task<string?> InscrireAsync(string username, string password, string displayName)
     {
-        var response = await _http.PostAsJsonAsync("auth/register", new { username, password });
+        var response = await _http.PostAsJsonAsync("auth/register", new { username, password, displayName });
 
         if (response.IsSuccessStatusCode)
-        {
             return null;
-        }
 
-        // En cas d'erreur, on renvoie le texte donné par l'API
         return await response.Content.ReadAsStringAsync();
     }
 

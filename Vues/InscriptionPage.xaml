@@ -42,11 +42,19 @@
                    BackgroundColor="White"
                    TextColor="Black"
                    PlaceholderColor="Gray" />
+            
+            <Entry Placeholder="Nom d'affichage"
+                   Text="{Binding DisplayName}"
+                   MaxLength="30"
+                   BackgroundColor="White"
+                   TextColor="Black"
+                   PlaceholderColor="Gray" />
 
             <Button Text="S'inscrire"
                     Command="{Binding InscrireCommand}"
+                    IsEnabled="{Binding EstDisponible}"
                     BackgroundColor="White"
-                    TextColor="#1E3A8A" />
+                    TextColor="#1E3A8A"/>
 
             <ActivityIndicator IsRunning="{Binding EstOccupe}"
                                IsVisible="{Binding EstOccupe}"
