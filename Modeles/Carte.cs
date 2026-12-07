@@ -65,6 +65,7 @@ namespace Beat_Legend.Modeles
         [JsonIgnore]
         public string? PositionId { get; set; }
 
+
         // Se télécharge au premier affichage, puis prévient l'écran quand elle arrive
         [JsonIgnore]
         public ImageSource? Image
@@ -85,8 +86,8 @@ namespace Beat_Legend.Modeles
         {
             "common" => Color.FromArgb("#9E9E9E"),
             "rare" => Color.FromArgb("#3768e6"),
-            "epic" => Color.FromArgb("#FFD700"),
-            "legendary" => Color.FromArgb("#784bd1"),
+            "epic" => Color.FromArgb("#784bd1"),
+            "legendary" => Color.FromArgb("#FFD700"),
             _ => Color.FromArgb("#D9D9D9")
         };
         #endregion

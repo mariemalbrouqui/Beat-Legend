@@ -456,19 +456,62 @@ public sealed class ServiceApi
 
     // Achète une carte.
     // null = succès, sinon le message d'erreur renvoyé par l'API
-    public async Task<string?> AcheterCarteAsync(string idCarte, int quantite = 1)
+    // Offres actives d'une carte (sans les miennes), de la moins chère à la plus chère
+    public async Task<List<OffreDto>> GetOffresAsync(string cardId)
     {
-        // POST orders/buy avec l'identifiant de la carte et la quantité
-        var response = await EnvoyerAvecRenouvellementAsync(
-            () => _http.PostAsJsonAsync("orders/buy", new { cardId = idCarte, quantity = quantite }));
+        var r = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync($"cards/{cardId}/offers"));
+        r.EnsureSuccessStatusCode();
 
-        // Succès : pas de message d'erreur
-        if (response.IsSuccessStatusCode)
-            return null;
+        var reponse = await r.Content.ReadFromJsonAsync<OffresReponse>();
 
-        // Échec : on renvoie le message de l'API (ou un message par défaut s'il est vide)
-        var erreur = await response.Content.ReadAsStringAsync();
-        return string.IsNullOrWhiteSpace(erreur) ? "Achat impossible." : erreur;
+        return reponse?.Items?
+            .Where(o => o.Status == "active"
+                && !string.Equals(o.Seller, _username, StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(o.Seller, Profil.Actuel?.Nom, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(o => o.Price)
+            .ToList() ?? new();
+    }
+
+    // null = succès, sinon message d'erreur
+    public async Task<string?> AcheterOffreAsync(string offerId)
+    {
+        // Même joueur + même offre = même clé tant que le résultat est incertain
+        var nom = $"achat_{_username}_{offerId}";
+        var cle = Preferences.Default.Get(nom, "");
+        if (cle == "")
+        {
+            cle = Guid.NewGuid().ToString();
+            Preferences.Default.Set(nom, cle);
+        }
+
+        try
+        {
+            // Une requête neuve à chaque envoi (y compris après un 401), avec la même clé
+            var response = await EnvoyerAvecRenouvellementAsync(() =>
+            {
+                // À VÉRIFIER dans Swagger : route et corps
+                var requete = new HttpRequestMessage(HttpMethod.Post, "orders/buy")
+                {
+                    Content = JsonContent.Create(new { offerId })
+                };
+                requete.Headers.Add("Idempotency-Key", cle);
+                return _http.SendAsync(requete);
+            });
+
+            var code = (int)response.StatusCode;
+            bool incertain = code >= 500 || code is 408 or 409 or 425 or 429;
+            if (!incertain) Preferences.Default.Remove(nom);
+
+            if (response.IsSuccessStatusCode) return null;
+
+            var erreur = await response.Content.ReadAsStringAsync();
+            return string.IsNullOrWhiteSpace(erreur) ? $"Achat impossible ({code})." : erreur;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            return "Connexion interrompue. Vérifiez votre collection avant de réessayer.";
+        }
     }
 
     // Met une carte en vente à un prix donné.

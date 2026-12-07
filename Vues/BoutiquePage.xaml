@@ -57,7 +57,7 @@
 
         <!-- ================= CONTENU ================= -->
         <Grid Grid.Row="1"
-              RowDefinitions="40,55,*"
+              RowDefinitions="40,55,*, Auto"
               BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- ONGLETS BOUTIQUE / MES ANNONCES -->
@@ -199,6 +199,8 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
+            <Label Grid.Row="3" Text="{Binding Message}" TextColor="Gray" HorizontalOptions="Center"/>
 
         </Grid>
 

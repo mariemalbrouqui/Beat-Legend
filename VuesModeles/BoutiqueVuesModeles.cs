@@ -34,6 +34,7 @@ namespace Beat_Legend.VuesModeles
 
         [ObservableProperty]
         private bool affichageTrie = false;
+
         #endregion
 
         #region Constructeurs
@@ -79,30 +80,46 @@ namespace Beat_Legend.VuesModeles
             }
         }
 
-        [RelayCommand]
+        [RelayCommand(AllowConcurrentExecutions = true)]
         private async Task AcheterAsync(Carte? carte)
         {
             if (carte == null || EstOccupe) return;
-
-            decimal prix = carte.Quote?.Prix ?? 0;
-            if (Profil.Actuel != null && Profil.Actuel.Argent < prix)
-            {
-                Message = "Solde insuffisant.";
-                return;
-            }
 
             EstOccupe = true;
             Message = string.Empty;
             try
             {
-                var erreur = await serviceApi.AcheterCarteAsync(carte.Id);
+                var offres = await serviceApi.GetOffresAsync(carte.Id);
+                if (offres.Count == 0)
+                {
+                    Message = "Aucune offre disponible pour cette carte.";
+                    return;
+                }
+
+                var choix = offres
+                    .Select((o, i) => $"{i + 1}. {o.Price:F2} MIC - {o.Seller}")
+                    .ToArray();
+
+                var reponse = await Shell.Current.DisplayActionSheet(
+                    "Choisissez une offre", "Annuler", null, choix);
+
+                int index = Array.IndexOf(choix, reponse);
+                if (index < 0) return;   // Annulé
+
+                var offre = offres[index];
+                if (Profil.Actuel != null && Profil.Actuel.Argent < offre.Price)
+                {
+                    Message = "Solde insuffisant.";
+                    return;
+                }
+
+                var erreur = await serviceApi.AcheterOffreAsync(offre.Id);
                 if (erreur != null)
                 {
                     Message = erreur;
                     return;
                 }
 
-                // Recharge le solde et la collection depuis l'API
                 await serviceApi.ChargerCollectionAsync();
                 ActualiserArgent();
                 Message = $"{carte.Nom} ajoutée à votre collection !";
