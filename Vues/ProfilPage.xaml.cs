@@ -48,4 +48,9 @@ public partial class ProfilPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(BoutiquePage));
     }
+    private async void Parametre_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ParametresPage());
+    }
+
 }

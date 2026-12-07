@@ -357,7 +357,8 @@
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
                                 Padding="0"
-                                HeightRequest="42"/>
+                                HeightRequest="42"
+                                Clicked="ModeEmploi_Clicked"/>
 
 
                         <!-- Paramètre -->
@@ -368,7 +369,8 @@
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
                                 Padding="0"
-                                HeightRequest="42"/>
+                                HeightRequest="42"
+                                Clicked="Parametre_Clicked"/>
 
 
                         <!-- Déconnexion -->

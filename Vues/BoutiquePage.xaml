@@ -46,16 +46,7 @@
                        FontAttributes="Bold"
                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
                        VerticalOptions="Center"/>
-                <Button Text="Paramètre" 
-                 FontSize="20"
-                 TextColor="#111"
-                 BackgroundColor="Transparent"
-                 BorderWidth="0"
-                 HorizontalOptions="Start"
-                 Padding="0"
-                 HeightRequest="50"
-                Clicked="Parametre_Clicked"/>
-
+                
             </HorizontalStackLayout>
 
             <BoxView Grid.ColumnSpan="3"
@@ -342,7 +333,8 @@
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HeightRequest="50"
-                                HorizontalOptions="Start"/>
+                                HorizontalOptions="Start"
+                                Clicked="ModeEmploi_Clicked"/>
 
                         <Button Text="Paramètre"
                                 FontSize="18"
@@ -350,7 +342,8 @@
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HeightRequest="50"
-                                HorizontalOptions="Start"/>
+                                HorizontalOptions="Start"
+                                Clicked="Parametre_Clicked"/>
 
                         <Button Text="Déconnexion"
                                 FontSize="18"

@@ -328,7 +328,7 @@
                                 BorderWidth="0"
                                 HeightRequest="50"
                                 HorizontalOptions="Start"
-                                Clicked="ModeEmploi_Cliked"/>
+                                Clicked="ModeEmploi_Clicked"/>
 
                         <Button Text="Paramètre"
                                 FontSize="18"
