@@ -96,69 +96,50 @@
 
                     <DataTemplate x:DataType="modeles:Carte">
 
-                        <Frame Margin="5"
-           WidthRequest="180"
-           HeightRequest="320"
-           CornerRadius="10"
-           BorderColor="Black"
-           BackgroundColor="Grey">
+                        <Border Margin="5"
+            Padding="8"
+            HeightRequest="230"
+            BackgroundColor="Grey"
+            StrokeShape="RoundRectangle 10">
 
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup Name="CommonStates">
-
-                                    <VisualState Name="Normal"/>
-
-                                    <VisualState Name="Selected">
+                                    <VisualState Name="Normal">
                                         <VisualState.Setters>
-                                            <Setter Property="BackgroundColor"
-                                                    Value="#B8C2F0"/>
+                                            <Setter Property="Stroke" Value="Black"/>
+                                            <Setter Property="StrokeThickness" Value="1"/>
                                         </VisualState.Setters>
                                     </VisualState>
-
+                                    <VisualState Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="Stroke" Value="Red"/>
+                                            <Setter Property="StrokeThickness" Value="5"/>
+                                        </VisualState.Setters>
+                                    </VisualState>
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
 
-                            <VerticalStackLayout>
-
-                                <Label Text="{Binding Nom}"
-                                       TextColor="Black"/>
-
-                                <Image Source="{Binding Image}"
-                                       Aspect="AspectFit"/>
-
-                                <Label Text="{Binding Quote.Prix,
-                                       StringFormat='Prix : {0:F2} MIC'}"
-                                       TextColor="Black"/>
-                                
-                              
-                            </VerticalStackLayout>
-
-                            <Frame.Triggers>
-
-                                <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Rarete}"
-                                             Value="Rare">
-                                    <Setter Property="BackgroundColor"
-                                            Value="#3768e6"/>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Rarete}" Value="Rare">
+                                    <Setter Property="BackgroundColor" Value="#3768e6"/>
                                 </DataTrigger>
-
-                                <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Rarete}"
-                                             Value="Epic">
-                                    <Setter Property="BackgroundColor"
-                                            Value="#784bd1"/>
+                                <DataTrigger TargetType="Border" Binding="{Binding Rarete}" Value="Epic">
+                                    <Setter Property="BackgroundColor" Value="#784bd1"/>
                                 </DataTrigger>
-
-                                <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Rarete}"
-                                             Value="Legendaire">
-                                    <Setter Property="BackgroundColor"
-                                            Value="#FFD700"/>
+                                <DataTrigger TargetType="Border" Binding="{Binding Rarete}" Value="Legendaire">
+                                    <Setter Property="BackgroundColor" Value="#FFD700"/>
                                 </DataTrigger>
+                            </Border.Triggers>
 
-                            </Frame.Triggers>
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <Label Text="{Binding Nom}" TextColor="Black"/>
+                                <Image Grid.Row="1" Source="{Binding Image}" Aspect="AspectFit"/>
+                                <Label Grid.Row="2"
+                   Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
+                   TextColor="Black"/>
+                            </Grid>
 
-                        </Frame>
+                        </Border>
 
                     </DataTemplate>
 

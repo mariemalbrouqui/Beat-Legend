@@ -69,4 +69,11 @@ public partial class MesAnnoncesPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(MiseEnVentePage));
     }
+
+    // ================= RETOUR =================
+
+    private async void Retour_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(MesAnnoncesPage));
+    }
 }
