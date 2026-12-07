@@ -6,6 +6,7 @@ using System.Net;                        // Pour HttpStatusCode (par exemple 401
 using System.Net.Http.Headers;           // Pour ajouter le jeton (JWT) dans les requêtes
 using System.Net.Http.Json;               // Pour envoyer / lire du JSON facilement
 using Microsoft.Maui.Storage;            // Pour SecureStorage (stockage sécurisé du jeton)
+using System.Text.Json;
 
 namespace Beat_Legend.Services;
 
@@ -46,6 +47,8 @@ public record OffreDto(string Id, decimal Price, string Status, string CopyId, s
 
 // Réponse de la route cards/{id}/offers : la liste des offres pour une carte
 public record OffresReponse(string CardId, List<OffreDto> Items);
+
+public record RecuAchat(string? Id, string? OfferId, string? Status);
 
 
 // ===================== LE SERVICE =====================
@@ -500,13 +503,22 @@ public sealed class ServiceApi
             });
 
             var code = (int)response.StatusCode;
-            bool incertain = code >= 500 || code is 408 or 409 or 425 or 429;
-            if (!incertain) Preferences.Default.Remove(nom);
+            var corps = await response.Content.ReadAsStringAsync();
+            System.Diagnostics.Debug.WriteLine($"=== RECU === {code} : {corps}");
 
-            if (response.IsSuccessStatusCode) return null;
+            if (!response.IsSuccessStatusCode)
+            {
+                bool incertain = code >= 500 || code is 408 or 409 or 425 or 429;
+                if (!incertain) Preferences.Default.Remove(nom);
+                return string.IsNullOrWhiteSpace(corps) ? $"Achat impossible ({code})." : corps;
+            }
 
-            var erreur = await response.Content.ReadAsStringAsync();
-            return string.IsNullOrWhiteSpace(erreur) ? $"Achat impossible ({code})." : erreur;
+            // Reçu invalide : pas de succès, et on GARDE la clé
+            if (!RecuValide(corps, offerId))
+                return "Achat non confirmé. Vérifiez votre collection ou réessayez.";
+
+            Preferences.Default.Remove(nom);
+            return null;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
@@ -626,6 +638,23 @@ public sealed class ServiceApi
             : erreur;
     }
 
- 
+    private static bool RecuValide(string corps, string offerId)
+    {
+        try
+        {
+            var recu = JsonSerializer.Deserialize<RecuAchat>(
+                corps, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+
+            return recu is not null
+                && !string.IsNullOrWhiteSpace(recu.Id)   // le reçu a un numéro
+                && recu.OfferId == offerId               // c'est la bonne offre
+                && recu.Status == "completed";           // l'achat est terminé
+        }
+        catch (JsonException)
+        {
+            return false;   // réponse vide ou illisible
+        }
+    }
+
     #endregion
 }

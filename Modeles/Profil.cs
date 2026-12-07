@@ -9,7 +9,7 @@ namespace Beat_Legend.Modeles
         #region Attributs
         Guid id;
         string nom;
-        int argent;
+        decimal argent;
         string token;
         List<Carte> collCartes = new();
         #endregion
@@ -18,7 +18,7 @@ namespace Beat_Legend.Modeles
         public Profil()
         {
         }
-        public Profil(Guid id, string nom, int argent, string token)
+        public Profil(Guid id, string nom, decimal argent, string token)
         {
             this.id = id;
             this.nom = nom;
@@ -31,7 +31,7 @@ namespace Beat_Legend.Modeles
         #region Getters/Setters
         public Guid Id { get => id; set => id = value; }
         public string Nom { get => nom; set => nom = value; }
-        public int Argent { get => argent; set => argent = value; }
+        public decimal Argent { get => argent; set => argent = value; }
         public string Token { get => token; set => token = value; }
 
         public List<Carte> CollCartes { get => collCartes; set => collCartes = value; }

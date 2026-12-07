@@ -65,10 +65,25 @@ namespace Beat_Legend.VuesModeles
             try
             {
                 var cartes = await serviceApi.GetCartesAsync() ?? new();
-
                 CartesEnVente.Clear();
-                foreach (var carte in cartes.Where(c => c.Quote != null))
-                    CartesEnVente.Add(carte);
+                Message = "Recherche des offres...";
+
+                // 5 cartes vérifiées à la fois, pour ne pas surcharger l'API
+                foreach (var lot in cartes.Chunk(5))
+                {
+                    var resultats = await Task.WhenAll(lot.Select(async carte =>
+                    {
+                        var offres = await serviceApi.GetOffresAsync(carte.Id);
+                        return (carte, enVente: offres.Count > 0);
+                    }));
+
+                    foreach (var r in resultats.Where(r => r.enVente))
+                        CartesEnVente.Add(r.carte);
+                }
+
+                Message = CartesEnVente.Count == 0
+                    ? "Aucune carte en vente."
+                    : $"{CartesEnVente.Count} carte(s) en vente.";
             }
             catch (Exception ex)
             {
