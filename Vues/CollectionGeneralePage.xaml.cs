@@ -70,7 +70,10 @@ public partial class CollectionGeneralePage : ContentPage
         await Navigation.PushAsync(new ParametresPage());
     }
 
-
+    private async void ModeEmploi_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new ModeEmploiPage());
+    }
 
     private void Picker_SelectedIndexChanged(object sender, EventArgs e)
     {
