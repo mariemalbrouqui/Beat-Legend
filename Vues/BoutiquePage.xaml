@@ -6,7 +6,7 @@
     xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
     xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
     x:DataType="vm:BoutiqueVuesModeles"
-    BackgroundColor="Red"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
     Shell.NavBarIsVisible="False"
     Title="Boutique">
 
@@ -22,7 +22,7 @@
                     Text="☰"
                     FontSize="25"
                     BackgroundColor="Transparent"
-                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="MenuButton_Clicked"/>
