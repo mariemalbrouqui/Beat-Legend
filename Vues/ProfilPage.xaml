@@ -134,49 +134,6 @@
                 </Grid>
 
                 <!-- ========================= -->
-                <!-- CARTES RECHERCHÉES -->
-                <!-- ========================= -->
-
-                <Border BackgroundColor="#D9D9D9"
-                        StrokeThickness="0"
-                        Padding="6">
-
-                    <VerticalStackLayout Spacing="7">
-
-                        <Label Text="Carte recherchée"
-                               FontSize="11"
-                               TextColor="#333333"/>
-
-                        <Grid ColumnDefinitions="*,*,*"
-                              ColumnSpacing="12"
-                              Padding="10,0">
-
-                            <Border Grid.Column="0"
-                                    HeightRequest="88"
-                                    BackgroundColor="#A0A0A0"
-                                    StrokeThickness="0"
-                                    StrokeShape="RoundRectangle 4"/>
-
-                            <Border Grid.Column="1"
-                                    HeightRequest="88"
-                                    BackgroundColor="#A0A0A0"
-                                    StrokeThickness="0"
-                                    StrokeShape="RoundRectangle 4"/>
-
-                            <Border Grid.Column="2"
-                                    HeightRequest="88"
-                                    BackgroundColor="#A0A0A0"
-                                    StrokeThickness="0"
-                                    StrokeShape="RoundRectangle 4"/>
-
-                        </Grid>
-
-                    </VerticalStackLayout>
-
-                </Border>
-
-
-                <!-- ========================= -->
                 <!-- VITRINE -->
                 <!-- ========================= -->
 
