@@ -1,5 +1,6 @@
 ﻿// ===================== IMPORTATIONS (using) =====================
 using Beat_Legend.Services;                      // Pour utiliser ServiceApi et ServiceNotificationsApi
+using Beat_Legend.Vues;
 using CommunityToolkit.Mvvm.ComponentModel;      // Fournit ObservableObject (notification des changements à la vue)
 using CommunityToolkit.Mvvm.Input;               // Fournit [RelayCommand] et IRelayCommand (les commandes des boutons)
 using Microsoft.Maui.Controls;                   // Pour Shell (la navigation)
@@ -147,10 +148,14 @@ public partial class ConnexionVuesModeles : ObservableObject
         }
     }
 
+  
 
-    // Efface les champs de connexion.
-    // Utile quand le joueur se déconnecte et revient sur la page.
-    public void ReinitialiserChamps()
+[RelayCommand]
+private Task AllerVersInscriptionAsync() => Shell.Current.GoToAsync(nameof(InscriptionPage));
+
+// Efface les champs de connexion.
+// Utile quand le joueur se déconnecte et revient sur la page.
+public void ReinitialiserChamps()
     {
         Username = string.Empty;
         Password = string.Empty;

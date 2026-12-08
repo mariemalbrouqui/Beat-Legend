@@ -37,7 +37,8 @@ public partial class InscriptionPageVueModeles : ObservableObject
     [ObservableProperty] private string username = string.Empty;                  // Identifiant saisi
     [ObservableProperty] private string password = string.Empty;                  // Mot de passe saisi
     [ObservableProperty] private string confirmationMotDePasse = string.Empty;    // Mot de passe saisi une 2e fois
-    [ObservableProperty] private string? messageErreur;                           // Message affiché (erreur ou succès)
+    [ObservableProperty] private string? messageErreur;   // Message affiché (erreur ou succès)
+    [ObservableProperty] private string displayName = string.Empty;   // Nom d'affichage saisi
 
     // Indique qu'une inscription est en cours (appel réseau).
     // [NotifyPropertyChangedFor] : quand estOccupe change, la vue est aussi prévenue
@@ -115,7 +116,13 @@ public partial class InscriptionPageVueModeles : ObservableObject
             MessageErreur = "Les mots de passe ne correspondent pas";
             return;
         }
-
+        // Nom d'affichage : obligatoire, 2 à 30 caractères
+        var nomAffiche = DisplayName.Trim();
+        if (nomAffiche.Length < 2 || nomAffiche.Length > 30)
+        {
+            MessageErreur = "Nom d'affichage : 2 à 30 caractères";
+            return;
+        }
         // ----- APPEL À L'API -----
         try
         {
@@ -125,7 +132,7 @@ public partial class InscriptionPageVueModeles : ObservableObject
             // 10. Demander la création du compte.
             //     Le service renvoie null si tout s'est bien passé,
             //     sinon le message d'erreur de l'API.
-            string? erreur = await serviceApi.InscrireAsync(Username.Trim(), Password);
+            string? erreur = await serviceApi.InscrireAsync(Username.Trim(), Password, nomAffiche);
 
             // 11. "??" signifie : « si erreur est null, utiliser le texte de droite ».
             //     Donc : succès (null) -> message de réussite, sinon -> message de l'API.
