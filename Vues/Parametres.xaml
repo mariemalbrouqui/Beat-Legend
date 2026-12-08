@@ -83,6 +83,14 @@
                 TextColor="White"
                 HeightRequest="45"
                 CornerRadius="5" />
+        <Button Grid.Column="0"
+           Text="←"
+           FontSize="25"
+           TextColor="White"
+           BackgroundColor="Transparent"
+           BorderWidth="0"
+           Padding="0"
+           Clicked="Retour_Clicked"/>
 
     </VerticalStackLayout>
 </ContentPage>

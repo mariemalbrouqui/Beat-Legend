@@ -13,4 +13,9 @@ public partial class ParametresPage : ContentPage
         // lisent exactement les mêmes réglages.
         BindingContext = ParametresVueModeles.Instance;
     }
+    private async void Retour_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//AccueilPage");
+    }
+
 }

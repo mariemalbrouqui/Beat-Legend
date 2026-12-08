@@ -7,5 +7,9 @@ public partial class ModeEmploiPage : ContentPage
 		InitializeComponent();
 
 	}
+    private async void Retour_Clicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//AccueilPage");
+    }
+
 }
-    

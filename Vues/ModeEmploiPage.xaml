@@ -13,6 +13,15 @@
                 FontSize="28"
                 FontAttributes="Bold"
                 HorizontalOptions="Center" />
+            <Button Grid.Column="0"
+               Text="←"
+               FontSize="25"
+               TextColor="White"
+               BackgroundColor="Transparent"
+               BorderWidth="0"
+               Padding="0"
+              Clicked="Retour_Clicked"/>
+
 
             <Label Text="Bienvenue dans Beat Legend !" />
 
