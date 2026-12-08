@@ -46,7 +46,7 @@
                        FontAttributes="Bold"
                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
                        VerticalOptions="Center"/>
-                
+
             </HorizontalStackLayout>
 
             <BoxView Grid.ColumnSpan="3"
@@ -58,7 +58,7 @@
 
         <!-- ================= CONTENU ================= -->
         <Grid Grid.Row="1"
-              RowDefinitions="40,55,*, Auto"
+              RowDefinitions="40,72,*, Auto"
               BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- ONGLETS BOUTIQUE / MES ANNONCES -->
@@ -94,23 +94,26 @@
 
             <!-- TITRE ET TRI -->
             <Grid Grid.Row="1"
+                  RowDefinitions="Auto,Auto"
                   ColumnDefinitions="*,Auto"
-                  Padding="5,5">
+                  Padding="5,3">
 
-                <Label Grid.Column="0"
+                <Label Grid.Row="0"
+                       Grid.Column="0"
                        Text="Carte en ventes :"
                        FontSize="15"
                        FontAttributes="Bold"
                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
                        VerticalOptions="Center"/>
 
-                <Picker Grid.Column="1"
+                <Picker Grid.Row="0"
+                        Grid.Column="1"
                         Title="Trier"
                         FontSize="12"
                         TextColor="#333333"
                         BackgroundColor="#DDDDDD"
                         WidthRequest="130"
-                        HeightRequest="48"
+                        HeightRequest="42"
                         SelectedIndexChanged="Picker_SelectedIndexChanged">
 
                     <Picker.Items>
@@ -119,6 +122,14 @@
                         <x:String>prix décroissant</x:String>
                     </Picker.Items>
                 </Picker>
+
+                <Label Grid.Row="1"
+                       Grid.ColumnSpan="2"
+                       Text="{Binding EtatDonnees}"
+                       FontSize="10"
+                       TextColor="#B45309"
+                       VerticalOptions="Center"
+                       LineBreakMode="TailTruncation"/>
             </Grid>
 
 

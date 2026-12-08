@@ -48,7 +48,15 @@ public record OffreDto(string Id, decimal Price, string Status, string CopyId, s
 // Réponse de la route cards/{id}/offers : la liste des offres pour une carte
 public record OffresReponse(string CardId, List<OffreDto> Items);
 
-public record RecuAchat(string? Id, string? OfferId, string? Status);
+public record RecuAchat(string? Id, string? Status);
+
+// Les réponses de réservation, d'ordre conditionnel et de transaction ne sont
+// pas décrites dans le fichier OpenAPI : JsonElement permet de conserver leur JSON
+// sans inventer des propriétés que le serveur ne garantit pas.
+public record ResultatReservation(JsonElement? Donnees, string? Erreur)
+{
+    public bool Succes => Erreur == null;
+}
 
 
 // ===================== LE SERVICE =====================
@@ -67,6 +75,11 @@ public sealed class ServiceApi
     // Objet qui envoie les requêtes HTTP à l'API.
     // BaseAddress : toutes les routes s'ajoutent à cette adresse
     // (exemple : "cards" devient https://api-cartes-g1.fldsio.com/cards).
+
+    public ServiceApi(HttpClient? http = null)
+    {
+        if (http != null) _http = http;
+    }
     private readonly HttpClient _http = new()
     {
         BaseAddress = new Uri("https://api-cartes-g1.fldsio.com/")
@@ -79,7 +92,15 @@ public sealed class ServiceApi
     private List<Carte>? _cacheCartes;                          // Les cartes gardées en mémoire
     private DateTime _cacheDate;                                // Date du dernier téléchargement
     private Task<List<Carte>?>? _chargementEnCours;             // Téléchargement en cours (pour le partager)
+    private bool _cacheEstPerime;
     private static readonly TimeSpan DureeCache = TimeSpan.FromMinutes(10);   // Durée de validité du cache
+
+    // Informations utilisées par l'interface pour signaler les données anciennes.
+    public bool CartesPerimees =>
+        _cacheCartes != null && (_cacheEstPerime || DateTime.UtcNow - _cacheDate >= DureeCache);
+
+    public DateTime? DerniereMajCartesUtc =>
+        _cacheCartes == null ? null : _cacheDate;
 
     #region Authentification
 
@@ -130,19 +151,20 @@ public sealed class ServiceApi
         try { await ChargerCollectionAsync(); }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Collection KO : " + ex.Message); }
 
-        
+
 
         // 9. Démarrer les notifications. Une erreur ici ne doit pas faire échouer la connexion.
-        try 
+        try
         {
-            await ServiceNotificationsApi.Instance.DemarrerNotifications(); }
+            await ServiceNotificationsApi.Instance.DemarrerNotifications();
+        }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Notifications KO : " + ex.Message); }
 
         return true;
     }
 
 
-    
+
     // Création d'un compte.
     // Renvoie null si tout s'est bien passé, sinon le message d'erreur de l'API.
     public async Task<string?> InscrireAsync(string username, string password)
@@ -189,7 +211,7 @@ public sealed class ServiceApi
         SecureStorage.Default.Remove("refresh_token");
         ServiceNotificationsApi.Instance.ArreterNotifications();
 
-     
+
 
         // La méthode n'attend rien : on renvoie une tâche déjà terminée
         return Task.CompletedTask;
@@ -266,30 +288,45 @@ public sealed class ServiceApi
     // forcer = true : on ignore le cache et on retélécharge.
     public Task<List<Carte>?> GetCartesAsync(bool forcer = false)
     {
-        // Si le cache existe et a moins de 10 minutes, on le renvoie directement
+        // Un cache récent est directement réutilisé.
         if (!forcer && _cacheCartes != null && DateTime.UtcNow - _cacheDate < DureeCache)
+        {
+            _cacheEstPerime = false;
             return Task.FromResult<List<Carte>?>(_cacheCartes);
+        }
 
-        // Si un chargement est déjà en cours, on le partage (on évite deux téléchargements en même temps).
-        // "??=" signifie : « si _chargementEnCours est vide, on lui donne cette valeur ».
+        // Si un cache existe mais a dépassé 10 minutes, on le marque comme périmé
+        // pendant la tentative d'actualisation.
+        if (_cacheCartes != null)
+            _cacheEstPerime = true;
+
+        // Un seul téléchargement à la fois.
         _chargementEnCours ??= ChargerEtMettreEnCacheAsync();
         return _chargementEnCours;
     }
 
-    // Télécharge les cartes puis les garde dans le cache
+    // Télécharge les cartes puis les garde dans le cache.
+    // Si le réseau échoue, l'ancien cache est conservé et signalé comme périmé.
     private async Task<List<Carte>?> ChargerEtMettreEnCacheAsync()
     {
         try
         {
             var cartes = await TelechargerCartesAsync();
-            _cacheCartes = cartes;               // Garder les cartes en mémoire
-            _cacheDate = DateTime.UtcNow;        // Noter l'heure du téléchargement
+            _cacheCartes = cartes;
+            _cacheDate = DateTime.UtcNow;
+            _cacheEstPerime = false;
             return cartes;
+        }
+        catch (Exception ex) when (_cacheCartes != null &&
+            (ex is HttpRequestException || ex is TaskCanceledException))
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "Actualisation du catalogue impossible, utilisation du cache périmé : " + ex.Message);
+            _cacheEstPerime = true;
+            return _cacheCartes;
         }
         finally
         {
-            // "finally" s'exécute toujours, même en cas d'erreur :
-            // le chargement est terminé, on libère la place.
             _chargementEnCours = null;
         }
     }
@@ -514,7 +551,7 @@ public sealed class ServiceApi
             }
 
             // Reçu invalide : pas de succès, et on GARDE la clé
-            if (!RecuValide(corps, offerId))
+            if (!RecuValide(corps))
                 return "Achat non confirmé. Vérifiez votre collection ou réessayez.";
 
             Preferences.Default.Remove(nom);
@@ -617,6 +654,167 @@ public sealed class ServiceApi
             ? $"Annulation impossible ({(int)response.StatusCode})."
             : erreur;
     }
+    // Réserve une offre pendant un nombre de minutes donné (5 minutes par défaut).
+    // L'API OpenAPI confirme POST /offers/{id}/reservations.
+    // Les champs de la réponse n'étant pas documentés, on renvoie le JSON brut analysé.
+    public async Task<ResultatReservation> ReserverOffreAsync(
+        string offerId, int durationMinutes = 5)
+    {
+        if (string.IsNullOrWhiteSpace(offerId))
+            return new ResultatReservation(null, "Identifiant d'offre manquant.");
+
+        if (durationMinutes <= 0)
+            return new ResultatReservation(null, "La durée de réservation doit être positive.");
+
+        var response = await EnvoyerAvecRenouvellementAsync(() =>
+            _http.PostAsJsonAsync(
+                $"offers/{offerId}/reservations",
+                new { durationMinutes }));
+
+        var corps = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode)
+            return new ResultatReservation(null, ErreurApi(response, corps, "Réservation impossible"));
+
+        return new ResultatReservation(AnalyserJsonOptionnel(corps), null);
+    }
+
+    // Annule une réservation existante : DELETE /reservations/{id}.
+    public async Task<string?> AnnulerReservationAsync(string reservationId)
+    {
+        if (string.IsNullOrWhiteSpace(reservationId))
+            return "Identifiant de réservation manquant.";
+
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.DeleteAsync($"reservations/{reservationId}"));
+
+        if (response.IsSuccessStatusCode)
+            return null;
+
+        var corps = await response.Content.ReadAsStringAsync();
+        return ErreurApi(response, corps, "Annulation de réservation impossible");
+    }
+
+    // Liste les ordres conditionnels enregistrés côté serveur.
+    // La réponse n'étant pas typée dans OpenAPI, elle est conservée en JsonElement.
+    public async Task<JsonElement?> GetOrdresConditionnelsAsync()
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync("conditional-orders"));
+        response.EnsureSuccessStatusCode();
+
+        var corps = await response.Content.ReadAsStringAsync();
+        return AnalyserJsonOptionnel(corps);
+    }
+
+    // Crée un ordre conditionnel côté serveur.
+    // "type" est transmis tel que défini par le serveur (ex. type d'ordre attendu par l'API).
+    public async Task<ResultatReservation> CreerOrdreConditionnelAsync(
+        string type,
+        string cardId,
+        string? copyId,
+        decimal threshold,
+        int quantity = 1,
+        DateTimeOffset? expiresAt = null)
+    {
+        if (string.IsNullOrWhiteSpace(type))
+            return new ResultatReservation(null, "Type d'ordre manquant.");
+        if (string.IsNullOrWhiteSpace(cardId))
+            return new ResultatReservation(null, "Identifiant de carte manquant.");
+        if (threshold <= 0)
+            return new ResultatReservation(null, "Le seuil doit être supérieur à zéro.");
+        if (quantity <= 0)
+            return new ResultatReservation(null, "La quantité doit être supérieure à zéro.");
+
+        var corpsDemande = new
+        {
+            type,
+            cardId,
+            copyId,
+            threshold,
+            quantity,
+            expiresAt
+        };
+
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.PostAsJsonAsync("conditional-orders", corpsDemande));
+
+        var corps = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode)
+            return new ResultatReservation(null, ErreurApi(response, corps, "Création de l'ordre impossible"));
+
+        return new ResultatReservation(AnalyserJsonOptionnel(corps), null);
+    }
+
+    // Modifie le seuil et/ou l'expiration d'un ordre existant.
+    // OpenAPI exige les deux propriétés, même si leur valeur peut être null.
+    public async Task<string?> ModifierOrdreConditionnelAsync(
+        string orderId,
+        decimal? threshold,
+        DateTimeOffset? expiresAt)
+    {
+        if (string.IsNullOrWhiteSpace(orderId))
+            return "Identifiant d'ordre manquant.";
+
+        var response = await EnvoyerAvecRenouvellementAsync(() =>
+            _http.PatchAsJsonAsync(
+                $"conditional-orders/{orderId}",
+                new { threshold, expiresAt }));
+
+        if (response.IsSuccessStatusCode)
+            return null;
+
+        var corps = await response.Content.ReadAsStringAsync();
+        return ErreurApi(response, corps, "Modification de l'ordre impossible");
+    }
+
+    // Supprime un ordre conditionnel : DELETE /conditional-orders/{id}.
+    public async Task<string?> SupprimerOrdreConditionnelAsync(string orderId)
+    {
+        if (string.IsNullOrWhiteSpace(orderId))
+            return "Identifiant d'ordre manquant.";
+
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.DeleteAsync($"conditional-orders/{orderId}"));
+
+        if (response.IsSuccessStatusCode)
+            return null;
+
+        var corps = await response.Content.ReadAsStringAsync();
+        return ErreurApi(response, corps, "Suppression de l'ordre impossible");
+    }
+
+    // Historique d'activité financière : GET /transactions?page=...&pageSize=...
+    public async Task<JsonElement?> GetTransactionsAsync(int page = 1, int pageSize = 20)
+    {
+        if (page < 1) throw new ArgumentOutOfRangeException(nameof(page));
+        if (pageSize < 1 || pageSize > 100)
+            throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.GetAsync($"transactions?page={page}&pageSize={pageSize}"));
+        response.EnsureSuccessStatusCode();
+
+        var corps = await response.Content.ReadAsStringAsync();
+        return AnalyserJsonOptionnel(corps);
+    }
+
+    private static JsonElement? AnalyserJsonOptionnel(string corps)
+    {
+        if (string.IsNullOrWhiteSpace(corps))
+            return null;
+
+        using var document = JsonDocument.Parse(corps);
+        return document.RootElement.Clone();
+    }
+
+    private static string ErreurApi(
+        HttpResponseMessage response, string corps, string operation)
+    {
+        return string.IsNullOrWhiteSpace(corps)
+            ? $"{operation} ({(int)response.StatusCode})."
+            : corps;
+    }
+
     public async Task<string?> OffrirCarteAsync(string copyId, string destinataire)
     {
         // Envoi de la requête. EnvoyerAvecRenouvellementAsync s'occupe du jeton expiré (401),
@@ -625,9 +823,23 @@ public sealed class ServiceApi
         var response = await EnvoyerAvecRenouvellementAsync(
             () => _http.PostAsJsonAsync("gifts", new { copyId, recipientUsername = destinataire }));
 
-        // Succès : pas de message d'erreur
+        // Succès : rafraîchir le portefeuille pour que la carte donnée disparaisse
+        // immédiatement de la collection de l'expéditeur.
         if (response.IsSuccessStatusCode)
+        {
+            try
+            {
+                await ChargerCollectionAsync();
+            }
+            catch (Exception ex)
+            {
+                // Le don est déjà accepté côté serveur : une erreur de rafraîchissement
+                // ne doit pas faire croire que le don a échoué.
+                System.Diagnostics.Debug.WriteLine("Don effectué, mais portefeuille non actualisé : " + ex.Message);
+            }
+
             return null;
+        }
 
         // Échec : afficher le détail dans la fenêtre Sortie pour comprendre
         var erreur = await response.Content.ReadAsStringAsync();
@@ -638,21 +850,22 @@ public sealed class ServiceApi
             : erreur;
     }
 
-    private static bool RecuValide(string corps, string offerId)
+    private static bool RecuValide(string corps)
     {
         try
         {
             var recu = JsonSerializer.Deserialize<RecuAchat>(
                 corps, new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
+            // L'API confirme l'achat avec "succeeded" et ne renvoie pas offerId.
             return recu is not null
-                && !string.IsNullOrWhiteSpace(recu.Id)   // le reçu a un numéro
-                && recu.OfferId == offerId               // c'est la bonne offre
-                && recu.Status == "completed";           // l'achat est terminé
+                && !string.IsNullOrWhiteSpace(recu.Id)
+                && string.Equals(recu.Status, "succeeded",
+                    StringComparison.OrdinalIgnoreCase);
         }
         catch (JsonException)
         {
-            return false;   // réponse vide ou illisible
+            return false;
         }
     }
 

@@ -23,17 +23,23 @@ namespace Beat_Legend.VuesModeles
         public ObservableCollection<Carte> CartesEpic { get; set; } = new();
         public ObservableCollection<Carte> CartesTriees { get; set; } = new();
 
-        [ObservableProperty] 
+        [ObservableProperty]
         private string argentUtilisateur = string.Empty;
 
-        [ObservableProperty] 
+        [ObservableProperty]
         private string message = string.Empty;
 
-        [ObservableProperty] 
+        [ObservableProperty]
         private bool estOccupe;
 
         [ObservableProperty]
         private bool affichageTrie = false;
+
+        [ObservableProperty]
+        private bool donneesPerimees;
+
+        [ObservableProperty]
+        private string etatDonnees = "Chargement des données...";
 
         #endregion
 
@@ -57,6 +63,23 @@ namespace Beat_Legend.VuesModeles
             ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
         }
 
+        private void ActualiserEtatDonnees()
+        {
+            DonneesPerimees = serviceApi.CartesPerimees;
+
+            if (serviceApi.DerniereMajCartesUtc is DateTime derniereMaj)
+            {
+                var dateLocale = derniereMaj.ToLocalTime().ToString("dd/MM/yyyy à HH:mm");
+                EtatDonnees = DonneesPerimees
+                    ? $"⚠ Données périmées — dernière mise à jour : {dateLocale}"
+                    : $"Cours du catalogue actualisés : {dateLocale}";
+            }
+            else
+            {
+                EtatDonnees = "Aucune donnée de catalogue disponible.";
+            }
+        }
+
         [RelayCommand]
         private async Task ChargerCatalogueAsync()
         {
@@ -65,6 +88,7 @@ namespace Beat_Legend.VuesModeles
             try
             {
                 var cartes = await serviceApi.GetCartesAsync() ?? new();
+                ActualiserEtatDonnees();
                 CartesEnVente.Clear();
                 Message = "Recherche des offres...";
 
