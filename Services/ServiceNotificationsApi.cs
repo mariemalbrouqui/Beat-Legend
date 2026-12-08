@@ -173,6 +173,11 @@ public class ServiceNotificationsApi
                         // ET si on ne l'a pas déjà affichée
                         if (!notification.IsRead && !dejaAffichees.Contains(notification.Id))
                         {
+                            // Mémoriser qu'elle est affichée AVANT l'affichage :
+                            // si une autre vérification démarre pendant l'attente (minuteur + ouverture
+                            // de la cloche), elle ne la rejouera pas.
+                            dejaAffichees.Add(notification.Id);
+
                             // Afficher la notification sur le téléphone.
                             // GetHashCode() transforme l'identifiant Guid en nombre entier,
                             // et Math.Abs() évite un nombre négatif.
@@ -180,9 +185,6 @@ public class ServiceNotificationsApi
                                 Math.Abs(notification.Id.GetHashCode()),
                                 notification.Title,
                                 notification.Message);
-
-                            // Mémoriser qu'elle a été affichée pour ne pas la remontrer
-                            dejaAffichees.Add(notification.Id);
                         }
                     }
                 }
