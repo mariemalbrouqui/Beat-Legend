@@ -57,7 +57,5 @@ public partial class ProfilPage : ContentPage
     {
         await Navigation.PushAsync(new ModeEmploiPage());
     }
-<
-
 
 }
