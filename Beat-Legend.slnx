@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../Test_Beat_Legend.Tests/Test_Beat_Legend.Tests.csproj" Id="e0ef4647-b703-444f-a78c-e21b9e79ca75" />
   <Project Path="Beat-Legend.csproj" />
 </Solution>
