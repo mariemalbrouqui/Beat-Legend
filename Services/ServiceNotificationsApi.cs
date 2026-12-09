@@ -53,12 +53,11 @@ public class ServiceNotificationsApi
     // Appelé automatiquement à la création de l'objet : il prépare le HttpClient.
     public ServiceNotificationsApi()
     {
-        httpClient = new HttpClient();
-
         // Adresse de base de l'API : toutes les routes s'ajoutent à cette adresse
-        // Exemple : "notifications" devient https://api-cartes-g1.fldsio.com/notifications
-        httpClient.BaseAddress =
-            new Uri("https://api-cartes-g1.fldsio.com/");
+        httpClient = new HttpClient
+        {
+            BaseAddress = new Uri("https://api-cartes-g1.fldsio.com ")
+        };
     }
 
     // ===================== DÉMARRAGE =====================

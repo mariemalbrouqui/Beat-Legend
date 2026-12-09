@@ -16,7 +16,7 @@ namespace Beat_Legend.Services;
 // Le "?" après un type (string?) signifie que la valeur peut être vide (null).
 
 // Informations du joueur connecté
-public record UserDto(Guid Id, string Username, string? DisplayName, int Balance);
+public record UserDto(Guid Id, string Username, string? DisplayName, decimal Balance);
 
 // Réponse de l'API à la connexion (route auth/login) ou au renouvellement (auth/refresh)
 public record TokenResponse(string AccessToken,     // Jeton d'accès : à envoyer à chaque requête
@@ -217,7 +217,6 @@ public sealed class ServiceApi
     // Enregistre les jetons reçus. Renvoie false s'il n'y a pas de jeton d'accès.
     private async Task<bool> SauverJetonsAsync(TokenResponse? result)
     {
-        // Pas de jeton d'accès = échec
         if (string.IsNullOrEmpty(result?.AccessToken))
             return false;
 
@@ -234,6 +233,11 @@ public sealed class ServiceApi
             new AuthenticationHeaderValue("Bearer", result.AccessToken);
         return true;
     }
+
+    
+    
+        // Pas de jeton d'accès = échec
+        
 
     #endregion
 
@@ -455,7 +459,7 @@ public sealed class ServiceApi
         if (portfolio == null || Profil.Actuel == null) return;
 
         // 2. Mettre à jour l'argent du joueur
-        Profil.Actuel.Argent = (int)portfolio.Balance;
+        Profil.Actuel.Argent = portfolio.Balance;
 
         // 3. Récupérer le catalogue complet (pour avoir toutes les infos des cartes)
         var catalogue = await GetCartesAsync() ?? new();

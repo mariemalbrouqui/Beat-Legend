@@ -46,7 +46,7 @@ namespace Beat_Legend.VuesModeles
         #region Constructeurs
         public BoutiqueVuesModeles()
         {
-            ActualiserArgent();
+              ActualiserArgent();
             _ = ChargerCatalogueAsync();
         }
 
@@ -60,7 +60,7 @@ namespace Beat_Legend.VuesModeles
         #region Méthodes
         private void ActualiserArgent()
         {
-            ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
+           ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
         }
 
         private void ActualiserEtatDonnees()
