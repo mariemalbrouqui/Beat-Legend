@@ -35,6 +35,7 @@ namespace Beat_Legend.VuesModeles
             ActualiserNombreNotifications();
             ChargerCartePlusChere();
             ChargerArgentProfil();
+            ActualiserArgent();
         }
         #endregion
 
@@ -101,6 +102,11 @@ namespace Beat_Legend.VuesModeles
                         "Profil.Actuel est NULL");
                 }
             }
+
+        private void ActualiserArgent()
+        {
+            ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
+        }
 
 
         #endregion
