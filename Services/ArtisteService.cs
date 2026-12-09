@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 using Microsoft.Maui.Storage;
 
 namespace Beat_Legend.Services;

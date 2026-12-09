@@ -1,4 +1,5 @@
 ﻿using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 using System;
 using System.Collections.Generic;
 using System.Text;

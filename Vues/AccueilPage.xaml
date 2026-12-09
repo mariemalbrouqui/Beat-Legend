@@ -71,16 +71,16 @@
               BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <!-- Image -->
-            <Image Source="{Binding ImageCarte}" />
+            <Image Source="{Binding CarteVisuelle.Image}" />
 
             <!-- Informations artiste -->
             <VerticalStackLayout Grid.Column="1"
                                  Margin="15,0"
                                  VerticalOptions="Center">
 
-                <Label Text="{Binding NomCarte}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
+                <Label Text="{Binding CarteVisuelle.Carte.Nom}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
-                <Label Text="{Binding PrixCarte}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}" />
+                <Label Text="{Binding CarteVisuelle.Carte.Prix}" TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}" />
 
             </VerticalStackLayout>
 

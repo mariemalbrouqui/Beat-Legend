@@ -4,7 +4,7 @@
     x:Class="Beat_Legend.Vues.CollectionPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
+    xmlns:modeles="clr-namespace:Beat_Legend.Core.Modeles;assembly=Beat-Legend.Core"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
@@ -15,7 +15,7 @@
                 HeightRequest="320"
                 Margin="5"
                 Padding="8"
-                BackgroundColor="{Binding CouleurRarete}"
+                BackgroundColor="{Binding CarteVisuelle.CouleurRarete}"
                 Stroke="Black"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 10">
@@ -26,13 +26,13 @@
 
                 <VerticalStackLayout Spacing="4">
                     <Label
-                        Text="{Binding Nom}"
+                        Text="{Binding CarteVisuelle.Carte.Nom}"
                         TextColor="Black"
                         FontAttributes="Bold"
                         FontSize="13"/>
 
                     <Image
-                        Source="{Binding Image}"
+                        Source="{Binding CarteVisuelle.Image}"
                         HeightRequest="220"
                         Aspect="AspectFit"/>
 

@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
-    xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
+    xmlns:modeles="clr-namespace:Beat_Legend.Core.Modeles;assembly=Beat-Legend.Core"
     x:DataType="vm:MesAnnoncesVuesModeles"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
@@ -141,11 +141,11 @@
                             <VerticalStackLayout>
 
                                 <!-- Nom de la carte -->
-                                <Label Text="{Binding Carte.Nom}"
+                                <Label Text="{Binding CarteVisuelle.Carte.Nom}"
                                        TextColor="Black"/>
 
                                 <!-- Image de la carte -->
-                                <Image Source="{Binding Carte.ImageUrl}"
+                                <Image Source="{Binding CarteVisuelle.Image}"
                                        Aspect="AspectFit"/>
 
                                 <!-- Prix de vente -->
@@ -167,21 +167,21 @@
                             <Frame.Triggers>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Carte.Rarete}"
+                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
                                              Value="Rare">
                                     <Setter Property="BackgroundColor"
                                             Value="#3768e6"/>
                                 </DataTrigger>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Carte.Rarete}"
+                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
                                              Value="Epic">
                                     <Setter Property="BackgroundColor"
                                             Value="#784bd1"/>
                                 </DataTrigger>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding Carte.Rarete}"
+                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
                                              Value="Legendaire">
                                     <Setter Property="BackgroundColor"
                                             Value="#FFD700"/>

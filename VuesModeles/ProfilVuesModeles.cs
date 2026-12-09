@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 using Beat_Legend.Services;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;

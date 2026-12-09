@@ -1,5 +1,6 @@
 ﻿
 using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 
 namespace Beat_Legend.VueModeles;
 

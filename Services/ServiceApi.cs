@@ -2,6 +2,7 @@
 // Chaque "using" donne accès à des classes dont on a besoin dans ce fichier.
 
 using Beat_Legend.Modeles;               // Nos classes de données (Carte, Profil, Annonce, ReponseCartes...)
+using Beat_Legend.Core.Modeles;          // Nos classes de données (Carte, Profil, Annonce, ReponseCartes...)
 using System.Net;                        // Pour HttpStatusCode (par exemple 401 Unauthorized)
 using System.Net.Http.Headers;           // Pour ajouter le jeton (JWT) dans les requêtes
 using System.Net.Http.Json;               // Pour envoyer / lire du JSON facilement

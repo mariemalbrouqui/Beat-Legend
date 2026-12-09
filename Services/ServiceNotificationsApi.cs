@@ -2,6 +2,7 @@
 // Chaque "using" donne accès à des classes dont on a besoin dans ce fichier.
 
 using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 using Beat_Legend.VuesModeles;
 using Microsoft.Maui.Controls;                   // Pour accéder à Application.Current
 using Microsoft.Maui.Dispatching;                // Pour utiliser le minuteur (IDispatcherTimer)

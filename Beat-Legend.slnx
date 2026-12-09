@@ -1,3 +1,7 @@
 <Solution>
-  <Project Path="Beat-Legend.csproj" />
+  <Project Path="../Beat-Legend.Core/Beat-Legend.Core.csproj" Id="4c7d78d2-ab1f-41da-84d2-b3927e466347" />
+  <Project Path="../Beat-Legend.test/Beat-Legend.test.csproj" />
+  <Project Path="Beat-Legend.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

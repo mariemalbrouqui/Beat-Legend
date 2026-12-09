@@ -37,18 +37,18 @@
                         <VerticalStackLayout Spacing="8">
 
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="{Binding Carte.Nom}"
+                                <Label Text="{Binding CarteVisuelle.Carte.Nom}"
                                        FontSize="22" FontAttributes="Bold" TextColor="Black"/>
                                 <Label Grid.Column="1"
-                                       Text="{Binding Carte.Quote.Prix, StringFormat='{0:F2} 🎤'}"
+                                       Text="{Binding CarteVisuelle.Carte.Quote.Prix, StringFormat='{0:F2} 🎤'}"
                                        FontSize="14" FontAttributes="Bold" TextColor="#333"
                                        VerticalOptions="Center"/>
                             </Grid>
 
-                            <Image Source="{Binding Carte.Image}"
+                            <Image Source="{Binding CarteVisuelle.Image}"
                                    HeightRequest="300" Aspect="AspectFit"/>
 
-                            <Border BackgroundColor="{Binding CouleurRarete}"
+                            <Border BackgroundColor="{Binding CarteVisuelle.CouleurRarete}"
                                     StrokeThickness="0"
                                     StrokeShape="RoundRectangle 10"
                                     Padding="10,4"
@@ -67,15 +67,15 @@
                           ColumnSpacing="14" RowSpacing="8">
 
                         <Label Text="Genre" TextColor="#777"/>
-                        <Label Grid.Column="1" Text="{Binding Carte.Style}"
+                        <Label Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Style}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="1" Text="Nationalité" TextColor="#777"/>
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Carte.Nationalite}"
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Nationalite}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="2" Text="Rareté" TextColor="#777"/>
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding RareteTexte}"
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Rarete}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="3" Text="Possédée" TextColor="#777"/>

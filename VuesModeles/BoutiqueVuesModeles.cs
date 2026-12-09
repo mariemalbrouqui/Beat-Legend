@@ -1,4 +1,5 @@
 ﻿using Beat_Legend.Modeles;
+using Beat_Legend.Core.Modeles;
 using Beat_Legend.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
