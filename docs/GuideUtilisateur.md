@@ -62,6 +62,6 @@ d'échange de cartes.
 
 ## 8. Paramètres et profil
 *(écrans : ProfilPage, Parametres, ModeEmploiPage)*
-- **Profil** : modifier vos informations, consulter votre solde.
+- **Profil** : consulter votre solde.
 - **Paramètres** : notifications, thème, déconnexion.
 - **Mode d'emploi** : rappel des principales fonctionnalités.

@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
     xmlns:modeles="clr-namespace:Beat_Legend.Modeles"
-    BackgroundColor="White"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="64,*,48">
@@ -16,7 +16,7 @@
 
         <Grid Grid.Row="0"
               Padding="15,0"
-              BackgroundColor="White"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
               ColumnDefinitions="45,*,Auto"
               VerticalOptions="Center">
 
@@ -25,7 +25,7 @@
                     Text="☰"
                     FontSize="28"
                     BackgroundColor="Transparent"
-                    TextColor="#222"
+                    TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="MenuButton_Clicked"/>
@@ -35,7 +35,7 @@
                    Text="Beat Legend"
                    FontSize="16"
                    FontAttributes="Bold"
-                   TextColor="#111"
+                   TextColor="{AppThemeBinding Light=#111, Dark=#EEEEEE}"
                    VerticalOptions="Center"/>
 
             <!-- Solde -->
@@ -45,19 +45,19 @@
 
                 <Label Text="🎤"
                        FontSize="21"
-                       TextColor="#222"/>
+                       TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
                 <Label Text="{Binding ArgentUtilisateur, StringFormat='Argent : {0}'}"
                        FontSize="14"
                        FontAttributes="Bold"
-                       TextColor="#222"/>
+                       TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"/>
 
             </HorizontalStackLayout>
 
             <!-- Ligne basse -->
             <BoxView Grid.ColumnSpan="3"
                      HeightRequest="1"
-                     BackgroundColor="#DDDDDD"
+                     BackgroundColor="{AppThemeBinding Light=#DDDDDD, Dark=#333333}"
                      VerticalOptions="End"/>
 
         </Grid>
@@ -68,7 +68,7 @@
         <!-- ========================= -->
 
         <ScrollView Grid.Row="1"
-                    BackgroundColor="White">
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
             <VerticalStackLayout
                 Padding="15,5,15,15"
@@ -78,7 +78,7 @@
                 <Label Text="Mon profil"
                        FontSize="22"
                        FontAttributes="Bold"
-                       TextColor="Black"/>
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
 
 
                 <!-- ========================= -->
@@ -96,17 +96,17 @@
 
                         <Label Text="{Binding NomUtilisateur}"
                                FontSize="23"
-                               TextColor="#111111"/>
+                               TextColor="{AppThemeBinding Light=#111111, Dark=White}"/>
 
                         <HorizontalStackLayout Spacing="3">
 
                             <Label Text="{Binding ValeurTotale, StringFormat='Valeur de la collection : {0:F2}'}"
                                    FontSize="14"
-                                   TextColor="#444444"/>
+                                   TextColor="{AppThemeBinding Light=#444444, Dark=#CCCCCC}"/>
 
                             <Label Text="🎤"
                                    FontSize="12"
-                                   TextColor="#444444"/>
+                                   TextColor="{AppThemeBinding Light=#444444, Dark=#CCCCCC}"/>
 
                         </HorizontalStackLayout>
 
@@ -117,9 +117,9 @@
                     <Border Grid.Column="1"
                             WidthRequest="68"
                             HeightRequest="68"
-                            Stroke="Black"
+                            Stroke="{AppThemeBinding Light=Black, Dark=White}"
                             StrokeThickness="3"
-                            BackgroundColor="White"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
                             StrokeShape="RoundRectangle 40"
                             HorizontalOptions="Center"
                             VerticalOptions="Center">
@@ -139,39 +139,39 @@
 
                 <Label Text="Vitrine de pseudo"
                        FontSize="11"
-                       TextColor="#555555"
+                       TextColor="{AppThemeBinding Light=#555555, Dark=#BBBBBB}"
                        Margin="0,0,0,-2"/>
 
-                <Border BackgroundColor="#D9D9D9"
+                <Border BackgroundColor="{AppThemeBinding Light=#D9D9D9, Dark=#2A2A2A}"
                         StrokeThickness="0"
                         Padding="10">
 
                     <CollectionView ItemsSource="{Binding Vitrine}"
-                SelectionMode="None"
-                HeightRequest="190">
+                                    SelectionMode="None"
+                                    HeightRequest="190">
 
                         <CollectionView.ItemsLayout>
                             <GridItemsLayout Orientation="Vertical" Span="3"
-                         HorizontalItemSpacing="12" VerticalItemSpacing="12"/>
+                                             HorizontalItemSpacing="12" VerticalItemSpacing="12"/>
                         </CollectionView.ItemsLayout>
 
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="modeles:Vitrine">
                                 <Border HeightRequest="88"
-                    BackgroundColor="#A0A0A0"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 4">
+                                        BackgroundColor="{AppThemeBinding Light=#A0A0A0, Dark=#3A3A3A}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 4">
 
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer
-                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProfilVuesModeles}}, Path=ChoisirCarteVitrineCommand}"
-                        CommandParameter="{Binding .}"/>
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProfilVuesModeles}}, Path=ChoisirCarteVitrineCommand}"
+                                            CommandParameter="{Binding .}"/>
                                     </Border.GestureRecognizers>
 
                                     <Grid>
                                         <Label Text="+" FontSize="28" TextColor="White"
-                           IsVisible="{Binding EstVide}"
-                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                               IsVisible="{Binding EstVide}"
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
 
                                         <Image Source="{Binding Carte.ImageUrl}" Aspect="AspectFill"/>
                                     </Grid>
@@ -192,13 +192,13 @@
         <!-- ========================= -->
 
         <Grid Grid.Row="2"
-              BackgroundColor="White"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
               ColumnDefinitions="*,*,*,*,*">
 
             <!-- Ligne supérieure -->
             <BoxView Grid.ColumnSpan="5"
                      HeightRequest="1"
-                     BackgroundColor="#999999"
+                     BackgroundColor="{AppThemeBinding Light=#999999, Dark=#444444}"
                      VerticalOptions="Start"/>
 
 
@@ -206,7 +206,7 @@
             <Button Grid.Column="0"
                     Text="Collection"
                     FontSize="9"
-                    TextColor="#222222"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
@@ -217,7 +217,7 @@
             <Button Grid.Column="1"
                     Text="Vente"
                     FontSize="9"
-                    TextColor="#222222"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                     BackgroundColor="Transparent"
                     BorderWidth="0"
                     Padding="0"
@@ -245,44 +245,44 @@
 
             <!-- Boutique -->
             <Button Grid.Column="3"
-                Text="Boutique"
-                FontSize="9"
-                Padding="0"
-                TextColor="Black"
-                BackgroundColor="White"
-                BorderWidth="0"
-                Clicked="Boutique_Clicked"/>
+                    Text="Boutique"
+                    FontSize="9"
+                    Padding="0"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+                    BorderWidth="0"
+                    Clicked="Boutique_Clicked"/>
 
             <!-- Profil -->
             <Button Grid.Column="4"
-                Text="Profil"
-                FontSize="9"
-                Padding="0"
-                TextColor="Black"
-                BackgroundColor="White"
-                BorderWidth="0"
-                Clicked="Profil_Clicked"/>
+                    Text="Profil"
+                    FontSize="9"
+                    Padding="0"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+                    BorderWidth="0"
+                    Clicked="Profil_Clicked"/>
 
 
             <!-- Séparateurs -->
             <BoxView Grid.Column="0"
                      WidthRequest="1"
-                     BackgroundColor="#999999"
+                     BackgroundColor="{AppThemeBinding Light=#999999, Dark=#444444}"
                      HorizontalOptions="End"/>
 
             <BoxView Grid.Column="1"
                      WidthRequest="1"
-                     BackgroundColor="#999999"
+                     BackgroundColor="{AppThemeBinding Light=#999999, Dark=#444444}"
                      HorizontalOptions="End"/>
 
             <BoxView Grid.Column="3"
                      WidthRequest="1"
-                     BackgroundColor="#999999"
+                     BackgroundColor="{AppThemeBinding Light=#999999, Dark=#444444}"
                      HorizontalOptions="Start"/>
 
             <BoxView Grid.Column="4"
                      WidthRequest="1"
-                     BackgroundColor="#999999"
+                     BackgroundColor="{AppThemeBinding Light=#999999, Dark=#444444}"
                      HorizontalOptions="Start"/>
 
         </Grid>
@@ -314,7 +314,7 @@
             <!-- Menu -->
             <Border WidthRequest="190"
                     HeightRequest="250"
-                    BackgroundColor="#D3D3D3"
+                    BackgroundColor="{AppThemeBinding Light=#D3D3D3, Dark=#2A2A2A}"
                     StrokeThickness="0"
                     HorizontalOptions="Start"
                     VerticalOptions="Start"
@@ -330,7 +330,7 @@
                         <Button Text="☰"
                                 FontSize="28"
                                 BackgroundColor="Transparent"
-                                TextColor="#222"
+                                TextColor="{AppThemeBinding Light=#222, Dark=#EEEEEE}"
                                 BorderWidth="0"
                                 Padding="0"
                                 HeightRequest="38"
@@ -341,7 +341,7 @@
                         <!-- Profil -->
                         <Button Text="Profil"
                                 FontSize="18"
-                                TextColor="#111"
+                                TextColor="{AppThemeBinding Light=#111, Dark=#EEEEEE}"
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
@@ -352,7 +352,7 @@
                         <!-- Mode d'emploi -->
                         <Button Text="Mode d'emploi"
                                 FontSize="18"
-                                TextColor="#111"
+                                TextColor="{AppThemeBinding Light=#111, Dark=#EEEEEE}"
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
@@ -364,7 +364,7 @@
                         <!-- Paramètre -->
                         <Button Text="Paramètre"
                                 FontSize="18"
-                                TextColor="#111"
+                                TextColor="{AppThemeBinding Light=#111, Dark=#EEEEEE}"
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HorizontalOptions="Start"
@@ -376,7 +376,7 @@
                         <!-- Déconnexion -->
                         <Button Text="Déconnexion"
                                 FontSize="18"
-                                TextColor="#C62828"
+                                TextColor="{AppThemeBinding Light=#C62828, Dark=#EF5350}"
                                 BackgroundColor="Transparent"
                                 BorderWidth="0"
                                 HorizontalOptions="Start"

@@ -12,8 +12,7 @@ namespace Beat_Legend.VuesModeles;
 //   - elle garde les réglages sur le téléphone (Preferences) ;
 //   - elle sert de ViewModel à la page Paramètres (les Switch s'y lient) ;
 //   - elle est lisible partout dans l'application grâce à "Instance"
-//     (Singleton, comme ServiceApi.Instance et StockNotifications.Instance).
-//
+
 // Chaque propriété lit et écrit directement dans les Preferences : il n'y a donc
 // qu'une seule valeur, toujours à jour, que ce soit la page ou le service qui la lise.
 // Les réglages sont liés au TÉLÉPHONE (pas au joueur) : ils restent après une déconnexion.
@@ -127,52 +126,3 @@ public partial class ParametresVueModeles : ObservableObject
     }
 }
 
-
-/* =====================================================================
-   EXTRAITS À COPIER DANS VOS AUTRES FICHIERS (ce commentaire est ignoré
-   par le compilateur, vous pouvez le supprimer une fois les 3 étapes faites)
-   =====================================================================
-
-   --- 1) ServiceNotificationsApi.cs : REMPLACER AfficherNotificationAsync ---
-   (ajoutez "using Beat_Legend.VuesModeles;" en haut du fichier)
-
-   public async Task AfficherNotificationAsync(int id, string titre, string description)
-   {
-       // Le joueur a coupé les notifications dans les paramètres : on n'affiche rien.
-       // (La cloche continue de se remplir grâce au stock.)
-       if (!ParametresVueModeles.Instance.NotificationsActives)
-       {
-           return;
-       }
-
-       await LocalNotificationCenter.Current.Show(new NotificationRequest
-       {
-           NotificationId = id,
-           Title = titre,
-           Description = description,
-
-           // Mode silencieux : la notification s'affiche sans son.
-           // Si Visual Studio ne reconnaît pas "Silent", mettez à jour le package
-           // Plugin.LocalNotification dans NuGet.
-           Silent = ParametresVueModeles.Instance.ModeSilencieux
-       });
-   }
-
-   --- 2) App.xaml.cs : appliquer le thème dès le démarrage ---
-   (dans le constructeur, juste après InitializeComponent())
-
-   ParametresVueModeles.Instance.AppliquerTheme();
-
-   --- 3) AppShell.xaml : ajouter la page au menu latéral ---
-   (copiez le modèle d'une de vos pages existantes)
-
-   <ShellContent Title="Paramètres"
-                 ContentTemplate="{DataTemplate vues:ParametresPage}"
-                 Route="ParametresPage" />
-
-   --- À SAVOIR : le mode nuit et vos pages existantes ---
-   Vos pages écrivent les couleurs en dur (BackgroundColor="White", TextColor="Black").
-   Elles resteront blanches en mode nuit. Remplacez-les, page par page, par :
-       BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
-       TextColor="{AppThemeBinding Light=Black, Dark=White}"
-   ===================================================================== */

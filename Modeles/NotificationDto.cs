@@ -1,4 +1,5 @@
-﻿// Représente UNE notification telle que l'API la renvoie (route GET /notifications).
+﻿namespace Beat_Legend.Modeles;
+// Représente UNE notification telle que l'API la renvoie (route GET /notifications).
 // C'est un "DTO" (Data Transfer Object) : une classe qui sert uniquement à transporter des données.
 // Chaque propriété correspond à un champ du JSON envoyé par l'API.
 public class NotificationDto
@@ -10,18 +11,20 @@ public class NotificationDto
     public Guid Id { get; set; }
 
     // Titre de la notification (affiché en gras sur le téléphone)
-    public string Title { get; set; }
+    public string Title { get; set; } = string.Empty;
 
     // Texte détaillé de la notification
-    public string Message { get; set; }
+    public string Message  { get; set; } = string.Empty;
 
     // true = le joueur l'a déjà lue, false = elle est nouvelle.
     // Le service n'affiche que les notifications dont IsRead vaut false.
     public bool IsRead { get; set; }
 
-    // Catégorie de la notification, par exemple un nouveau booster ou un cadeau.
-    // Cela permet de les trier ou de les afficher différemment.
-    public string Type { get; set; }
+    // Catégorie de la notification : nouveau booster, cadeau, vente, achat,
+    // exécution d'un ordre automatique...
+    // La cloche s'en sert pour ranger la notification dans le bon onglet
+    // (Notifications, Cadeaux ou Marché).
+    public string Type { get; set; } = string.Empty;
 
     // Date et heure de création de la notification
     public DateTime CreatedAt { get; set; }
