@@ -2,26 +2,32 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Beat_Legend.Vues.ModeEmploiPage"
-    Title="Mode d'emploi">
+    Title="Mode d'emploi"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <ContentPage.Resources>
+        <!-- Tous les Label prennent cette couleur, sauf ceux qui en définissent une -->
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=Black, Dark=White}" />
+        </Style>
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
 
+            <Button Text="←"
+                    FontSize="25"
+                    TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                    BackgroundColor="Transparent"
+                    BorderWidth="0"
+                    Padding="0"
+                    HorizontalOptions="Start"
+                    Clicked="Retour_Clicked"/>
 
-            <Label
-                Text="🎵 BEAT LEGEND"
-                FontSize="28"
-                FontAttributes="Bold"
-                HorizontalOptions="Center" />
-            <Button Grid.Column="0"
-               Text="←"
-               FontSize="25"
-               TextColor="White"
-               BackgroundColor="Transparent"
-               BorderWidth="0"
-               Padding="0"
-              Clicked="Retour_Clicked"/>
-
+            <Label Text="🎵 BEAT LEGEND"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
 
             <Label Text="Bienvenue dans Beat Legend !" />
 
@@ -37,17 +43,10 @@
             <Label Text="OFFRIR UNE CARTE" FontAttributes="Bold"/>
             <Label Text="Envoyez une carte à un autre joueur grâce à la fonction Offrir." />
 
-            <Label Text="⚪ Commune"
-       TextColor="#808080"/>
-
-            <Label Text="🔵 Rare"
-       TextColor="#2196F3"/>
-
-            <Label Text="🟡 Épique"
-       TextColor="#FFC107"/>
-
-            <Label Text="🟣 Légendaire"
-       TextColor="#9C27B0"/> 
+            <Label Text="⚪ Commune"    TextColor="#9E9E9E"/>
+            <Label Text="🔵 Rare"       TextColor="#3768E6"/>
+            <Label Text="🟣 Épique"     TextColor="#784BD1"/>
+            <Label Text="🟡 Légendaire" TextColor="#FFD700"/>
 
             <Label Text="Bonne chance et devenez une véritable Beat Legend ! 🏆" />
 
