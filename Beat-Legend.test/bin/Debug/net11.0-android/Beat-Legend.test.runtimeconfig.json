@@ -1,0 +1,38 @@
+{
+  "runtimeOptions": {
+    "tfm": "net11.0",
+    "frameworks": [
+      {
+        "name": "Microsoft.NETCore.App",
+        "version": "11.0.1"
+      },
+      {
+        "name": "Microsoft.Android",
+        "version": "**FromWorkload**"
+      },
+      {
+        "name": "Microsoft.Android.Runtimes",
+        "version": "**FromWorkload**"
+      }
+    ],
+    "configProperties": {
+      "Microsoft.Android.Runtime.RuntimeFeature.IsMonoRuntime": false,
+      "Microsoft.Android.Runtime.RuntimeFeature.IsCoreClrRuntime": true,
+      "Microsoft.Android.Runtime.RuntimeFeature.IsNativeAotRuntime": false,
+      "Microsoft.Android.Runtime.RuntimeFeature.ManagedToJavaUsesAssemblyFullName": true,
+      "MSTest.EnableParentProcessQuery": true,
+      "Microsoft.Maui.RuntimeFeature.EnableMauiAspire": true,
+      "MVVMTOOLKIT_ENABLE_INOTIFYPROPERTYCHANGING_SUPPORT": true,
+      "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false,
+      "Microsoft.Android.Runtime.RuntimeFeature.TrimmableTypeMap": false,
+      "Java.Interop.RuntimeFeature.ManagedPeerNativeRegistration": true,
+      "Switch.System.Reflection.ForceInterpretedInvoke": "",
+      "Microsoft.Extensions.DependencyInjection.DisableDynamicEngine": "",
+      "Microsoft.Android.Runtime.RuntimeFeature.ObjectReferenceLogging": true,
+      "System.Runtime.CrashReportBeforeSignalChaining": true,
+      "Microsoft.Maui.RuntimeFeature.IsIVisualAssemblyScanningEnabled": false,
+      "Microsoft.Maui.RuntimeFeature.AreBindingInterceptorsSupported": true,
+      "Microsoft.Maui.RuntimeFeature.IsIncrementalHotReloadEnabled": true
+    }
+  }
+}

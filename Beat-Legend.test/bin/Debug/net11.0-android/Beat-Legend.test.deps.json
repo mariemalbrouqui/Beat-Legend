@@ -1,0 +1,3186 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Beat-Legend.test/1.0.0": {
+        "dependencies": {
+          "Beat-Legend": "1.0.0",
+          "Microsoft.NET.Test.Sdk": "17.14.1",
+          "xunit": "2.9.3"
+        },
+        "runtime": {
+          "Beat-Legend.test.dll": {}
+        }
+      },
+      "CommunityToolkit.Mvvm/8.4.2": {
+        "runtime": {
+          "lib/net8.0/CommunityToolkit.Mvvm.dll": {
+            "assemblyVersion": "8.4.0.0",
+            "fileVersion": "8.4.2.1",
+            "localPath": "CommunityToolkit.Mvvm.dll"
+          }
+        }
+      },
+      "GoogleGson/2.14.0.1": {
+        "dependencies": {
+          "Xamarin.Google.ErrorProne.Annotations": "2.50.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/GoogleGson.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "GoogleGson.dll"
+          }
+        }
+      },
+      "Microsoft.CodeCoverage/17.14.1": {
+        "runtime": {
+          "lib/net8.0/Microsoft.VisualStudio.CodeCoverage.Shim.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.225.12603",
+            "localPath": "Microsoft.VisualStudio.CodeCoverage.Shim.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Configuration/11.0.1": {
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Configuration.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Extensions.Configuration.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection/11.0.1": {
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.DependencyInjection.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging/11.0.1": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection": "11.0.1"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Logging.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Extensions.Logging.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging.Debug/11.0.1": {
+        "dependencies": {
+          "Microsoft.Extensions.Logging": "11.0.1"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.Extensions.Logging.Debug.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.126.57004",
+            "localPath": "Microsoft.Extensions.Logging.Debug.dll"
+          }
+        }
+      },
+      "Microsoft.Maui.Controls/11.0.20": {
+        "dependencies": {
+          "Microsoft.Maui.Controls.Core": "11.0.20",
+          "Microsoft.Maui.Controls.Xaml": "11.0.20"
+        }
+      },
+      "Microsoft.Maui.Controls.Core/11.0.20": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.DependencyInjection": "11.0.1",
+          "Microsoft.Extensions.Logging": "11.0.1",
+          "Microsoft.Maui.Core": "11.0.20",
+          "Xamarin.AndroidX.DynamicAnimation": "1.1.0.6",
+          "Xamarin.Google.Android.Material": "1.14.0.5"
+        },
+        "runtime": {
+          "lib/net11.0-android37.0/Microsoft.Maui.Controls.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.2026.57404",
+            "localPath": "Microsoft.Maui.Controls.dll"
+          }
+        },
+        "resources": {
+          "lib/net11.0-android37.0/ar/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ar",
+            "localPath": "ar/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ca/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ca",
+            "localPath": "ca/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/cs/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/da/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "da",
+            "localPath": "da/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/de/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/el/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "el",
+            "localPath": "el/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/es/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/fi/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "fi",
+            "localPath": "fi/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/fr/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/he/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "he",
+            "localPath": "he/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/hi/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "hi",
+            "localPath": "hi/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/hr/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "hr",
+            "localPath": "hr/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/hu/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "hu",
+            "localPath": "hu/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/id/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "id",
+            "localPath": "id/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/it/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ja/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ko/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ms/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ms",
+            "localPath": "ms/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/nb/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "nb",
+            "localPath": "nb/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/nl/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "nl",
+            "localPath": "nl/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/pl/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/pt-BR/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/pt/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "pt",
+            "localPath": "pt/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ro/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ro",
+            "localPath": "ro/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/ru/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/sk/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "sk",
+            "localPath": "sk/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/sv/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "sv",
+            "localPath": "sv/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/th/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "th",
+            "localPath": "th/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/tr/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/uk/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "uk",
+            "localPath": "uk/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/vi/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "vi",
+            "localPath": "vi/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/zh-HK/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "zh-HK",
+            "localPath": "zh-HK/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/zh-Hans/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.Maui.Controls.resources.dll"
+          },
+          "lib/net11.0-android37.0/zh-Hant/Microsoft.Maui.Controls.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.Maui.Controls.resources.dll"
+          }
+        }
+      },
+      "Microsoft.Maui.Controls.Xaml/11.0.20": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Maui.Controls.Core": "11.0.20",
+          "Microsoft.Maui.Core": "11.0.20"
+        },
+        "runtime": {
+          "lib/net11.0-android37.0/Microsoft.Maui.Controls.Xaml.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.2026.57404",
+            "localPath": "Microsoft.Maui.Controls.Xaml.dll"
+          }
+        }
+      },
+      "Microsoft.Maui.Core/11.0.20": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration": "11.0.1",
+          "Microsoft.Extensions.DependencyInjection": "11.0.1",
+          "Microsoft.Extensions.Logging": "11.0.1",
+          "Microsoft.Maui.Essentials": "11.0.20",
+          "Microsoft.Maui.Graphics": "11.0.20",
+          "Xamarin.Android.Glide": "5.0.7.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData": "2.11.0.1",
+          "Xamarin.AndroidX.Navigation.Common": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.Fragment": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.Runtime": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.UI": "2.9.8.1",
+          "Xamarin.AndroidX.SwipeRefreshLayout": "1.2.0.3",
+          "Xamarin.Google.Android.Material": "1.14.0.5"
+        },
+        "runtime": {
+          "lib/net11.0-android37.0/Microsoft.Maui.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.2026.57404",
+            "localPath": "Microsoft.Maui.dll"
+          }
+        }
+      },
+      "Microsoft.Maui.Essentials/11.0.20": {
+        "dependencies": {
+          "Microsoft.Maui.Graphics": "11.0.20",
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Browser": "1.10.0.1",
+          "Xamarin.AndroidX.Credentials": "1.6.0.1",
+          "Xamarin.AndroidX.Security.SecurityCrypto": "1.1.0.4-alpha07",
+          "Xamarin.Google.Crypto.Tink.Android": "1.22.0.1"
+        },
+        "runtime": {
+          "lib/net11.0-android37.0/Microsoft.Maui.Essentials.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.2026.57404",
+            "localPath": "Microsoft.Maui.Essentials.dll"
+          }
+        }
+      },
+      "Microsoft.Maui.Graphics/11.0.20": {
+        "runtime": {
+          "lib/net11.0-android37.0/Microsoft.Maui.Graphics.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.2026.57404",
+            "localPath": "Microsoft.Maui.Graphics.dll"
+          }
+        }
+      },
+      "Microsoft.NET.Test.Sdk/17.14.1": {
+        "dependencies": {
+          "Microsoft.CodeCoverage": "17.14.1",
+          "Microsoft.TestPlatform.TestHost": "17.14.1"
+        }
+      },
+      "Microsoft.TestPlatform.ObjectModel/17.14.1": {
+        "runtime": {
+          "lib/net8.0/Microsoft.TestPlatform.CoreUtilities.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.CoreUtilities.dll"
+          },
+          "lib/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.PlatformAbstractions.dll"
+          },
+          "lib/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.VisualStudio.TestPlatform.ObjectModel.dll"
+          }
+        },
+        "resources": {
+          "lib/net8.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          },
+          "lib/net8.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll"
+          },
+          "lib/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll"
+          }
+        }
+      },
+      "Microsoft.TestPlatform.TestHost/17.14.1": {
+        "dependencies": {
+          "Microsoft.TestPlatform.ObjectModel": "17.14.1",
+          "Newtonsoft.Json": "13.0.4"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.TestPlatform.CommunicationUtilities.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.CommunicationUtilities.dll"
+          },
+          "lib/net8.0/Microsoft.TestPlatform.CoreUtilities.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.CoreUtilities.dll"
+          },
+          "lib/net8.0/Microsoft.TestPlatform.CrossPlatEngine.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.CrossPlatEngine.dll"
+          },
+          "lib/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.PlatformAbstractions.dll"
+          },
+          "lib/net8.0/Microsoft.TestPlatform.Utilities.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.TestPlatform.Utilities.dll"
+          },
+          "lib/net8.0/Microsoft.VisualStudio.TestPlatform.Common.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.VisualStudio.TestPlatform.Common.dll"
+          },
+          "lib/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "Microsoft.VisualStudio.TestPlatform.ObjectModel.dll"
+          },
+          "lib/net8.0/testhost.dll": {
+            "assemblyVersion": "15.0.0.0",
+            "fileVersion": "17.1400.125.30202",
+            "localPath": "testhost.dll"
+          }
+        },
+        "resources": {
+          "lib/net8.0/cs/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/cs/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/cs/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/de/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/de/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/de/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/es/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/es/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/es/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/fr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/fr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/fr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/it/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/it/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/it/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/ja/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/ja/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/ja/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/ko/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/ko/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/ko/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/pl/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/pl/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/pl/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/pt-BR/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/pt-BR/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/ru/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/ru/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/ru/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/tr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/tr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/tr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/zh-Hans/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/zh-Hans/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          },
+          "lib/net8.0/zh-Hant/Microsoft.TestPlatform.CommunicationUtilities.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.TestPlatform.CommunicationUtilities.resources.dll"
+          },
+          "lib/net8.0/zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.TestPlatform.CrossPlatEngine.resources.dll"
+          },
+          "lib/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.VisualStudio.TestPlatform.Common.resources.dll"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.4": {
+        "runtime": {
+          "lib/net6.0/Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.4.30916",
+            "localPath": "Newtonsoft.Json.dll"
+          }
+        }
+      },
+      "Plugin.LocalNotification/14.2.0": {
+        "dependencies": {
+          "Plugin.LocalNotification.Core": "1.2.0"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Plugin.LocalNotification.dll": {
+            "assemblyVersion": "14.2.0.0",
+            "fileVersion": "14.2.0.0",
+            "localPath": "Plugin.LocalNotification.dll"
+          }
+        }
+      },
+      "Plugin.LocalNotification.Core/1.2.0": {
+        "runtime": {
+          "lib/net10.0-android36.0/Plugin.LocalNotification.Core.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.0.0",
+            "localPath": "Plugin.LocalNotification.Core.dll"
+          }
+        }
+      },
+      "Xamarin.Android.Glide/5.0.7.1": {
+        "dependencies": {
+          "Xamarin.Android.Glide.Annotations": "5.0.7.1",
+          "Xamarin.Android.Glide.DiskLruCache": "5.0.7.1",
+          "Xamarin.Android.Glide.GifDecoder": "5.0.7.1",
+          "Xamarin.AndroidX.ExifInterface": "1.4.2.3",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.Tracing.Tracing": "1.3.0.4",
+          "Xamarin.AndroidX.VectorDrawable.Animated": "1.2.0.11"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Android.Glide.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Android.Glide.dll"
+          }
+        }
+      },
+      "Xamarin.Android.Glide.Annotations/5.0.7.1": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Android.Glide.Annotations.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Android.Glide.Annotations.dll"
+          }
+        }
+      },
+      "Xamarin.Android.Glide.DiskLruCache/5.0.7.1": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Android.Glide.DiskLruCache.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Android.Glide.DiskLruCache.dll"
+          }
+        }
+      },
+      "Xamarin.Android.Glide.GifDecoder/5.0.7.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Android.Glide.GifDecoder.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Android.Glide.GifDecoder.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Activity/1.13.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModelSavedState": "2.11.0.1",
+          "Xamarin.AndroidX.NavigationEvent": "1.1.2.1",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.AndroidX.Tracing.Tracing": "1.3.0.4",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Activity.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Activity.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Activity.Ktx/1.13.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Ktx": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx": "2.11.0.1",
+          "Xamarin.AndroidX.SavedState.SavedState.Ktx": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Activity.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Activity.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Annotation/1.10.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Annotation.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Annotation.Experimental/1.6.0.1": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.Experimental.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Annotation.Experimental.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Annotation.Jvm/1.10.0.1": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Annotation.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Annotation.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.AppCompat/1.7.1.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.AppCompat.AppCompatResources": "1.7.1.4",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.CursorAdapter": "1.0.0.37",
+          "Xamarin.AndroidX.DrawerLayout": "1.2.0.21",
+          "Xamarin.AndroidX.Emoji2": "1.6.0.3",
+          "Xamarin.AndroidX.Emoji2.ViewsHelper": "1.6.0.3",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8",
+          "Xamarin.AndroidX.ResourceInspection.Annotation": "1.0.1.25",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.AppCompat.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.AppCompat.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.AppCompat.AppCompatResources/1.7.1.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.VectorDrawable": "1.2.0.11",
+          "Xamarin.AndroidX.VectorDrawable.Animated": "1.2.0.11"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.AppCompat.AppCompatResources.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.AppCompat.AppCompatResources.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Arch.Core.Common/2.2.0.21": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Arch.Core.Common.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Arch.Core.Common.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.21": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Arch.Core.Common": "2.2.0.21"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Arch.Core.Runtime.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Arch.Core.Runtime.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Biometric/1.1.0.33": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.AppCompat": "1.7.1.4",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Biometric.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Biometric.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Browser/1.10.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Concurrent.Futures": "1.3.0.4",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Interpolator": "1.0.0.37",
+          "Xamarin.Google.Guava.ListenableFuture": "1.0.0.32",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Browser.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Browser.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.CardView/1.0.0.39": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.CardView.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.CardView.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Collection/1.6.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Collection.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Collection.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Collection.Jvm/1.6.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Collection.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Collection.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Collection.Ktx/1.6.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Collection.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Collection.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Concurrent.Futures/1.3.0.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.Google.Guava.ListenableFuture": "1.0.0.32",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Concurrent.Futures.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Concurrent.Futures.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ConstraintLayout/2.2.1.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.AppCompat": "1.7.1.4",
+          "Xamarin.AndroidX.ConstraintLayout.Core": "1.1.1.6",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ConstraintLayout.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ConstraintLayout.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ConstraintLayout.Core/1.1.1.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ConstraintLayout.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ConstraintLayout.Core.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.CoordinatorLayout/1.3.0.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.CoordinatorLayout.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.CoordinatorLayout.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Core/1.19.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Concurrent.Futures": "1.3.0.4",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.AndroidX.Interpolator": "1.0.0.37",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Tracing.Tracing": "1.3.0.4",
+          "Xamarin.AndroidX.VersionedParcelable": "1.2.1.6",
+          "Xamarin.Google.Guava.ListenableFuture": "1.0.0.32",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Core.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Core.Core.Ktx/1.19.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Core.Core.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Core.Core.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Core.ViewTree/1.0.0.6": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Core.ViewTree.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Core.ViewTree.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Credentials/1.6.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Biometric": "1.1.0.33",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Credentials.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Credentials.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.CursorAdapter/1.0.0.37": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.CursorAdapter.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.CursorAdapter.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.CustomView/1.2.0.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.CustomView.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.CustomView.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.CustomView.PoolingContainer/1.1.0.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.CustomView.PoolingContainer.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.CustomView.PoolingContainer.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.DrawerLayout/1.2.0.21": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.DrawerLayout.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.DrawerLayout.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.DynamicAnimation/1.1.0.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.DynamicAnimation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.DynamicAnimation.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Emoji2/1.6.0.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.Process": "2.11.0.1",
+          "Xamarin.AndroidX.Startup.StartupRuntime": "1.2.0.8",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Emoji2.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Emoji2.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Emoji2.ViewsHelper/1.6.0.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Emoji2": "1.6.0.3",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Emoji2.ViewsHelper.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Emoji2.ViewsHelper.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ExifInterface/1.4.2.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ExifInterface.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ExifInterface.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Fragment/1.8.9.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModelSavedState": "2.11.0.1",
+          "Xamarin.AndroidX.Loader": "1.1.0.37",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.AndroidX.ViewPager": "1.1.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Fragment.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Fragment.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Fragment.Ktx/1.8.9.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity.Ktx": "1.13.0.1",
+          "Xamarin.AndroidX.Collection.Ktx": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx": "2.11.0.1",
+          "Xamarin.AndroidX.SavedState.SavedState.Ktx": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Fragment.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Fragment.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Graphics.Shapes/1.1.0.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Graphics.Shapes.Android": "1.1.0.3",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Graphics.Shapes.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Graphics.Shapes.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Graphics.Shapes.Android/1.1.0.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Graphics.Shapes.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Graphics.Shapes.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Interpolator/1.0.0.37": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Interpolator.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Interpolator.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Common/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Common.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Common.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Common.Jvm/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Common.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Common.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.LiveData/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Arch.Core.Common": "2.2.0.21",
+          "Xamarin.AndroidX.Arch.Core.Runtime": "2.2.0.21",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx": "2.11.0.1",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.LiveData.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.LiveData.Core/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Arch.Core.Common": "2.2.0.21",
+          "Xamarin.AndroidX.Arch.Core.Runtime": "2.2.0.21",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.LiveData.Core.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Process/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Startup.StartupRuntime": "1.2.0.8",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Process.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Process.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Runtime/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Arch.Core.Common": "2.2.0.21",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Android": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Runtime.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Runtime.Android/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Arch.Core.Common": "2.2.0.21",
+          "Xamarin.AndroidX.Arch.Core.Runtime": "2.2.0.21",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Runtime.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Runtime.Ktx/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Android": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.ViewModel/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Android": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.AtomicFU": "0.33.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.ViewModel.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.ViewModel.Android/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.ViewModel.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android": "2.11.0.1",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android/2.11.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Android": "2.11.0.1",
+          "Xamarin.AndroidX.SavedState.SavedState.Android": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Loader/1.1.0.37": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Loader.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Loader.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.Common/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModelSavedState": "2.11.0.1",
+          "Xamarin.AndroidX.Navigation.Common.Android": "2.9.8.1",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Common.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.Common.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.Common.Android/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Android": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Android": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android": "2.11.0.1",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8",
+          "Xamarin.AndroidX.SavedState.SavedState.Android": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Serialization.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Common.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.Common.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.Fragment/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Fragment.Ktx": "1.8.9.4",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.LiveData.Core": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Navigation.Common": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.Runtime": "2.9.8.1",
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.AndroidX.SlidingPaneLayout": "1.2.0.25",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Fragment.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.Fragment.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.Runtime/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel": "2.11.0.1",
+          "Xamarin.AndroidX.Navigation.Common": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.Runtime.Android": "2.9.8.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Runtime.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.Runtime.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.Runtime.Android/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity.Ktx": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Android": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Android": "2.11.0.1",
+          "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx": "2.11.0.1",
+          "Xamarin.AndroidX.Navigation.Common": "2.9.8.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core.Jvm": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.Runtime.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.Runtime.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Navigation.UI/2.9.8.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.AppCompat": "1.7.1.4",
+          "Xamarin.AndroidX.CoordinatorLayout": "1.3.0.6",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4",
+          "Xamarin.AndroidX.DrawerLayout": "1.2.0.21",
+          "Xamarin.AndroidX.Navigation.Common": "2.9.8.1",
+          "Xamarin.AndroidX.Navigation.Runtime": "2.9.8.1",
+          "Xamarin.AndroidX.Transition": "1.7.0.2",
+          "Xamarin.Google.Android.Material": "1.14.0.5"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Navigation.UI.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Navigation.UI.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.NavigationEvent/1.1.2.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.NavigationEvent.Android": "1.1.2.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.AtomicFU": "0.33.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.NavigationEvent.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.NavigationEvent.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.NavigationEvent.Android/1.1.2.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.NavigationEvent.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.NavigationEvent.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.4.1.8": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Concurrent.Futures": "1.3.0.4",
+          "Xamarin.AndroidX.Startup.StartupRuntime": "1.2.0.8",
+          "Xamarin.Google.Guava.ListenableFuture": "1.0.0.32"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.RecyclerView/1.4.0.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4",
+          "Xamarin.AndroidX.CustomView.PoolingContainer": "1.1.0.4",
+          "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller": "1.4.1.8"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.RecyclerView.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.RecyclerView.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.25": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ResourceInspection.Annotation.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ResourceInspection.Annotation.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.SavedState/1.5.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Lifecycle.Common": "2.11.0.1",
+          "Xamarin.AndroidX.SavedState.SavedState.Android": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.AtomicFU": "0.33.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.SavedState.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.SavedState.SavedState.Android/1.5.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.AndroidX.Collection.Jvm": "1.6.0.1",
+          "Xamarin.AndroidX.Core.Core.Ktx": "1.19.0.1",
+          "Xamarin.AndroidX.Core.ViewTree": "1.0.0.6",
+          "Xamarin.AndroidX.Lifecycle.Common.Jvm": "2.11.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core": "1.11.0.1",
+          "Xamarin.KotlinX.Serialization.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.SavedState.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.SavedState.SavedState.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.SavedState.SavedState.Ktx/1.5.0.1": {
+        "dependencies": {
+          "Xamarin.AndroidX.SavedState": "1.5.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.SavedState.SavedState.Ktx.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.SavedState.SavedState.Ktx.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Security.SecurityCrypto/1.1.0.4-alpha07": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.Google.Crypto.Tink.Android": "1.22.0.1",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Security.SecurityCrypto.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Security.SecurityCrypto.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.SlidingPaneLayout/1.2.0.25": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4",
+          "Xamarin.AndroidX.Transition": "1.7.0.2",
+          "Xamarin.AndroidX.Window": "1.5.1.3"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.SlidingPaneLayout.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.SlidingPaneLayout.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Startup.StartupRuntime/1.2.0.8": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Tracing.Tracing": "1.3.0.4"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Startup.StartupRuntime.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Startup.StartupRuntime.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.SwipeRefreshLayout/1.2.0.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Interpolator": "1.0.0.37",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.SwipeRefreshLayout.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.SwipeRefreshLayout.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Tracing.Tracing/1.3.0.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Tracing.Tracing.Android": "1.3.0.4",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Tracing.Tracing.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Tracing.Tracing.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Tracing.Tracing.Android/1.3.0.4": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Tracing.Tracing.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Tracing.Tracing.Android.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Transition/1.7.0.2": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.DynamicAnimation": "1.1.0.6",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Transition.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Transition.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.VectorDrawable/1.2.0.11": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.VectorDrawable.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.VectorDrawable.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.VectorDrawable.Animated/1.2.0.11": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Interpolator": "1.0.0.37",
+          "Xamarin.AndroidX.VectorDrawable": "1.2.0.11"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.VectorDrawable.Animated.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.VectorDrawable.Animated.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.VersionedParcelable/1.2.1.6": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.JSpecify": "1.0.0.7"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.VersionedParcelable.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.VersionedParcelable.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ViewPager/1.1.0.7": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ViewPager.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ViewPager.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.ViewPager2/1.1.0.11": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.RecyclerView": "1.4.0.6"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.ViewPager2.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.ViewPager2.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Window/1.5.1.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Collection": "1.6.0.1",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.Window.WindowCore": "1.5.1.3",
+          "Xamarin.JSpecify": "1.0.0.7",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Android": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Window.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Window.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Window.WindowCore/1.5.1.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Window.WindowCore.Jvm": "1.5.1.3",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Window.WindowCore.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Window.WindowCore.dll"
+          }
+        }
+      },
+      "Xamarin.AndroidX.Window.WindowCore.Jvm/1.5.1.3": {
+        "dependencies": {
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.AndroidX.Window.WindowCore.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.AndroidX.Window.WindowCore.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.Google.Android.Material/1.14.0.5": {
+        "dependencies": {
+          "Xamarin.AndroidX.Activity": "1.13.0.1",
+          "Xamarin.AndroidX.Annotation": "1.10.0.1",
+          "Xamarin.AndroidX.Annotation.Experimental": "1.6.0.1",
+          "Xamarin.AndroidX.AppCompat": "1.7.1.4",
+          "Xamarin.AndroidX.CardView": "1.0.0.39",
+          "Xamarin.AndroidX.ConstraintLayout": "2.2.1.6",
+          "Xamarin.AndroidX.CoordinatorLayout": "1.3.0.6",
+          "Xamarin.AndroidX.Core": "1.19.0.1",
+          "Xamarin.AndroidX.CustomView": "1.2.0.4",
+          "Xamarin.AndroidX.DrawerLayout": "1.2.0.21",
+          "Xamarin.AndroidX.DynamicAnimation": "1.1.0.6",
+          "Xamarin.AndroidX.Fragment": "1.8.9.3",
+          "Xamarin.AndroidX.Graphics.Shapes": "1.1.0.3",
+          "Xamarin.AndroidX.Lifecycle.Runtime": "2.11.0.1",
+          "Xamarin.AndroidX.RecyclerView": "1.4.0.6",
+          "Xamarin.AndroidX.ResourceInspection.Annotation": "1.0.1.25",
+          "Xamarin.AndroidX.Transition": "1.7.0.2",
+          "Xamarin.AndroidX.VectorDrawable": "1.2.0.11",
+          "Xamarin.AndroidX.ViewPager2": "1.1.0.11",
+          "Xamarin.Google.ErrorProne.Annotations": "2.50.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Google.Android.Material.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Google.Android.Material.dll"
+          }
+        }
+      },
+      "Xamarin.Google.Code.FindBugs.JSR305/3.0.2.24": {
+        "runtime": {
+          "lib/net10.0-android36.0/Jsr305Binding.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Jsr305Binding.dll"
+          }
+        }
+      },
+      "Xamarin.Google.Crypto.Tink.Android/1.22.0.1": {
+        "dependencies": {
+          "GoogleGson": "2.14.0.1",
+          "Xamarin.AndroidX.Annotation.Jvm": "1.10.0.1",
+          "Xamarin.Google.Code.FindBugs.JSR305": "3.0.2.24",
+          "Xamarin.Google.ErrorProne.Annotations": "2.50.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Google.Crypto.Tink.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Google.Crypto.Tink.Android.dll"
+          }
+        }
+      },
+      "Xamarin.Google.ErrorProne.Annotations/2.50.0.1": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Google.ErrorProne.Annotations.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Google.ErrorProne.Annotations.dll"
+          }
+        }
+      },
+      "Xamarin.Google.Guava.ListenableFuture/1.0.0.32": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Google.Guava.ListenableFuture.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Google.Guava.ListenableFuture.dll"
+          }
+        }
+      },
+      "Xamarin.Jetbrains.Annotations/26.1.0.2": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Jetbrains.Annotations.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Jetbrains.Annotations.dll"
+          }
+        }
+      },
+      "Xamarin.JSpecify/1.0.0.7": {
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.JSpecify.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.JSpecify.dll"
+          }
+        }
+      },
+      "Xamarin.Kotlin.StdLib/2.4.0.1": {
+        "dependencies": {
+          "Xamarin.Jetbrains.Annotations": "26.1.0.2"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.Kotlin.StdLib.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.Kotlin.StdLib.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.AtomicFU/0.33.0.1": {
+        "dependencies": {
+          "Xamarin.KotlinX.AtomicFU.Jvm": "0.33.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.AtomicFU.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.AtomicFU.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.AtomicFU.Jvm/0.33.0.1": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.AtomicFU.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.AtomicFU.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.Coroutines.Android/1.11.0.1": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1",
+          "Xamarin.KotlinX.Coroutines.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Android.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.Coroutines.Android.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.Coroutines.Core/1.11.0.1": {
+        "dependencies": {
+          "Xamarin.KotlinX.Coroutines.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.Coroutines.Core.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.Coroutines.Core.Jvm/1.11.0.1": {
+        "dependencies": {
+          "Xamarin.Jetbrains.Annotations": "26.1.0.2",
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.Coroutines.Core.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.Coroutines.Core.Jvm.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.Serialization.Core/1.11.0.1": {
+        "dependencies": {
+          "Xamarin.KotlinX.Serialization.Core.Jvm": "1.11.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.Serialization.Core.dll"
+          }
+        }
+      },
+      "Xamarin.KotlinX.Serialization.Core.Jvm/1.11.0.1": {
+        "dependencies": {
+          "Xamarin.Kotlin.StdLib": "2.4.0.1"
+        },
+        "runtime": {
+          "lib/net10.0-android36.0/Xamarin.KotlinX.Serialization.Core.Jvm.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Xamarin.KotlinX.Serialization.Core.Jvm.dll"
+          }
+        }
+      },
+      "xunit/2.9.3": {
+        "dependencies": {
+          "xunit.assert": "2.9.3",
+          "xunit.core": "2.9.3"
+        }
+      },
+      "xunit.abstractions/2.0.3": {
+        "runtime": {
+          "lib/netstandard2.0/xunit.abstractions.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0",
+            "localPath": "xunit.abstractions.dll"
+          }
+        }
+      },
+      "xunit.assert/2.9.3": {
+        "runtime": {
+          "lib/net6.0/xunit.assert.dll": {
+            "assemblyVersion": "2.9.3.0",
+            "fileVersion": "2.9.3.0",
+            "localPath": "xunit.assert.dll"
+          }
+        }
+      },
+      "xunit.core/2.9.3": {
+        "dependencies": {
+          "xunit.extensibility.core": "2.9.3",
+          "xunit.extensibility.execution": "2.9.3"
+        }
+      },
+      "xunit.extensibility.core/2.9.3": {
+        "dependencies": {
+          "xunit.abstractions": "2.0.3"
+        },
+        "runtime": {
+          "lib/netstandard1.1/xunit.core.dll": {
+            "assemblyVersion": "2.9.3.0",
+            "fileVersion": "2.9.3.0",
+            "localPath": "xunit.core.dll"
+          }
+        }
+      },
+      "xunit.extensibility.execution/2.9.3": {
+        "dependencies": {
+          "xunit.extensibility.core": "2.9.3"
+        },
+        "runtime": {
+          "lib/netstandard1.1/xunit.execution.dotnet.dll": {
+            "assemblyVersion": "2.9.3.0",
+            "fileVersion": "2.9.3.0",
+            "localPath": "xunit.execution.dotnet.dll"
+          }
+        }
+      },
+      "Beat-Legend/1.0.0": {
+        "dependencies": {
+          "CommunityToolkit.Mvvm": "8.4.2",
+          "Microsoft.Extensions.Logging.Debug": "11.0.1",
+          "Microsoft.Maui.Controls": "11.0.20",
+          "Microsoft.Maui.Graphics": "11.0.20",
+          "Newtonsoft.Json": "13.0.4",
+          "Plugin.LocalNotification": "14.2.0"
+        },
+        "runtime": {
+          "Beat-Legend.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Beat-Legend.test/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommunityToolkit.Mvvm/8.4.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WadCzGEc2U+3e20avRLng4qNtt4zoOGWrdUISqJWrHe3/FSnrYjuM5Sb4yQb09LhkBXrrI4Zt3dLKgRMbItsrg==",
+      "path": "communitytoolkit.mvvm/8.4.2",
+      "hashPath": "communitytoolkit.mvvm.8.4.2.nupkg.sha512"
+    },
+    "GoogleGson/2.14.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6uefrK2HLPlD5e3e8WCcNxw0H+yM2kCGZNLZNL33jdB5TUif3T9XTH39GYG4rXX9Dw/NYmQv9Uzw4WQKN0iK/g==",
+      "path": "googlegson/2.14.0.1",
+      "hashPath": "googlegson.2.14.0.1.nupkg.sha512"
+    },
+    "Microsoft.CodeCoverage/17.14.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg==",
+      "path": "microsoft.codecoverage/17.14.1",
+      "hashPath": "microsoft.codecoverage.17.14.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Configuration/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/VjBdcu01co8cRUu3MUcuqMSSXQzE03eP1r4awWVvMnuF9e8JLcEz+80NowgNtYXH4tkXM8Iqsa4onUueQq/DA==",
+      "path": "microsoft.extensions.configuration/11.0.1",
+      "hashPath": "microsoft.extensions.configuration.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.DependencyInjection/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-jP60yZEsYAVbGHSGHF8oi/QBdDo+X1D0iH21/19Wv5BcUxhCILwjNS3qMAn+IDLiAceN9wXCvBx1VWUaT6Z4YQ==",
+      "path": "microsoft.extensions.dependencyinjection/11.0.1",
+      "hashPath": "microsoft.extensions.dependencyinjection.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Logging/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-nhyQtnOfPUumnAzPRRHLUFh9IbKMdjpFnJNVxwTA3k8Z8jgMMb7eUGPNyQgwDwMop+UQUPyuo1D7au4hZYqrPQ==",
+      "path": "microsoft.extensions.logging/11.0.1",
+      "hashPath": "microsoft.extensions.logging.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Logging.Debug/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0IshyxiWKjxbM0ceIE96k7zTnMCWBR60TvGiQITTJrPFjeE5jR/7HMP1xoAjlWamoFDtcedg1MC4uZSsDlo2RQ==",
+      "path": "microsoft.extensions.logging.debug/11.0.1",
+      "hashPath": "microsoft.extensions.logging.debug.11.0.1.nupkg.sha512"
+    },
+    "Microsoft.Maui.Controls/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-D6MpNxf9tWbSyT75hUZBjasR4Sdwz+7sk2I2jD5umTcVykJr2/Mp/m7qw7Y5TR5eMg3YLggZaSgBrRz1ia0AnQ==",
+      "path": "microsoft.maui.controls/11.0.20",
+      "hashPath": "microsoft.maui.controls.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.Maui.Controls.Core/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GcAl9zIsC29qSLeolkd8suaGFYVNSeoAPPAJ+Ckrub6yRd2LoNtoDuNKQn/tV1SQfziocodGPl5/Rvkw9I6Hxg==",
+      "path": "microsoft.maui.controls.core/11.0.20",
+      "hashPath": "microsoft.maui.controls.core.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.Maui.Controls.Xaml/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gYLs4o8wwPSfOex73ULxv5eW8dVSoHy/ri0zgrGErAGDNj6QQUoJB3AzhwxhvxddDLZ7PsCAzcKdB8tS045obw==",
+      "path": "microsoft.maui.controls.xaml/11.0.20",
+      "hashPath": "microsoft.maui.controls.xaml.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.Maui.Core/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aUhruQJoiRU35fmXep7T2rzHOAeOnrqcH4ZHuboffcVbcaEO4gE8Vt5YoHWRIHJrmaQ4YUlgqRODtyuNuLJjtA==",
+      "path": "microsoft.maui.core/11.0.20",
+      "hashPath": "microsoft.maui.core.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.Maui.Essentials/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tMyXZkcbkG1yau3IZeRHHsd4eNK1rVdsjXM129iQB5RP8GPfSgdDebW7kCgdI++x+5eAPkcVxr5/Gu54u3VWPw==",
+      "path": "microsoft.maui.essentials/11.0.20",
+      "hashPath": "microsoft.maui.essentials.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.Maui.Graphics/11.0.20": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6JyoolBhKqSrax3Nqs6IWw1q5c1JpzRJ/Hzca0MO64Abmr9fgP4ATCKgLkeUdLx1tsY9G6KBpYdE0b/lNCe8OA==",
+      "path": "microsoft.maui.graphics/11.0.20",
+      "hashPath": "microsoft.maui.graphics.11.0.20.nupkg.sha512"
+    },
+    "Microsoft.NET.Test.Sdk/17.14.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HJKqKOE+vshXra2aEHpi2TlxYX7Z9VFYkr+E5rwEvHC8eIXiyO+K9kNm8vmNom3e2rA56WqxU+/N9NJlLGXsJQ==",
+      "path": "microsoft.net.test.sdk/17.14.1",
+      "hashPath": "microsoft.net.test.sdk.17.14.1.nupkg.sha512"
+    },
+    "Microsoft.TestPlatform.ObjectModel/17.14.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-xTP1W6Mi6SWmuxd3a+jj9G9UoC850WGwZUps1Wah9r1ZxgXhdJfj1QqDLJkFjHDCvN42qDL2Ps5KjQYWUU0zcQ==",
+      "path": "microsoft.testplatform.objectmodel/17.14.1",
+      "hashPath": "microsoft.testplatform.objectmodel.17.14.1.nupkg.sha512"
+    },
+    "Microsoft.TestPlatform.TestHost/17.14.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d78LPzGKkJwsJXAQwsbJJ7LE7D1wB+rAyhHHAaODF+RDSQ0NgMjDFkSA1Djw18VrxO76GlKAjRUhl+H8NL8Z+Q==",
+      "path": "microsoft.testplatform.testhost/17.14.1",
+      "hashPath": "microsoft.testplatform.testhost.17.14.1.nupkg.sha512"
+    },
+    "Newtonsoft.Json/13.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A==",
+      "path": "newtonsoft.json/13.0.4",
+      "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
+    },
+    "Plugin.LocalNotification/14.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-awhBACFLTWnlYSARvd+CSiGxNmYi7Wo703ax9AKF4Uu0VdJR0mFTqHcT9/TyePMbx4j5x6eUFQRGsxNXffjOdA==",
+      "path": "plugin.localnotification/14.2.0",
+      "hashPath": "plugin.localnotification.14.2.0.nupkg.sha512"
+    },
+    "Plugin.LocalNotification.Core/1.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HkIrhw8tTuI2BoAAzzhc4j+Ouw7XF0Ia1/J6fOPpUqYOjy4Kj8lv5M/oJh5bvsIe2T0FaTwUUspPULWq+F1Gog==",
+      "path": "plugin.localnotification.core/1.2.0",
+      "hashPath": "plugin.localnotification.core.1.2.0.nupkg.sha512"
+    },
+    "Xamarin.Android.Glide/5.0.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-JUMtWWybqo2VMx6SgSuOX6B65lMFdm8prBYOUjzsVtZD8iZe1/nCMimD/bYfd0CQ72EIoeGu4js7kz54/EPS6Q==",
+      "path": "xamarin.android.glide/5.0.7.1",
+      "hashPath": "xamarin.android.glide.5.0.7.1.nupkg.sha512"
+    },
+    "Xamarin.Android.Glide.Annotations/5.0.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-X3Z7iqkbXEDXNy48bvQG0n3dbbmiaol3XcBWXk3S1FUoKaxn6atjZYSTUz/iljVI/Tah9ITmufJEdd5YhyNvhQ==",
+      "path": "xamarin.android.glide.annotations/5.0.7.1",
+      "hashPath": "xamarin.android.glide.annotations.5.0.7.1.nupkg.sha512"
+    },
+    "Xamarin.Android.Glide.DiskLruCache/5.0.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DUbQWTFNQd8cPgNQmjvGtI2gHHsWTgqApA7b81ZEahjSUmmtwPraozW3co9rJGey6QOAO9MMkxYs+BlItpXsQg==",
+      "path": "xamarin.android.glide.disklrucache/5.0.7.1",
+      "hashPath": "xamarin.android.glide.disklrucache.5.0.7.1.nupkg.sha512"
+    },
+    "Xamarin.Android.Glide.GifDecoder/5.0.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-dGWNFGOogQC7ghVAAfbtXM79pZIXh04VwE7MbsHctrwX5Wf/sXCiB3x/3Le7flxfK1MQt0JYn3QVGGldHg0MIg==",
+      "path": "xamarin.android.glide.gifdecoder/5.0.7.1",
+      "hashPath": "xamarin.android.glide.gifdecoder.5.0.7.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Activity/1.13.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-W2Tvk9UOvP6i/cCJrv0vQyAFzaxejfzSQDvjj9BoHtbM7fCVSXUngHTSaWptRcgUQQJyRNmKmTJ2YipndCZijw==",
+      "path": "xamarin.androidx.activity/1.13.0.1",
+      "hashPath": "xamarin.androidx.activity.1.13.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Activity.Ktx/1.13.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AkTwDqRiW5crMK5uR2524uiXFjTm3xReseSXkW6waL/DRPgchwTF6WzB29kUF9jYaw9WjltlSqE2oIiWyZY2Fg==",
+      "path": "xamarin.androidx.activity.ktx/1.13.0.1",
+      "hashPath": "xamarin.androidx.activity.ktx.1.13.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Annotation/1.10.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-OFFhDPUvfvyAaYU1s32hkiRt460zLkNxBgW1l2QUZDa2sSAQSGdrdpSZSpeXGXI0r1lgXPLIv8PWNmStIDr+Hw==",
+      "path": "xamarin.androidx.annotation/1.10.0.1",
+      "hashPath": "xamarin.androidx.annotation.1.10.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Annotation.Experimental/1.6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sZSJtoivC3uBRIZVkRoBeYtpRcs1MxBxRoW9hcHeNwbQO9yPxBBpUsQyztZT4DrUNXvbLVAjA+fS4kvy7rUjbA==",
+      "path": "xamarin.androidx.annotation.experimental/1.6.0.1",
+      "hashPath": "xamarin.androidx.annotation.experimental.1.6.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Annotation.Jvm/1.10.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TwAZDaPB2TYKAfRnrkh59rqrk0KaCKAqkMomZ84WuFJ5elkVzO1ttZjAHY7oD6XkmnaZyOkGhBacxmu4ApTh0g==",
+      "path": "xamarin.androidx.annotation.jvm/1.10.0.1",
+      "hashPath": "xamarin.androidx.annotation.jvm.1.10.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.AppCompat/1.7.1.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-txambMgIFpDjAEpwqk0j1GK+pQdwu3JSxVqu5Zd83RrGSFnHoUZEM4ep+ESD75UARqLWYqhMfxpl5P52O2q6pQ==",
+      "path": "xamarin.androidx.appcompat/1.7.1.4",
+      "hashPath": "xamarin.androidx.appcompat.1.7.1.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.AppCompat.AppCompatResources/1.7.1.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FMooskcnJ3pU03GtRMVd1Y16ZGahVQ6mgl4msPzWQ2QUoxlie2yPijYQka5k9ssNWjQNsSuEAOfpPz1A3LYsxg==",
+      "path": "xamarin.androidx.appcompat.appcompatresources/1.7.1.4",
+      "hashPath": "xamarin.androidx.appcompat.appcompatresources.1.7.1.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Arch.Core.Common/2.2.0.21": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-K3/VTkAn9aKFPjMQZnMyXwU3jA3hj5RZps/KoQGzGBeg+4KtBpx+aZd8n6bSJQGRg0YF0Viz8bocSoCKfylvtw==",
+      "path": "xamarin.androidx.arch.core.common/2.2.0.21",
+      "hashPath": "xamarin.androidx.arch.core.common.2.2.0.21.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.21": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d+xgYu109rmZRpRA3QjdOxHWFwJBndtAudu/XbfeqQR+OTaW7dpFYNAKLK2bGlihQqVszOuVdUdn3crpbZeUGw==",
+      "path": "xamarin.androidx.arch.core.runtime/2.2.0.21",
+      "hashPath": "xamarin.androidx.arch.core.runtime.2.2.0.21.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Biometric/1.1.0.33": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-veambhJHKP7aHKdYJtKVRWEKnlwHQCxNdG1shrXkNZITP2iJ8ajD3XjozOT5cHHXG4jg5pEvIwxJeoe7sRmTwQ==",
+      "path": "xamarin.androidx.biometric/1.1.0.33",
+      "hashPath": "xamarin.androidx.biometric.1.1.0.33.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Browser/1.10.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FNkV3m7Z+97k+j9qWPRZHnwuqf8Q19DXmE0PsVuIZXuFh2ifWKKYjJS9gVeuTtjySFK1Y253tEQCT7zg/RrnoA==",
+      "path": "xamarin.androidx.browser/1.10.0.1",
+      "hashPath": "xamarin.androidx.browser.1.10.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.CardView/1.0.0.39": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GrbCWOtxZ9SATCOkscTF8kJ1zJlC/8b19Usfp3TduzZscEGi7rFf7fuX7I08Rsdjostrs0FuWWQZub80pVRsKw==",
+      "path": "xamarin.androidx.cardview/1.0.0.39",
+      "hashPath": "xamarin.androidx.cardview.1.0.0.39.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Collection/1.6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2KWXJOSjKTcJRIUrayYj5Kic+UP7TsTCieDBgiyImMhft5cEvdHUJjhseH7WIrKRVkpNoj5PAIlZgRimVSbayA==",
+      "path": "xamarin.androidx.collection/1.6.0.1",
+      "hashPath": "xamarin.androidx.collection.1.6.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Collection.Jvm/1.6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qmUjU7y9SOuhBwVOVtsJogWE8xuDQIRGN+IQtL+JK4du6BDKrpY4sKSBaPH//+9SAzo+l6V8EgGXd/KhJQM0dg==",
+      "path": "xamarin.androidx.collection.jvm/1.6.0.1",
+      "hashPath": "xamarin.androidx.collection.jvm.1.6.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Collection.Ktx/1.6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cVgp5apKYKeAsWMy1ReXQjfm4hkt1MN8PD9C9sn7yHV/WEXn3WAZ9JWXOdRD3t1E/tJnrOoHvafFjqFPUfQ9VQ==",
+      "path": "xamarin.androidx.collection.ktx/1.6.0.1",
+      "hashPath": "xamarin.androidx.collection.ktx.1.6.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Concurrent.Futures/1.3.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KiRIKChlF+ZUSmwF7WsBXl5ACfr/dxaCzk8o3xRqLaUxuY5BFK7mrG1zGahkl1WZFSvXkMIqzA88DShr7EdnXQ==",
+      "path": "xamarin.androidx.concurrent.futures/1.3.0.4",
+      "hashPath": "xamarin.androidx.concurrent.futures.1.3.0.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ConstraintLayout/2.2.1.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-F9f8BHPkY/nBVBFi5d2yq1vdRZPLDSqHFltuam6cFeMuz6ZhQDEqQ6YLn8tnVoONUaqH+dUVaEptY1n5RTTRcg==",
+      "path": "xamarin.androidx.constraintlayout/2.2.1.6",
+      "hashPath": "xamarin.androidx.constraintlayout.2.2.1.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ConstraintLayout.Core/1.1.1.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NhN2xmmqUcBq0XlKMY322h0v6Zm11rtbB35ADwz5pFoK/AiP4iiTotSFX1A0NDpE/2VF/JqUZeBEjQmWgZF9IQ==",
+      "path": "xamarin.androidx.constraintlayout.core/1.1.1.6",
+      "hashPath": "xamarin.androidx.constraintlayout.core.1.1.1.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.CoordinatorLayout/1.3.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ehTNCwpmVBSglqdBnxfQmtL4BJA/YqNHxdDQwSVJYK/iELixLbj3Ymbj+8dl8myd/ZAHjJ1vDRlLHWBVDRYHeQ==",
+      "path": "xamarin.androidx.coordinatorlayout/1.3.0.6",
+      "hashPath": "xamarin.androidx.coordinatorlayout.1.3.0.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Core/1.19.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-o99imtQhC8lAEzxbvoeh+Tk4Gr2yHOE5LlV0YJK0n561PZlFvQYBSGrM+ZYL3pivXBO2IjAcWZdRGy67DZI0oA==",
+      "path": "xamarin.androidx.core/1.19.0.1",
+      "hashPath": "xamarin.androidx.core.1.19.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Core.Core.Ktx/1.19.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-oYMa8qwe+Rs4v3Rs1SXA0UJ3DLyFWJtpjwSeFeh1+jlS+SF1xHbOt9G5zKqz193zPP+mDJkaYmdJpv8ahhAjlA==",
+      "path": "xamarin.androidx.core.core.ktx/1.19.0.1",
+      "hashPath": "xamarin.androidx.core.core.ktx.1.19.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Core.ViewTree/1.0.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BJP0aUy9fLExMVrrjqvzSj5MKU9RFVfT+fxW/5oUrlkmSewDZyfJfHo4MwtmbUDQGDDG+ARpPIABOalhWqYJdA==",
+      "path": "xamarin.androidx.core.viewtree/1.0.0.6",
+      "hashPath": "xamarin.androidx.core.viewtree.1.0.0.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Credentials/1.6.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qXM+QLC8ia8c5VvB7hhNWdvso/T3vvRc6F4Tb4JTQvG64qoeqDyV5XcXFniV1NC3O5cuidTzeY+wosliIYINAg==",
+      "path": "xamarin.androidx.credentials/1.6.0.1",
+      "hashPath": "xamarin.androidx.credentials.1.6.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.CursorAdapter/1.0.0.37": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tZxKuVjw9HwxSSVyhxVw4Hs+YRNHbLwpu+5QpSq6RCjY7NVNoHeLklytntBVuDY2EUKOuR2hSrBRhcgijfrxXg==",
+      "path": "xamarin.androidx.cursoradapter/1.0.0.37",
+      "hashPath": "xamarin.androidx.cursoradapter.1.0.0.37.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.CustomView/1.2.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AuBRKJ1l2NwVze0pnkCflJM2rWortwoQ3Vz3ZUniYYEfVInDyQVRkNxwlDJqnxCxg/MPYK+120dV/fEQDGOOHg==",
+      "path": "xamarin.androidx.customview/1.2.0.4",
+      "hashPath": "xamarin.androidx.customview.1.2.0.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.CustomView.PoolingContainer/1.1.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qP27ERJqtyg+AxOy2tqqqJ0L4IVTCwEZRbSZNdBKa/1a5iy5gTt/IIOs9Ba4tg+JuW9iaGJ/UjFnEOZvg7FsAg==",
+      "path": "xamarin.androidx.customview.poolingcontainer/1.1.0.4",
+      "hashPath": "xamarin.androidx.customview.poolingcontainer.1.1.0.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.DrawerLayout/1.2.0.21": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BIvdnKMHI6JFPpApPBjL5/inu/L0wU88bKMDZOE+fnIAob0Qz4ZxyynSJJkC8D2dw2mVITYcAJxXK7zPkas3rg==",
+      "path": "xamarin.androidx.drawerlayout/1.2.0.21",
+      "hashPath": "xamarin.androidx.drawerlayout.1.2.0.21.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.DynamicAnimation/1.1.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XvXv5+Wxcou+J3Z/waDbhKKfjKFPIPIY50uDbyB8HhvN023POUp2WBatKclf/jWao6X+3ML0j3ZEyJXwi5lVtg==",
+      "path": "xamarin.androidx.dynamicanimation/1.1.0.6",
+      "hashPath": "xamarin.androidx.dynamicanimation.1.1.0.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Emoji2/1.6.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Pb603fbsfvfqbLHrFyn0deReLxb4gJMzBnSXRuuJrh2VL9TcOeNQ7WgpLa0QGJ0Z+3b6iuQhfnd6vNZ7fvYg5w==",
+      "path": "xamarin.androidx.emoji2/1.6.0.3",
+      "hashPath": "xamarin.androidx.emoji2.1.6.0.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Emoji2.ViewsHelper/1.6.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gVKEntE5UctFDeszUM+/+JVyqiyNkVyRyKXlf27/qUjPV5BzTVCx2JG2xL5C5hYNDQ+XiqKMEA35P+q9hZD+MQ==",
+      "path": "xamarin.androidx.emoji2.viewshelper/1.6.0.3",
+      "hashPath": "xamarin.androidx.emoji2.viewshelper.1.6.0.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ExifInterface/1.4.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-OkfEbH6yZ0b4S4vJMduFwj4YEDFzqkSc4hMkDWRhSnK76UrJM+N72MzQM3+pVBN5gNyOiKIZHZYLxEKXb0KagQ==",
+      "path": "xamarin.androidx.exifinterface/1.4.2.3",
+      "hashPath": "xamarin.androidx.exifinterface.1.4.2.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Fragment/1.8.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-PJ4Cz/w2kDMiS2Jb74qQVFFYspE6aySP46v8CnBXTSL5GdvQ18LR/MvpOvHVqy6owXh+MhOFhQYcumQHqqPRIA==",
+      "path": "xamarin.androidx.fragment/1.8.9.3",
+      "hashPath": "xamarin.androidx.fragment.1.8.9.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Fragment.Ktx/1.8.9.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-a5WrNiyms5L4D9EhZReq9Hgr5wX2cxCjAE6JS9zY5ZluRdFxO7YWlMXXmlw6AFppQKBnfGfK8ph0nn5B4v694g==",
+      "path": "xamarin.androidx.fragment.ktx/1.8.9.4",
+      "hashPath": "xamarin.androidx.fragment.ktx.1.8.9.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Graphics.Shapes/1.1.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-CCa5/ra0N3+oI5ZxD/hl5CxhsKfJyzaMscEd5qCySTQHr3MAVxR60Nx13UL0TXsjH1sfmRXZcCTo6ty72niWlQ==",
+      "path": "xamarin.androidx.graphics.shapes/1.1.0.3",
+      "hashPath": "xamarin.androidx.graphics.shapes.1.1.0.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Graphics.Shapes.Android/1.1.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8U3dqKE1wJD8MA/vouByH4WAFN6Zkv/W+Hgr3TSNBG5auW/2DpT8zF/XSOVe1O+YE7UmZvfaUIJdIriG6pms6A==",
+      "path": "xamarin.androidx.graphics.shapes.android/1.1.0.3",
+      "hashPath": "xamarin.androidx.graphics.shapes.android.1.1.0.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Interpolator/1.0.0.37": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uBGc0kgh8v/SDiSWanClynPGz7sa6pQzkGgISn87MsiUqS8wtYlB+4HmXh7kEE449spgwPTf3ziEIEq/uJd99g==",
+      "path": "xamarin.androidx.interpolator/1.0.0.37",
+      "hashPath": "xamarin.androidx.interpolator.1.0.0.37.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Common/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-fCKqf0sAnuA0J4AqusRBWfMSoLQPEt9uDNTB9X2ZM2oed1JKyt8ipdOTvX46pes2HsyCT+0etu4oaJh4Agcdvw==",
+      "path": "xamarin.androidx.lifecycle.common/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.common.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Common.Jvm/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wnp6hF14kO3zO9LFdH1SJJMIY6Vm0kIY+/goCRbtLMuF2/ZLnAW4SHGPqNrB467+YAVjNCNkc+CxLWP2ER7EIg==",
+      "path": "xamarin.androidx.lifecycle.common.jvm/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.common.jvm.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.LiveData/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gvZr8/vTBP4A+P634ihLUO7MDDgvwicn/BQS+OfZppdsnC8Eyz8l905QutC7oDZhBTihZCxonFRnxerddWFq7w==",
+      "path": "xamarin.androidx.lifecycle.livedata/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.livedata.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.LiveData.Core/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-oPRlEve2Cnngh15/6OoEzVE3mwYSo9XAfuphB37ya54+mxSrINO/deTuIR7zgwjG5iTUYKDAHlya848h1/VSug==",
+      "path": "xamarin.androidx.lifecycle.livedata.core/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.livedata.core.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Pwfym46gRvOiDR24WEk2aA8CmKLJnX4o4GfFjH5hQDj35MvUSBOvOl8oSn2WVsz1/v5WqppjlvQyyd8ciQdoBQ==",
+      "path": "xamarin.androidx.lifecycle.livedata.core.ktx/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.livedata.core.ktx.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Process/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vQbEwTh0oOhmGgJUx6zobjLl6ZEvFfEL9ZTsmQAovOdtvJvrQb/9bAqTxRgO81pOP8b3ZFiwISl5b1yd2hkKXw==",
+      "path": "xamarin.androidx.lifecycle.process/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.process.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Runtime/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Xb/G30kVZVClyHiylVzxG+5Rhce9Zk4BBo1qNzrh8vGztLVg8c1dof1zodB3DOaCE/Kz08xe+azYdeuzgvKwmw==",
+      "path": "xamarin.androidx.lifecycle.runtime/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.runtime.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Runtime.Android/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XdoCaH+dVCnr5ya24MIgasaMyZV2mnUg812Ns+WO2gocOOtSjIxYzbXqihkFTaDUlWk0A+OFRIXTKYZ3ec6Viw==",
+      "path": "xamarin.androidx.lifecycle.runtime.android/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.runtime.android.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Runtime.Ktx/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8UdS0bEhQi+iycaJOkTzcTLgYS9wyOAlNSNsntCcimJFJ3VS6UvUDue4LzFmMmZQK/DdVesOQmFe1wdU49gZyw==",
+      "path": "xamarin.androidx.lifecycle.runtime.ktx/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.runtime.ktx.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ESaAcWSSHhbJRJNUJJfd76WDIvlVIx9qezZ6v76f48BnpBA5MDBX0FiWiwoCYtXjTRpLABO/vaJkNED+H0oUPg==",
+      "path": "xamarin.androidx.lifecycle.runtime.ktx.android/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.runtime.ktx.android.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.ViewModel/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XhweDAL6Gehaep9XhmrJCC5y4xNsHAR1+yWcvjreRnLWbSFVc8+qcBRI6emvYC6pzb0y2XjhFaFYEbgmJi3cNA==",
+      "path": "xamarin.androidx.lifecycle.viewmodel/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.viewmodel.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.ViewModel.Android/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Yy0/eissXgeHSeyL6x4qeB4XbUy6H007c4xHMtpCP2ujhV7smebva2RbwMB4ikTAON/C715amv1mVfVeo3/JEA==",
+      "path": "xamarin.androidx.lifecycle.viewmodel.android/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.viewmodel.android.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.ViewModel.Ktx/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aQJgYxeVM1qehV6TYfeHMyVIQFW+kZoEHd/DF3QEvxiSzsjjzUFv4kv0fCDR4AzUB9+Fet5vgq/lSDZcT7x1ww==",
+      "path": "xamarin.androidx.lifecycle.viewmodel.ktx/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.viewmodel.ktx.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vjN7bimU3WXfJc12fN5uQV1X2iYbFiB7b46v2i7N4qpCHgnkP/3Ae2fY+7OPEMsLu32N/keO8ZWGX52mGb4ZQw==",
+      "path": "xamarin.androidx.lifecycle.viewmodelsavedstate/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.viewmodelsavedstate.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android/2.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-f+dRGHiNQSAYmSFi78uZ57ZqcgaRK5C6vsA7oyGCeM/yi0S29lWRX1wAlEjcaDal+XB7IE+4AT3gh4gK6RmbFg==",
+      "path": "xamarin.androidx.lifecycle.viewmodelsavedstate.android/2.11.0.1",
+      "hashPath": "xamarin.androidx.lifecycle.viewmodelsavedstate.android.2.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Loader/1.1.0.37": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pwovhD7xX+PlXLH9O9aU+oZXmAcjCS51f1JN7DoUoE83DWYK90/mWCSSuYcxdly9gJHCcHGoklIoM01qHv7Z7w==",
+      "path": "xamarin.androidx.loader/1.1.0.37",
+      "hashPath": "xamarin.androidx.loader.1.1.0.37.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.Common/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-mFY4ZsgZ8fK0y+QGbNVJVKNiqFed4BWjEyhkbyBUWEmd4VSBmsvZdLFxc2mvKGDE7BcDtxNbZXRLjvK4M3wLJQ==",
+      "path": "xamarin.androidx.navigation.common/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.common.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.Common.Android/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vF3Hpej54dHa/ABdhRWoXdgzOm0qRIAilYgdo3A/iRN2N1OnGjy+iJK2Q3bsyUiIWx6lrTpV+xAj1jntNHKYPg==",
+      "path": "xamarin.androidx.navigation.common.android/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.common.android.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.Fragment/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YT9Yd05uIcNWSVWlt1iAH613qDP6RzlUrRh2XGqL3tjngiylwZ9B4RYGZZDZ9bOUelD7PRiRr6aS0cOhBn3N/A==",
+      "path": "xamarin.androidx.navigation.fragment/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.fragment.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.Runtime/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-a6yBboLX2DB8ukN6fbBMkds4kw1vnJ/xWR+2ARhpc6tu4R2hE7cdEZIRZo6AAEAIMHZ4JLy9t8bbLLJmkCpmSg==",
+      "path": "xamarin.androidx.navigation.runtime/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.runtime.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.Runtime.Android/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-OrhDpII/QFj4NgFa9x4E6pU0JNp4+KC/ssGXYv4G24M8PXdl9f3DR3SAVVetQhBrm5d8XrCkLhMGdZA1k4p/Dg==",
+      "path": "xamarin.androidx.navigation.runtime.android/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.runtime.android.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Navigation.UI/2.9.8.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-izctJmHfHDXPeCXN2vR52MmzSOg2+WJ6XvNHPnVlY5aGvtMmu93ccH66nMxGFhvENSfhf7C0H6tbDFRhqi3g3Q==",
+      "path": "xamarin.androidx.navigation.ui/2.9.8.1",
+      "hashPath": "xamarin.androidx.navigation.ui.2.9.8.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.NavigationEvent/1.1.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BuHoykG9rBTQg8WwXhwRl3NQPkroyksciRyuHVuYiO3gtU+M4MQwKj5JUW228yso8psjJhnhNg/79N2ExRF+og==",
+      "path": "xamarin.androidx.navigationevent/1.1.2.1",
+      "hashPath": "xamarin.androidx.navigationevent.1.1.2.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.NavigationEvent.Android/1.1.2.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rRcewSbsor2c/RS/kSCGvahu0boa9jvrNjLCOek8WeQJNyjhMqji7YECbv1PqT9jwHUXcx1FB4ULvjJnqVEtxQ==",
+      "path": "xamarin.androidx.navigationevent.android/1.1.2.1",
+      "hashPath": "xamarin.androidx.navigationevent.android.1.1.2.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.4.1.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zBwJUR3ipSDdFs8yQCSHZVRc1Ngz6LRcdojEAF3Fn3YeXYjGEpQIWeGaruZi95bePWwk0L5628y3aqznAKfccQ==",
+      "path": "xamarin.androidx.profileinstaller.profileinstaller/1.4.1.8",
+      "hashPath": "xamarin.androidx.profileinstaller.profileinstaller.1.4.1.8.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.RecyclerView/1.4.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Kh/DaEm1pkMdfOghcwa2mTfMRCwmyGLX+DgFmN4I7gxzdFYEyJdYthIwLfoF9RWO8derP+5VinOZLkxwqCrs+A==",
+      "path": "xamarin.androidx.recyclerview/1.4.0.6",
+      "hashPath": "xamarin.androidx.recyclerview.1.4.0.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.25": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0L7m/q7Ea0Q8Dx4nFK3BjtJZtcQfPs1DyziPpt7BXplj6zrf4GqKjHhneWNowr/LJxUZvxO+qx9F3/GU+ELlbA==",
+      "path": "xamarin.androidx.resourceinspection.annotation/1.0.1.25",
+      "hashPath": "xamarin.androidx.resourceinspection.annotation.1.0.1.25.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.SavedState/1.5.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-H9wF2dchEuakH4gj4vnPpjgCcZ/f3WU+g1CCO+abTmYmZs3qUYzE4nekVoqNJHQ6PNYc7kMMo7hzM97nSXmS2Q==",
+      "path": "xamarin.androidx.savedstate/1.5.0.1",
+      "hashPath": "xamarin.androidx.savedstate.1.5.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.SavedState.SavedState.Android/1.5.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7XfPayLSlP2RRYcpvvEgbQG/t/g5o/RWtAEVE+sO0NBPNJWlQ/zvEzWjH7JeZE+ttRGov78AiwKfeWVX1ptPwQ==",
+      "path": "xamarin.androidx.savedstate.savedstate.android/1.5.0.1",
+      "hashPath": "xamarin.androidx.savedstate.savedstate.android.1.5.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.SavedState.SavedState.Ktx/1.5.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HkTvz6XCxJo74N2ahygnD9FA22pk5KZDt1ggUD6COfX6jq5AXS4lUxxTsUaUIIMvbu/UNOUwBuCGk+xlg6AmaQ==",
+      "path": "xamarin.androidx.savedstate.savedstate.ktx/1.5.0.1",
+      "hashPath": "xamarin.androidx.savedstate.savedstate.ktx.1.5.0.1.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Security.SecurityCrypto/1.1.0.4-alpha07": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Wm2BH+hNOHoMA5Z8iWIlckfgpUntHikfkBIjMpciY6AVnKrSfZcwQDVRGSySDgje52b5Kwkejp4EKrlUBN7uYA==",
+      "path": "xamarin.androidx.security.securitycrypto/1.1.0.4-alpha07",
+      "hashPath": "xamarin.androidx.security.securitycrypto.1.1.0.4-alpha07.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.SlidingPaneLayout/1.2.0.25": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-SwkXJFk1TZD36XbeJZhy9CJcG75lVUNa1VwgmY/0SCMF5p4K589CLSrZVROg09196RC4hxyIJ/w4juZuuKh1mQ==",
+      "path": "xamarin.androidx.slidingpanelayout/1.2.0.25",
+      "hashPath": "xamarin.androidx.slidingpanelayout.1.2.0.25.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Startup.StartupRuntime/1.2.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HKloS4O57Oniv/5VF0fkHh6zEWRwToK7VyW2ajyWZ7+l+bkxUFZy9tHIHS/TCGvDYR6NVM8yA/Mz2x+TrWwPmg==",
+      "path": "xamarin.androidx.startup.startupruntime/1.2.0.8",
+      "hashPath": "xamarin.androidx.startup.startupruntime.1.2.0.8.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.SwipeRefreshLayout/1.2.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3dL8vOlDGDrMXxm3jmniBxjYfvbpV4UIYotzm7dMebTHm/eR+v4X6UuRMDv2sPVbyIFUIpISg9dQfrRHoAQ3sw==",
+      "path": "xamarin.androidx.swiperefreshlayout/1.2.0.3",
+      "hashPath": "xamarin.androidx.swiperefreshlayout.1.2.0.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Tracing.Tracing/1.3.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-x0Oig3saZ/b2zk0R8Um713vT15I428kKm0jh/cW2t1XDbk/LF9Cnrsbo6/0p8SFPyqQch7JJACbnvsH+xEunZQ==",
+      "path": "xamarin.androidx.tracing.tracing/1.3.0.4",
+      "hashPath": "xamarin.androidx.tracing.tracing.1.3.0.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Tracing.Tracing.Android/1.3.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qQNpa9D6q6CgtgGRJGfaEZUVFH+0pzA+58V2z8CYosv6K/mKwJys9InR+0xNmMDshm1IuGhX4mgJ3Lf54D2BQg==",
+      "path": "xamarin.androidx.tracing.tracing.android/1.3.0.4",
+      "hashPath": "xamarin.androidx.tracing.tracing.android.1.3.0.4.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Transition/1.7.0.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-S5cDtVjwTQN1rbnisPQ1psqj+GTWORI2WEiP2kvcqfhJXOziNJM/zTyKIMABQuWAv6Dsy/eDYlXovy0MzIqFjQ==",
+      "path": "xamarin.androidx.transition/1.7.0.2",
+      "hashPath": "xamarin.androidx.transition.1.7.0.2.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.VectorDrawable/1.2.0.11": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-281B3dHTUiAyLl3ewj/cHgY0Sm0KAUP4PgLRs2jbeYt+TAvSoIoIM7EXu//bnmG6erY1dIFAfbNKfHQ/yBNp2A==",
+      "path": "xamarin.androidx.vectordrawable/1.2.0.11",
+      "hashPath": "xamarin.androidx.vectordrawable.1.2.0.11.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.VectorDrawable.Animated/1.2.0.11": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6IIN9+ShJm59mc3mEe/s3HmB1EHh3wlfyBoQj7boMbmdK0e/kcLxvcVtLFH1WfkmhyYeWwGZY3mLTryVF8mWoQ==",
+      "path": "xamarin.androidx.vectordrawable.animated/1.2.0.11",
+      "hashPath": "xamarin.androidx.vectordrawable.animated.1.2.0.11.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.VersionedParcelable/1.2.1.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-RxZnmS3nBqOGHUUegHWBqAU4qlApR8s1nhCZ4CnCJBwvfXJQ1Y9aschXn2fXrYgV86xtwRR31+TN5KufIIvINw==",
+      "path": "xamarin.androidx.versionedparcelable/1.2.1.6",
+      "hashPath": "xamarin.androidx.versionedparcelable.1.2.1.6.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ViewPager/1.1.0.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-O8iQpk7iyF9yIdctfT1RMq2m2paOoJ6oDhkK6EC02iQuCrv09dv7n7suS0N1a9XEL+UNzQd3ul/lCXHmsIB3QA==",
+      "path": "xamarin.androidx.viewpager/1.1.0.7",
+      "hashPath": "xamarin.androidx.viewpager.1.1.0.7.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.ViewPager2/1.1.0.11": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-uqHV7+hIgsV90v67ykdBW4zcQMQa3IwS5FPP9EZjBwjpaa8+JIZPxzyGLuq7fTqUYEBeKVMmHmPZ6mjpjtI1XQ==",
+      "path": "xamarin.androidx.viewpager2/1.1.0.11",
+      "hashPath": "xamarin.androidx.viewpager2.1.1.0.11.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Window/1.5.1.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-y2Agr9aMwAYGgVFy4H32kIg+TjoyRNjbfkBnRVbyjiYR+dArCZfDC/Cm6TvK6zWV6HYmKij3U9JacV/8ypsbIA==",
+      "path": "xamarin.androidx.window/1.5.1.3",
+      "hashPath": "xamarin.androidx.window.1.5.1.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Window.WindowCore/1.5.1.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-L8/jWXY0VAzGCeBh/uKQUBSq6tKViEW/kCN8/GaxxY0m4x9pTC9o9whYeLZd+2ekLQGbjnasi8t640dE3OJ0cA==",
+      "path": "xamarin.androidx.window.windowcore/1.5.1.3",
+      "hashPath": "xamarin.androidx.window.windowcore.1.5.1.3.nupkg.sha512"
+    },
+    "Xamarin.AndroidX.Window.WindowCore.Jvm/1.5.1.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WwpsPPbg1PRLIVbmwPGy+k2sl7jGAhcDSJcyvk3CUQkIgI2Sx43qK8kE/L9TW7d4JNChMuyze8jk6uvcriHg0A==",
+      "path": "xamarin.androidx.window.windowcore.jvm/1.5.1.3",
+      "hashPath": "xamarin.androidx.window.windowcore.jvm.1.5.1.3.nupkg.sha512"
+    },
+    "Xamarin.Google.Android.Material/1.14.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ORxIVscXHmZ6C6zQ+AG3PyikW2BWA2RsqfW++5ZdCiXHpPGc5rZS41ev/Wxk7jyqUDY9YF9TwhePhToCFBed6Q==",
+      "path": "xamarin.google.android.material/1.14.0.5",
+      "hashPath": "xamarin.google.android.material.1.14.0.5.nupkg.sha512"
+    },
+    "Xamarin.Google.Code.FindBugs.JSR305/3.0.2.24": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Gxm3/Xp6nGhYtJ2k50ubxNxQ9d0lWASxcjS7GSsjvobCl+H+oY6F5wo60ZOsna1nfwIDAqAXqp/IRDaArMuCxA==",
+      "path": "xamarin.google.code.findbugs.jsr305/3.0.2.24",
+      "hashPath": "xamarin.google.code.findbugs.jsr305.3.0.2.24.nupkg.sha512"
+    },
+    "Xamarin.Google.Crypto.Tink.Android/1.22.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-li7MIoozkJ900RbjDiNdxgWBGvta7iFjF9Gx3MPHFXzHtIVUH+V98k8odnRL9sByILM1fG5nq46PZm1DWOpXhQ==",
+      "path": "xamarin.google.crypto.tink.android/1.22.0.1",
+      "hashPath": "xamarin.google.crypto.tink.android.1.22.0.1.nupkg.sha512"
+    },
+    "Xamarin.Google.ErrorProne.Annotations/2.50.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ip4SsCz/U2n/nJVL4Hk6BVzNWdWeQkyyLyo6zm3vWrCeAq/U4tIdNnR7i355pTZMzFeDwcITsTvStf0JQhpBxQ==",
+      "path": "xamarin.google.errorprone.annotations/2.50.0.1",
+      "hashPath": "xamarin.google.errorprone.annotations.2.50.0.1.nupkg.sha512"
+    },
+    "Xamarin.Google.Guava.ListenableFuture/1.0.0.32": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2jv4/HoPHk9PG8TGEuAwYMUJWf+OwxANCNASr0i0sWOAbvVQsNk9Mnu4BlYZkmJ5+KnEp0vtiHWDSkxm4kSabw==",
+      "path": "xamarin.google.guava.listenablefuture/1.0.0.32",
+      "hashPath": "xamarin.google.guava.listenablefuture.1.0.0.32.nupkg.sha512"
+    },
+    "Xamarin.Jetbrains.Annotations/26.1.0.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-mwKW1QGbVFT649s9fJ/tTX1kkekI8Mt+n4sWS4kP39J78FjaatbNFu7bdyzxHYMbBB61S4cU6XRuaGAw2mhQCQ==",
+      "path": "xamarin.jetbrains.annotations/26.1.0.2",
+      "hashPath": "xamarin.jetbrains.annotations.26.1.0.2.nupkg.sha512"
+    },
+    "Xamarin.JSpecify/1.0.0.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pX+mTpwy0SkHGBxi3YPvQb0xLdl31GZD/VH+ebwXr97d5j7a+DGEyLWRqzC+hgZNK+bCOnlYlnUYYLD4TfSXSA==",
+      "path": "xamarin.jspecify/1.0.0.7",
+      "hashPath": "xamarin.jspecify.1.0.0.7.nupkg.sha512"
+    },
+    "Xamarin.Kotlin.StdLib/2.4.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZGskPNF6lIQWzkwfhoRLuf9isUSOmjfTZVOVXXfDP/vL/xLNC4H4h/NC63AcNoscOAReRic0po3VZsqfvLsgZQ==",
+      "path": "xamarin.kotlin.stdlib/2.4.0.1",
+      "hashPath": "xamarin.kotlin.stdlib.2.4.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.AtomicFU/0.33.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-9khTuFz9CvgZJc6pzKXNlmtTZF9zun1TCRHIlWpHddqmLoFjiN2Xy/Qfwj8+KK8EJZEBLPETOu0XsagKlm//SQ==",
+      "path": "xamarin.kotlinx.atomicfu/0.33.0.1",
+      "hashPath": "xamarin.kotlinx.atomicfu.0.33.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.AtomicFU.Jvm/0.33.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4HAO14g7RTJm+WsahmXwzZBhBAEixKZuyiE+oxdQKAHCOfZzbh5uQphkcbp6YPpV3YVw/oOxE+vgL3Hn4ZPNUA==",
+      "path": "xamarin.kotlinx.atomicfu.jvm/0.33.0.1",
+      "hashPath": "xamarin.kotlinx.atomicfu.jvm.0.33.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.Coroutines.Android/1.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C+N1XS1s7bOD6ydON8DYjucwIsH/y1+zVRNQdwSqAG/6NEQPeTTxww2PpMnnIft9zxrpuCRBmnbb58BvL6j7+g==",
+      "path": "xamarin.kotlinx.coroutines.android/1.11.0.1",
+      "hashPath": "xamarin.kotlinx.coroutines.android.1.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.Coroutines.Core/1.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7zMBcmtyOqguwRLVZ8q6/GkWQ5RMu26W+me5KUJZU2yamHjdTfrOHIrnd0zmx3+3wwgohEmzjFfwwyJf3QOSwg==",
+      "path": "xamarin.kotlinx.coroutines.core/1.11.0.1",
+      "hashPath": "xamarin.kotlinx.coroutines.core.1.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.Coroutines.Core.Jvm/1.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-PfimvxVnQSf3E6eXnWIw3ZW60cSDCNAFNnouf0Bw19/GoHUFnDRIjUrOccnX5TR+V7rvfGP2c3nblijKyPxM+w==",
+      "path": "xamarin.kotlinx.coroutines.core.jvm/1.11.0.1",
+      "hashPath": "xamarin.kotlinx.coroutines.core.jvm.1.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.Serialization.Core/1.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Isdm4DA4BNRzQr+bX9p31taWWrf0pG0icOpq7kIeXb6qOR96kI6wi1nOlYt46mFtTpbJ2UyY5hkhJC+C+NknwA==",
+      "path": "xamarin.kotlinx.serialization.core/1.11.0.1",
+      "hashPath": "xamarin.kotlinx.serialization.core.1.11.0.1.nupkg.sha512"
+    },
+    "Xamarin.KotlinX.Serialization.Core.Jvm/1.11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-UKb1C/+LxDhbLU2uQlR/4hEnbMbVir02j6jZE78H2TfP24E7NzXhIlCniFw6qp1nrSRCI4ZSs0dpxHvTANNoZQ==",
+      "path": "xamarin.kotlinx.serialization.core.jvm/1.11.0.1",
+      "hashPath": "xamarin.kotlinx.serialization.core.jvm.1.11.0.1.nupkg.sha512"
+    },
+    "xunit/2.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-TlXQBinK35LpOPKHAqbLY4xlEen9TBafjs0V5KnA4wZsoQLQJiirCR4CbIXvOH8NzkW4YeJKP5P/Bnrodm0h9Q==",
+      "path": "xunit/2.9.3",
+      "hashPath": "xunit.2.9.3.nupkg.sha512"
+    },
+    "xunit.abstractions/2.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pot1I4YOxlWjIb5jmwvvQNbTrZ3lJQ+jUGkGjWE3hEFM0l5gOnBWS+H3qsex68s5cO52g+44vpGzhAt+42vwKg==",
+      "path": "xunit.abstractions/2.0.3",
+      "hashPath": "xunit.abstractions.2.0.3.nupkg.sha512"
+    },
+    "xunit.assert/2.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/Kq28fCE7MjOV42YLVRAJzRF0WmEqsmflm0cfpMjGtzQ2lR5mYVj1/i0Y8uDAOLczkL3/jArrwehfMD0YogMAA==",
+      "path": "xunit.assert/2.9.3",
+      "hashPath": "xunit.assert.2.9.3.nupkg.sha512"
+    },
+    "xunit.core/2.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BiAEvqGvyme19wE0wTKdADH+NloYqikiU0mcnmiNyXaF9HyHmE6sr/3DC5vnBkgsWaE6yPyWszKSPSApWdRVeQ==",
+      "path": "xunit.core/2.9.3",
+      "hashPath": "xunit.core.2.9.3.nupkg.sha512"
+    },
+    "xunit.extensibility.core/2.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kf3si0YTn2a8J8eZNb+zFpwfoyvIrQ7ivNk5ZYA5yuYk1bEtMe4DxJ2CF/qsRgmEnDr7MnW1mxylBaHTZ4qErA==",
+      "path": "xunit.extensibility.core/2.9.3",
+      "hashPath": "xunit.extensibility.core.2.9.3.nupkg.sha512"
+    },
+    "xunit.extensibility.execution/2.9.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yMb6vMESlSrE3Wfj7V6cjQ3S4TXdXpRqYeNEI3zsX31uTsGMJjEw6oD5F5u1cHnMptjhEECnmZSsPxB6ChZHDQ==",
+      "path": "xunit.extensibility.execution/2.9.3",
+      "hashPath": "xunit.extensibility.execution.2.9.3.nupkg.sha512"
+    },
+    "Beat-Legend/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
