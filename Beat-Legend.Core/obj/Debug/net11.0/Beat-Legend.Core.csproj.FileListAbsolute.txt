@@ -11,3 +11,17 @@ C:\Users\mmalb\source\repos\Beat-Legend.Core\obj\Debug\net11.0\refint\Beat-Legen
 C:\Users\mmalb\source\repos\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.pdb
 C:\Users\mmalb\source\repos\Beat-Legend.Core\obj\Debug\net11.0\ref\Beat-Legend.Core.dll
 C:\Users\mmalb\source\repos\Beat-Legend.Core\obj\Debug\net11.0\Beat-Leg.9E52A9A2.Up2Date
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\bin\Debug\net11.0\Beat-Legend.Core.deps.json
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\bin\Debug\net11.0\Beat-Legend.Core.dll
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\bin\Debug\net11.0\Beat-Legend.Core.pdb
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.csproj.AssemblyReference.cache
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.AssemblyInfoInputs.cache
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.AssemblyInfo.cs
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.csproj.CoreCompileInputs.cache
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.sourcelink.json
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.dll
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\refint\Beat-Legend.Core.dll
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Legend.Core.pdb
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\ref\Beat-Legend.Core.dll
+C:\Users\mmalb\source\repos\Beat_Legend\Beat-Legend.Core\obj\Debug\net11.0\Beat-Leg.9E52A9A2.Up2Date
