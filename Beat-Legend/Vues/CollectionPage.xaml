@@ -5,41 +5,35 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:modeles="clr-namespace:Beat_Legend.Core.Modeles;assembly=Beat-Legend.Core"
+    xmlns:visuel="clr-namespace:Beat_Legend.Modeles"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
     <ContentPage.Resources>
-        <DataTemplate x:Key="ModeleCarte" x:DataType="modeles:Carte">
+        <DataTemplate x:Key="ModeleCarte" x:DataType="visuel:CarteVisuelle">
             <Border
-                WidthRequest="180"
-                HeightRequest="320"
-                Margin="5"
-                Padding="8"
-                BackgroundColor="{Binding CarteVisuelle.CouleurRarete}"
-                Stroke="Black"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 10">
+        WidthRequest="180"
+        HeightRequest="320"
+        Margin="5"
+        Padding="8"
+        BackgroundColor="{Binding CouleurRarete}"
+        Stroke="Black"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 10">
 
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="Carte_Tapped"/>
                 </Border.GestureRecognizers>
 
                 <VerticalStackLayout Spacing="4">
-                    <Label
-                        Text="{Binding CarteVisuelle.Carte.Nom}"
-                        TextColor="Black"
-                        FontAttributes="Bold"
-                        FontSize="13"/>
+                    <Label Text="{Binding Carte.Nom}"
+                   TextColor="Black" FontAttributes="Bold" FontSize="13"/>
 
-                    <Image
-                        Source="{Binding CarteVisuelle.Image}"
-                        HeightRequest="220"
-                        Aspect="AspectFit"/>
+                    <Image Source="{Binding Image}"
+                   HeightRequest="220" Aspect="AspectFit"/>
 
-                    <Label
-                        Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
-                        TextColor="Black"
-                        FontSize="12"/>
+                    <Label Text="{Binding Carte.Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
+                   TextColor="Black" FontSize="12"/>
                 </VerticalStackLayout>
             </Border>
         </DataTemplate>

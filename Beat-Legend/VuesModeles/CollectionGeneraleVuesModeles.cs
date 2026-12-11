@@ -12,14 +12,14 @@ namespace Beat_Legend.VueModeles
     public partial class CollectionGeneraleVuesModeles : ObservableObject
     {
         #region Attributs
-        public ObservableCollection<Carte> CartesCommunes { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesCommunes { get; set; } = new();
 
-        public ObservableCollection<Carte> CartesRares { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesRares { get; set; } = new();
 
-        public ObservableCollection<Carte> CartesLegendaires { get; set; } = new();
-        public ObservableCollection<Carte> CartesEpic { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesLegendaires { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesEpic { get; set; } = new();
 
-        public ObservableCollection<Carte> CartesTriees { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesTriees { get; set; } = new();
         [ObservableProperty]
         public string message;
 
@@ -52,7 +52,7 @@ namespace Beat_Legend.VueModeles
             AffichageTrie = true;
 
             var cartesTriees = CartesTriees
-                .OrderBy(c => c.Nom)
+                .OrderBy(c => c.Carte.Nom)
                 .ToList();
 
             CartesTriees.Clear();
@@ -79,7 +79,7 @@ namespace Beat_Legend.VueModeles
             AffichageTrie = true;
 
             var cartesTriees = CartesTriees
-                .OrderByDescending(c => c.Quote?.Prix ?? 0)
+                .OrderByDescending(c => c.Carte.Quote?.Prix ?? 0)
                 .ToList();
 
             CartesTriees.Clear();
@@ -96,7 +96,7 @@ namespace Beat_Legend.VueModeles
             AffichageTrie = true;
 
             var cartesTriees = CartesTriees
-                .OrderBy(c => c.Style)
+                .OrderBy(c => c.Carte.Style)
                 .ToList();
 
             CartesTriees.Clear();
@@ -134,24 +134,24 @@ namespace Beat_Legend.VueModeles
 
                 foreach (var carte in cartes)
                 {
-                    CartesTriees.Add(carte);
+                    CartesTriees.Add(new CarteVisuelle(carte));
 
                     switch (carte.Rarete.ToLower())
                     {
                         case "common":
-                            CartesCommunes.Add(carte);
+                            CartesCommunes.Add(new CarteVisuelle(carte));
                             break;
 
                         case "rare":
-                            CartesRares.Add(carte);
+                            CartesRares.Add(new CarteVisuelle(carte));
                             break;
 
                         case "epic":
-                            CartesEpic.Add(carte);
+                            CartesEpic.Add(new CarteVisuelle(carte));
                             break;
 
                         case "legendary":
-                            CartesLegendaires.Add(carte);
+                            CartesLegendaires.Add(new CarteVisuelle(carte));
                             break;
                     }
 

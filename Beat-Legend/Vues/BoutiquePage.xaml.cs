@@ -1,4 +1,5 @@
 using Beat_Legend.VuesModeles;
+using Beat_Legend.Core.Services;
 
 namespace Beat_Legend.Vues;
 

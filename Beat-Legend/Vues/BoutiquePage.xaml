@@ -165,20 +165,20 @@
 
                                 <!-- NOM -->
                                 <Label Grid.Row="0"
-                                       Text="{Binding CarteVisuelle.Carte.Nom}"
+                                       Text="{Binding Carte.Nom}"
                                        FontSize="12"
                                        FontAttributes="Bold"
                                        TextColor="Black"/>
 
                                 <!-- IMAGE -->
                                 <Image Grid.Row="1"
-                                       Source="{Binding CarteVisuelle.Image}"
+                                       Source="{Binding Image}"
                                        Aspect="AspectFit"
                                        Margin="0,3"/>
 
                                 <!-- RARETE -->
                                 <Label Grid.Row="2"
-                                       Text="{Binding CarteVisuelle.Carte.Rarete}"
+                                       Text="{Binding Carte.Rarete}"
                                        FontSize="10"
                                        FontAttributes="Bold"
                                        TextColor="#555555"/>

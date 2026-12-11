@@ -1,19 +1,13 @@
-﻿using Beat_Legend.Core.Modeles;
-using Beat_Legend.Modeles;
+﻿using System.ComponentModel;
+using Beat_Legend.Core.Modeles;
 using Beat_Legend.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Beat_Legend.Modeles
+namespace Beat_Legend.Modeles;
+
+public class CarteVisuelle : INotifyPropertyChanged
 {
-    internal class CarteVisuelle
-    {
-    }
-}
-// Dans le projet MAUI (Beat_Legend.Modeles ou Services)
-public class CarteVisuelle
-{
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     private bool imageDemandee;
     private ImageSource? image;
 
@@ -49,6 +43,7 @@ public class CarteVisuelle
         MainThread.BeginInvokeOnMainThread(() =>
         {
             image = source;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Image)));
         });
     }
 }

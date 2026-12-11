@@ -16,13 +16,13 @@ namespace Beat_Legend.VuesModeles
         private readonly ServiceApi serviceApi = ServiceApi.Instance;
         private ObservableCollection<Carte> cartesEnVente = new();
 
-        public ObservableCollection<Carte> CartesCommunes { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesCommunes { get; set; } = new();
 
-        public ObservableCollection<Carte> CartesRares { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesRares { get; set; } = new();
 
-        public ObservableCollection<Carte> CartesLegendaires { get; set; } = new();
-        public ObservableCollection<Carte> CartesEpic { get; set; } = new();
-        public ObservableCollection<Carte> CartesTriees { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesLegendaires { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesEpic { get; set; } = new();
+        public ObservableCollection<CarteVisuelle> CartesTriees { get; set; } = new();
 
         [ObservableProperty]
         private string argentUtilisateur = string.Empty;
@@ -199,24 +199,24 @@ namespace Beat_Legend.VuesModeles
 
                 foreach (var carte in cartes)
                 {
-                    CartesTriees.Add(carte);
+                    CartesTriees.Add(new CarteVisuelle(carte));
 
                     switch (carte.Rarete.ToLower())
                     {
                         case "common":
-                            CartesCommunes.Add(carte);
+                            CartesCommunes.Add(new CarteVisuelle(carte));
                             break;
 
                         case "rare":
-                            CartesRares.Add(carte);
+                            CartesRares.Add(new CarteVisuelle(carte));
                             break;
 
                         case "epic":
-                            CartesEpic.Add(carte);
+                            CartesEpic.Add(new CarteVisuelle(carte));
                             break;
 
                         case "legendary":
-                            CartesLegendaires.Add(carte);
+                            CartesLegendaires.Add(new CarteVisuelle(carte));
                             break;
                     }
 

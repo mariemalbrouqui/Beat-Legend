@@ -59,10 +59,10 @@ public partial class CollectionGeneralePage : ContentPage
 
     private async void Carte_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is BindableObject { BindingContext: Carte carte })
+        if (sender is BindableObject { BindingContext: CarteVisuelle visuelle })
         {
             await Shell.Current.GoToAsync(nameof(CarteDetailPage),
-                new ShellNavigationQueryParameters { { "Carte", carte } });
+                new ShellNavigationQueryParameters { { "Carte", visuelle.Carte } });
         }
     }
 

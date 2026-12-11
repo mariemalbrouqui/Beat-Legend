@@ -16,7 +16,7 @@ namespace Beat_Legend.VuesModeles
         #region Attributs
         private readonly ServiceApi serviceApi = ServiceApi.Instance;
 
-        public ObservableCollection<Carte> MesCartes { get; } = new();
+        public ObservableCollection<CarteVisuelle> MesCartes { get; } = new();
 
         [ObservableProperty] private Carte? carteSelectionnee;
         [ObservableProperty] private string prixSaisi = string.Empty;
@@ -36,7 +36,7 @@ namespace Beat_Legend.VuesModeles
             ArgentUtilisateur = Profil.Actuel.Argent.ToString();
 
             foreach (var carte in Profil.Actuel.CollCartes)
-                MesCartes.Add(carte);
+                MesCartes.Add(new CarteVisuelle(carte));
 
             if (MesCartes.Count == 0)
                 Message = "Vous n'avez aucune carte à vendre.";
@@ -90,7 +90,7 @@ namespace Beat_Legend.VuesModeles
 
                 MesCartes.Clear();
                 foreach (var carte in Profil.Actuel!.CollCartes)
-                    MesCartes.Add(carte);
+                    MesCartes.Add(new CarteVisuelle(carte));
 
                 CarteSelectionnee = null;
                 PrixSaisi = string.Empty;
@@ -161,7 +161,7 @@ namespace Beat_Legend.VuesModeles
                 // 6. Mettre à jour la liste affichée (comme pour la mise en vente)
                 MesCartes.Clear();
                 foreach (var carte in Profil.Actuel!.CollCartes)
-                    MesCartes.Add(carte);
+                    MesCartes.Add(new CarteVisuelle(carte));
 
                 CarteSelectionnee = null;
                 Destinataire = string.Empty;

@@ -5,16 +5,16 @@
              xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
              x:DataType="vm:CarteDetailVuesModeles"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#F2F2F2">
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
 
     <Grid RowDefinitions="56,*">
 
         <!-- En-tête -->
-        <Grid Grid.Row="0" Padding="12,0" ColumnDefinitions="Auto,*" BackgroundColor="White">
+        <Grid Grid.Row="0" Padding="12,0" ColumnDefinitions="Auto,*" BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
             <Button Text="←" FontSize="24" BackgroundColor="Transparent"
                     TextColor="#222" BorderWidth="0" Padding="0" Clicked="Retour_Clicked"/>
             <Label Grid.Column="1" Text="Détail de la carte" FontSize="18"
-                   FontAttributes="Bold" TextColor="Black"
+                   FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"
                    VerticalOptions="Center" Margin="10,0"/>
         </Grid>
 
@@ -37,18 +37,18 @@
                         <VerticalStackLayout Spacing="8">
 
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="{Binding CarteVisuelle.Carte.Nom}"
+                                <Label Text="{Binding Carte.Nom}"
                                        FontSize="22" FontAttributes="Bold" TextColor="Black"/>
                                 <Label Grid.Column="1"
-                                       Text="{Binding CarteVisuelle.Carte.Quote.Prix, StringFormat='{0:F2} 🎤'}"
+                                       Text="{Binding Carte.Quote.Prix, StringFormat='{0:F2} 🎤'}"
                                        FontSize="14" FontAttributes="Bold" TextColor="#333"
                                        VerticalOptions="Center"/>
                             </Grid>
 
-                            <Image Source="{Binding CarteVisuelle.Image}"
+                            <Image Source="{Binding Image}"
                                    HeightRequest="300" Aspect="AspectFit"/>
 
-                            <Border BackgroundColor="{Binding CarteVisuelle.CouleurRarete}"
+                            <Border BackgroundColor="{Binding CouleurRarete}"
                                     StrokeThickness="0"
                                     StrokeShape="RoundRectangle 10"
                                     Padding="10,4"
@@ -67,15 +67,15 @@
                           ColumnSpacing="14" RowSpacing="8">
 
                         <Label Text="Genre" TextColor="#777"/>
-                        <Label Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Style}"
+                        <Label Grid.Column="1" Text="{Binding Carte.Style}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="1" Text="Nationalité" TextColor="#777"/>
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Nationalite}"
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Carte.Nationalite}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="2" Text="Rareté" TextColor="#777"/>
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CarteVisuelle.Carte.Rarete}"
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Carte.Rarete}"
                                TextColor="Black" FontAttributes="Bold"/>
 
                         <Label Grid.Row="3" Text="Possédée" TextColor="#777"/>

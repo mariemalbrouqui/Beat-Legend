@@ -21,7 +21,7 @@
                     Text="☰"
                     FontSize="25"
                     BackgroundColor="Transparent"
-                    TextColor="#222222"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="MenuButton_Clicked"/>
@@ -30,7 +30,7 @@
                    Text="Beat Legend"
                    FontSize="16"
                    FontAttributes="Bold"
-                   TextColor="Black"
+                   TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                    VerticalOptions="Center"/>
 
             <HorizontalStackLayout Grid.Column="2"
@@ -43,7 +43,7 @@
                 <Label Text="{Binding ArgentUtilisateur, StringFormat='{}{0:N0}'}"
                        FontSize="14"
                        FontAttributes="Bold"
-                       TextColor="Black"
+                       TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
                        VerticalOptions="Center"/>
             </HorizontalStackLayout>
 
@@ -66,8 +66,8 @@
                 <Button Text="Boutique"
                         FontSize="14"
                         FontAttributes="Bold"
-                        TextColor="Black"
-                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                         Clicked="Boutique_Clicked"/>
             </Border>
 
@@ -141,11 +141,11 @@
                             <VerticalStackLayout>
 
                                 <!-- Nom de la carte -->
-                                <Label Text="{Binding CarteVisuelle.Carte.Nom}"
+                                <Label Text="{Binding Carte.Nom}"
                                        TextColor="Black"/>
 
                                 <!-- Image de la carte -->
-                                <Image Source="{Binding CarteVisuelle.Image}"
+                                <Image Source="{Binding Image}"
                                        Aspect="AspectFit"/>
 
                                 <!-- Prix de vente -->
@@ -167,21 +167,21 @@
                             <Frame.Triggers>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
+                                             Binding="{Binding Carte.Rarete}"
                                              Value="Rare">
                                     <Setter Property="BackgroundColor"
                                             Value="#3768e6"/>
                                 </DataTrigger>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
+                                             Binding="{Binding Carte.Rarete}"
                                              Value="Epic">
                                     <Setter Property="BackgroundColor"
                                             Value="#784bd1"/>
                                 </DataTrigger>
 
                                 <DataTrigger TargetType="Frame"
-                                             Binding="{Binding CarteVisuelle.Carte.Rarete}"
+                                             Binding="{Binding Carte.Rarete}"
                                              Value="Legendaire">
                                     <Setter Property="BackgroundColor"
                                             Value="#FFD700"/>
@@ -207,7 +207,7 @@
 
         <!-- ================= NAVIGATION BAS ================= -->
         <Grid Grid.Row="4"
-              BackgroundColor="White"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
               ColumnDefinitions="*,*,*,*,*">
 
             <BoxView Grid.ColumnSpan="5"
@@ -218,8 +218,8 @@
             <Button Grid.Column="0"
                     Text="Collection"
                     FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="Collection_Clicked"/>
@@ -227,14 +227,14 @@
             <Button Grid.Column="1"
                     Text="Vente"
                     FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="Vente_Clicked"/>
 
             <Grid Grid.Column="2">
-                <Button BackgroundColor="Transparent"
+                <Button BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                         BorderWidth="0"
                         Padding="0"
                         Clicked="Accueil_Clicked"
@@ -250,8 +250,8 @@
             <Button Grid.Column="3"
                     Text="Boutique"
                     FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="Boutique_Clicked"/>
@@ -259,8 +259,8 @@
             <Button Grid.Column="4"
                     Text="Profil"
                     FontSize="9"
-                    TextColor="Black"
-                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
                     BorderWidth="0"
                     Padding="0"
                     Clicked="Profil_Clicked"/>

@@ -20,7 +20,7 @@ namespace Beat_Legend.VuesModeles
         private string prixCarte;
 
         [ObservableProperty]
-        private string imageCarte;
+        private ImageSource? imageCarte;
 
         [ObservableProperty]
         private string argentUtilisateur;

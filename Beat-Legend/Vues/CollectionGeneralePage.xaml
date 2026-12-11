@@ -16,7 +16,7 @@
                 HeightRequest="320"
                 Margin="5"
                 Padding="8"
-                BackgroundColor="{Binding CarteVisuelle.CouleurRarete}"
+                BackgroundColor="{Binding CouleurRarete}"
                 Stroke="Black"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 10">
@@ -27,18 +27,18 @@
 
                 <VerticalStackLayout Spacing="4">
                     <Label
-                        Text="{Binding CarteVisuelle.Carte.Nom}"
+                        Text="{Binding Carte.Nom}"
                         TextColor="Black"
                         FontAttributes="Bold"
                         FontSize="13"/>
 
                     <Image
-                        Source="{Binding CarteVisuelle.Image}"
+                        Source="{Binding Image}"
                         HeightRequest="220"
                         Aspect="AspectFit"/>
 
                     <Label
-                        Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
+                        Text="{Binding Carte.Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
                         TextColor="Black"
                         FontSize="12"/>
                  

@@ -58,7 +58,7 @@ public class ServiceNotificationsApi : IServiceNotificationsApi
         // Adresse de base de l'API : toutes les routes s'ajoutent à cette adresse
         httpClient = new HttpClient
         {
-            BaseAddress = new Uri("https://api-cartes-g1.fldsio.com ")
+            BaseAddress = new Uri("https://api-cartes-g1.fldsio.com")
         };
     }
 

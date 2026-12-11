@@ -1,6 +1,7 @@
 using Beat_Legend.Modeles;
 using Beat_Legend.Core.Modeles;
 using Beat_Legend.Services;
+using Beat_Legend.Core.Services;
 using Beat_Legend.Vues;
 using Beat_Legend.VuesModeles;
 

@@ -121,22 +121,22 @@
                             </VisualStateManager.VisualStateGroups>
 
                             <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding CarteVisuelle.Carte.Rarete}" Value="Rare">
+                                <DataTrigger TargetType="Border" Binding="{Binding Carte.Rarete}" Value="Rare">
                                     <Setter Property="BackgroundColor" Value="#3768e6"/>
                                 </DataTrigger>
-                                <DataTrigger TargetType="Border" Binding="{Binding CarteVisuelle.Carte.Rarete}" Value="Epic">
+                                <DataTrigger TargetType="Border" Binding="{Binding Carte.Rarete}" Value="Epic">
                                     <Setter Property="BackgroundColor" Value="#784bd1"/>
                                 </DataTrigger>
-                                <DataTrigger TargetType="Border" Binding="{Binding CarteVisuelle.Carte.Rarete}" Value="Legendaire">
+                                <DataTrigger TargetType="Border" Binding="{Binding Carte.Rarete}" Value="Legendaire">
                                     <Setter Property="BackgroundColor" Value="#FFD700"/>
                                 </DataTrigger>
                             </Border.Triggers>
 
                             <Grid RowDefinitions="Auto,*,Auto">
-                                <Label Text="{Binding CarteVisuelle.Carte.Nom}" TextColor="Black"/>
-                                <Image Grid.Row="1" Source="{Binding CarteVisuelle.Image}" Aspect="AspectFit"/>
+                                <Label Text="{Binding Carte.Nom}" TextColor="Black"/>
+                                <Image Grid.Row="1" Source="{Binding Image}" Aspect="AspectFit"/>
                                 <Label Grid.Row="2"
-                   Text="{Binding Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
+                   Text="{Binding Carte.Quote.Prix, StringFormat='Prix : {0:F2} MIC'}"
                    TextColor="Black"/>
                             </Grid>
 
@@ -193,85 +193,110 @@
 
         </Grid>
 
-        <!-- ================= NAVIGATION BAS ================= -->
+        <!-- ===================================================== -->
+        <!-- BARRE DE NAVIGATION -->
+        <!-- ===================================================== -->
+
         <Grid Grid.Row="3"
-              BackgroundColor="White"
-              ColumnDefinitions="*,*,*,*,*">
+      ColumnDefinitions="*,*,*,*,*"
+      BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+      ZIndex="10">
 
+            <!-- Ligne supérieure -->
             <BoxView Grid.ColumnSpan="5"
-                     HeightRequest="1"
-                     BackgroundColor="#999999"
-                     VerticalOptions="Start"/>
+             HeightRequest="1"
+             BackgroundColor="#888888"
+             VerticalOptions="Start"/>
 
+
+            <!-- COLLECTION -->
             <Button Grid.Column="0"
-                    Text="Collection"
-                    FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
-                    BorderWidth="0"
-                    Padding="0"
-                    Clicked="Collection_Clicked"/>
+            Text="Collection"
+            FontSize="9"
+            TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+            BorderWidth="0"
+            CornerRadius="0"
+            Padding="0"
+            Clicked="Collection_Clicked"/>
 
+
+            <!-- VENTE -->
             <Button Grid.Column="1"
-                    Text="Vente"
-                    FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
-                    BorderWidth="0"
-                    Padding="0"
-                    Clicked="Vente_Clicked"/>
+            Text="Vente"
+            FontSize="9"
+            TextColor="{AppThemeBinding Light=#222222, Dark=#EEEEEE}"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+            BorderWidth="0"
+            CornerRadius="0"
+            Padding="0"
+            Clicked="Vente_Clicked"/>
 
-            <Button Grid.Column="2"
-                    x:Name="AccueilButton"
-                    BackgroundColor="Transparent"
-                    BorderWidth="0"
-                    Padding="0"
-                    Clicked="Accueil_Clicked"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center">
 
-                <Button.ImageSource>
-                    <FileImageSource File="vinyl.png"/>
-                </Button.ImageSource>
-            </Button>
+            <!-- ESPACE POUR LE VINYLE -->
+            <Grid Grid.Column="2">
 
+                <Button
+            x:Name="AccueilButton"
+            BackgroundColor="Transparent"
+            BorderWidth="0"
+            Padding="0"
+            Clicked="Accueil_Clicked"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+                    <Button.ImageSource>
+                        <FileImageSource File="vinyl.png"/>
+                    </Button.ImageSource>
+
+                </Button>
+
+            </Grid>
+
+
+            <!-- BOUTIQUE -->
             <Button Grid.Column="3"
-                    Text="Boutique"
-                    FontSize="9"
-                    TextColor="#222222"
-                    BackgroundColor="Transparent"
-                    BorderWidth="0"
-                    Padding="0"
-                    Clicked="Boutique_Clicked"/>
+        Text="Boutique"
+        FontSize="9"
+        Padding="0"
+        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+        BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+        BorderWidth="0"
+        Clicked="Boutique_Clicked"/>
 
+            <!-- Profil -->
             <Button Grid.Column="4"
-                    Text="Profil"
-                    FontSize="9"
-                    TextColor="Black"
-                    BackgroundColor="Transparent"
-                    BorderWidth="0"
-                    Padding="0"
-                    Clicked="Profil_Clicked"/>
+        Text="Profil"
+        FontSize="9"
+        Padding="0"
+        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+        BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}"
+        BorderWidth="0"
+        Clicked="Profil_Clicked"/>
 
+
+            <!-- Séparateurs -->
             <BoxView Grid.Column="0"
-                     WidthRequest="1"
-                     BackgroundColor="#999999"
-                     HorizontalOptions="End"/>
+             WidthRequest="1"
+             BackgroundColor="#888888"
+             HorizontalOptions="End"/>
 
             <BoxView Grid.Column="1"
-                     WidthRequest="1"
-                     BackgroundColor="#999999"
-                     HorizontalOptions="End"/>
+             WidthRequest="1"
+             BackgroundColor="#888888"
+             HorizontalOptions="End"/>
 
             <BoxView Grid.Column="3"
-                     WidthRequest="1"
-                     BackgroundColor="#999999"
-                     HorizontalOptions="Start"/>
+             WidthRequest="1"
+             BackgroundColor="#888888"
+             HorizontalOptions="Start"/>
 
             <BoxView Grid.Column="4"
-                     WidthRequest="1"
-                     BackgroundColor="#999999"
-                     HorizontalOptions="Start"/>
+             WidthRequest="1"
+             BackgroundColor="#888888"
+             HorizontalOptions="Start"/>
+
+
 
         </Grid>
 

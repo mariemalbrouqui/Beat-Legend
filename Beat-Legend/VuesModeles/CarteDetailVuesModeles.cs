@@ -1,5 +1,6 @@
-﻿using Beat_Legend.Modeles;
-using Beat_Legend.Core.Modeles;
+﻿using Beat_Legend.Core.Modeles;
+using Beat_Legend.Modeles;
+using Beat_Legend.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ namespace Beat_Legend.VuesModeles
 {
     public partial class CarteDetailVuesModeles : ObservableObject
     {
+        [ObservableProperty] private ImageSource? image;
         [ObservableProperty] private Carte? carte;
         [ObservableProperty] private string rareteTexte = string.Empty;
         [ObservableProperty] private Color couleurRarete = Colors.Gray;
@@ -30,6 +32,17 @@ namespace Beat_Legend.VuesModeles
             CouleurRarete = Color.FromArgb(hex);
 
             QuantitePossedee = Profil.Actuel?.CollCartes.Count(x => x.Id == c.Id) ?? 0;
+
+            _ = ChargerImageAsync(c);
+        }
+
+        private async Task ChargerImageAsync(Carte c)
+        {
+            var source = await ServiceImages.ObtenirAsync(c.ImageUrl);
+
+            // Si l'utilisateur a changé de carte entre-temps, on ignore ce résultat
+            if (Carte == c)
+                Image = source;
         }
     }
 }
