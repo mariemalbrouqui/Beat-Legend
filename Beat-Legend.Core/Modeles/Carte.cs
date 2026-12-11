@@ -46,10 +46,18 @@ namespace Beat_Legend.Core.Modeles
         public string Style { get; set; }
 
         [JsonPropertyName("rarity")]
-        public string Rarete { get; set; }
+        public string Rarete
+        {
+            get { return rarete; }
+            set { rarete = value; }
+        }
 
         [JsonPropertyName("imageUrl")]
-        public string ImageUrl { get; set; }
+        public string ImageUrl
+        {
+            get { return imageUrl; }
+            set { imageUrl = value; }
+        }
 
         [JsonPropertyName("quote")]
         public Quote Quote
