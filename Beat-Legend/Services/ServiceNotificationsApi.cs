@@ -3,6 +3,7 @@
 
 using Beat_Legend.Modeles;
 using Beat_Legend.Core.Modeles;
+using Beat_Legend.Core.Services;
 using Beat_Legend.VuesModeles;
 using Microsoft.Maui.Controls;                   // Pour accéder à Application.Current
 using Microsoft.Maui.Dispatching;                // Pour utiliser le minuteur (IDispatcherTimer)
@@ -16,7 +17,7 @@ namespace Beat_Legend.Services;
 
 // Cette classe s'occupe de tout ce qui concerne les notifications :
 // demander à l'API s'il y en a de nouvelles, puis les afficher sur le téléphone.
-public class ServiceNotificationsApi
+public class ServiceNotificationsApi : IServiceNotificationsApi
 {
     // ===================== SINGLETON =====================
     // "Instance" permet d'utiliser la même classe partout dans l'application :
@@ -63,7 +64,7 @@ public class ServiceNotificationsApi
 
     // ===================== DÉMARRAGE =====================
     // À appeler juste après la connexion du joueur.
-    public async Task DemarrerNotifications()
+    public async Task DemarrerNotificationsAsync()
     {
         // 1. Demande au joueur l'autorisation d'afficher des notifications
         //    (obligatoire sur les téléphones récents)
@@ -82,14 +83,14 @@ public class ServiceNotificationsApi
         // 5. À chaque déclenchement ("Tick"), on lance la vérification des notifications
         timer.Tick += async (s, e) =>
         {
-            await VerifierNotifications();
+            await VerifierNotificationsAsync();
         };
 
         // 6. On démarre le minuteur
         timer.Start();
 
         // 7. Première vérification immédiate, sans attendre les 30 secondes
-        await VerifierNotifications();
+        await VerifierNotificationsAsync();
     }
 
     // ===================== AFFICHAGE D'UNE NOTIFICATION =====================
@@ -122,7 +123,7 @@ public class ServiceNotificationsApi
     // Appelée toutes les 30 secondes : demande à l'API les notifications du joueur
     // et affiche celles qui sont nouvelles.
     // "private" : seule cette classe l'utilise.
-    public async Task VerifierNotifications()
+    public async Task VerifierNotificationsAsync()
     {
         // try/catch : si un problème arrive (pas de réseau, serveur arrêté...),
         // l'application ne plante pas, on note juste l'erreur.
@@ -228,7 +229,7 @@ public class ServiceNotificationsApi
   
     // ===================== ARRÊT =====================
     // À appeler quand le joueur se déconnecte.
-    public void ArreterNotifications()
+    public async Task ArreterNotificationsAsync()
     {
         // Arrêter le minuteur (plus de vérification)
         timer?.Stop();

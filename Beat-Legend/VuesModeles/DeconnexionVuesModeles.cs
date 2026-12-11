@@ -68,7 +68,7 @@ namespace Beat_Legend.VuesModeles
             // 3. Arrêter la vérification des notifications (le minuteur de 30 secondes).
             //    À faire AVANT de supprimer le jeton, sinon le minuteur pourrait
             //    appeler l'API sans être connecté.
-            ServiceNotificationsApi.Instance.ArreterNotifications();
+            await ServiceNotificationsApi.Instance.ArreterNotificationsAsync();
 
             // 4. Supprimer le jeton d'accès enregistré.
             //    (Cette ligne est en fait redondante : ServiceApi.SeDeconnecterAsync()

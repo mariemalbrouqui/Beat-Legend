@@ -10,7 +10,7 @@ namespace Beat_Legend.Vues;
 
 public partial class AccueilPage : ContentPage
 {
-    ServiceApi service = new ServiceApi();
+    ServiceApi service = ServiceApi.Instance!;
     public AccueilPage()
     {
         InitializeComponent();

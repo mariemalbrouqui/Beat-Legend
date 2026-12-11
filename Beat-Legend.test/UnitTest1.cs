@@ -1,5 +1,6 @@
 ﻿using Beat_Legend.Core.Modeles;
-using Beat_Legend.Core.Services;
+using Beat_Legend.Services;
+using Beat_Legend.Tests;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -494,14 +495,17 @@ namespace Beat_Legend.test
 
             public ServiceApiAuthTests()
             {
-                _service = new ServiceApi(new HttpClient(_serveur)
-                {
-                    BaseAddress = new Uri("https://api-test.local/")
-                });
+                _service = new ServiceApi(
+                    http: new HttpClient(_serveur)
+                    {
+                        BaseAddress = new Uri("https://api-test.local/")
+                    },
+                    stockage: new StockageJetonsFaux()
+                );
 
-                // On part toujours d'une session vide
                 Profil.Vider();
             }
+
 
             public void Dispose()
             {

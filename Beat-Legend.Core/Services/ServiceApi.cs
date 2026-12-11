@@ -1,86 +1,66 @@
 ﻿// ===================== IMPORTATIONS (using) =====================
-// Chaque "using" donne accès à des classes dont on a besoin dans ce fichier.
 
-using Beat_Legend.Modeles;               // Nos classes de données (Carte, Profil, Annonce, ReponseCartes...)
 using Beat_Legend.Core.Modeles;          // Nos classes de données (Carte, Profil, Annonce, ReponseCartes...)
+using Beat_Legend.Core.Services;         // IStockageJetons
 using System.Net;                        // Pour HttpStatusCode (par exemple 401 Unauthorized)
 using System.Net.Http.Headers;           // Pour ajouter le jeton (JWT) dans les requêtes
-using System.Net.Http.Json;               // Pour envoyer / lire du JSON facilement
-using Microsoft.Maui.Storage;            // Pour SecureStorage (stockage sécurisé du jeton)
+using System.Net.Http.Json;              // Pour envoyer / lire du JSON facilement
 using System.Text.Json;
 
 namespace Beat_Legend.Services;
 
 // ===================== DTO (objets de transfert de données) =====================
-// Un "record" est une classe très courte, faite pour transporter des données.
-// Les noms des propriétés correspondent aux champs du JSON renvoyé par l'API.
-// Le "?" après un type (string?) signifie que la valeur peut être vide (null).
 
 // Informations du joueur connecté
 public record UserDto(Guid Id, string Username, string? DisplayName, decimal Balance);
 
-// Réponse de l'API à la connexion (route auth/login) ou au renouvellement (auth/refresh)
-public record TokenResponse(string AccessToken,     // Jeton d'accès : à envoyer à chaque requête
-    string? RefreshToken,                            // Jeton de renouvellement : sert à en obtenir un nouveau
-    int ExpiresIn,                                   // Durée de validité du jeton d'accès (en secondes)
-    UserDto? User);                                  // Les infos du joueur
+// Réponse de l'API à la connexion (auth/login) ou au renouvellement (auth/refresh)
+public record TokenResponse(string AccessToken, string? RefreshToken, int ExpiresIn, UserDto? User);
 
 // Une carte possédée par le joueur dans son portefeuille
 public record PositionDto(
-    string Id,                  // Identifiant de la position
-    string State,               // État ("owned" = possédée)
-    decimal AcquisitionCost,    // Prix auquel la carte a été achetée
-    Carte Card,                 // La carte elle-même
-    decimal CurrentValue,       // Valeur actuelle
-    decimal Performance);       // Gain ou perte
+    string Id,
+    string State,
+    decimal AcquisitionCost,
+    Carte Card,
+    decimal CurrentValue,
+    decimal Performance);
 
-// Réponse de la route portfolio : tout le portefeuille du joueur
+// Réponse de la route portfolio
 public record PortfolioResponse(
-    decimal Balance,                 // Argent disponible
-    string? Currency,                // Devise
-    List<PositionDto> Positions,     // Les cartes possédées
-    decimal AcquisitionCost,         // Total investi
-    decimal CurrentValue,            // Valeur totale actuelle
-    decimal Performance);            // Gain ou perte total
+    decimal Balance,
+    string? Currency,
+    List<PositionDto> Positions,
+    decimal AcquisitionCost,
+    decimal CurrentValue,
+    decimal Performance);
 
 // Une offre de vente sur le marché
 public record OffreDto(string Id, decimal Price, string Status, string CopyId, string CardId, string Seller);
 
-// Réponse de la route cards/{id}/offers : la liste des offres pour une carte
+// Réponse de la route cards/{id}/offers
 public record OffresReponse(string CardId, List<OffreDto> Items);
 
 public record RecuAchat(string? Id, string? Status);
 
 // Les réponses de réservation, d'ordre conditionnel et de transaction ne sont
-// pas décrites dans le fichier OpenAPI : JsonElement permet de conserver leur JSON
-// sans inventer des propriétés que le serveur ne garantit pas.
+// pas décrites dans le fichier OpenAPI : JsonElement permet de conserver leur JSON.
 public record ResultatReservation(JsonElement? Donnees, string? Erreur)
 {
     public bool Succes => Erreur == null;
 }
 
-
 // ===================== LE SERVICE =====================
-// Cette classe regroupe TOUS les appels à l'API : connexion, cartes, portefeuille, ventes...
-// "sealed" : on ne peut pas créer de classe qui en hérite.
-public sealed class ServiceApi
+// Implémente IServiceApi (comme ShellNavigationService implémente INavigationService).
+public sealed class ServiceApi : IServiceApi
 {
     // ===================== SINGLETON =====================
-    // Une seule instance pour toute l'application :
-    // ServiceApi.Instance.SeConnecterAsync(...)
-    // Ainsi le jeton, le cache et le HttpClient sont partagés partout.
-    public static ServiceApi Instance { get; } = new();
+    public static ServiceApi? Instance { get; set; }
 
-    // ===================== ATTRIBUTS =====================
+    private readonly IStockageJetons _stockage;
+    private readonly IServiceNotificationsApi? _notification;
 
     // Objet qui envoie les requêtes HTTP à l'API.
-    // BaseAddress : toutes les routes s'ajoutent à cette adresse
-    // (exemple : "cards" devient https://api-cartes-g1.fldsio.com/cards).
-
-    public ServiceApi(HttpClient? http = null)
-    {
-        if (http != null) _http = http;
-    }
     private readonly HttpClient _http = new()
     {
         BaseAddress = new Uri("https://api-cartes-g1.fldsio.com/")
@@ -89,49 +69,56 @@ public sealed class ServiceApi
     // Identifiant saisi à la connexion (sert à reconnaître nos annonces)
     private string _username = "";
 
-    // --- Cache des cartes : évite de retélécharger tout le catalogue à chaque écran ---
-    private List<Carte>? _cacheCartes;                          // Les cartes gardées en mémoire
-    private DateTime _cacheDate;                                // Date du dernier téléchargement
-    private Task<List<Carte>?>? _chargementEnCours;             // Téléchargement en cours (pour le partager)
+    // --- Cache des cartes ---
+    private List<Carte>? _cacheCartes;
+    private DateTime _cacheDate;
+    private Task<List<Carte>?>? _chargementEnCours;
     private bool _cacheEstPerime;
-    private static readonly TimeSpan DureeCache = TimeSpan.FromMinutes(10);   // Durée de validité du cache
+    private static readonly TimeSpan DureeCache = TimeSpan.FromMinutes(10);
 
-    // Informations utilisées par l'interface pour signaler les données anciennes.
     public bool CartesPerimees =>
         _cacheCartes != null && (_cacheEstPerime || DateTime.UtcNow - _cacheDate >= DureeCache);
 
     public DateTime? DerniereMajCartesUtc =>
         _cacheCartes == null ? null : _cacheDate;
 
+    // ===================== CONSTRUCTEUR =====================
+    // http et stockage sont facultatifs : pratique pour les tests.
+    // Sans stockage fourni, on utilise StockageJetonsSecurise (comme le reste de l'app).
+    public ServiceApi(HttpClient? http = null, IStockageJetons? stockage = null, IServiceNotificationsApi? notifications = null)
+    {
+        if (http != null)
+            _http = http;
+
+        _stockage = stockage
+            ?? throw new ArgumentNullException(nameof(stockage));
+
+        _notification = notifications;
+    }
+
     #region Authentification
 
     // Connexion (nom court). Elle appelle simplement SeConnecterAsync.
-    public async Task<bool> LoginAsync(string username, string password)
-    {
-        return await SeConnecterAsync(username, password);
-    }
-
+    public Task<bool> LoginAsync(string username, string password)
+        => SeConnecterAsync(username, password);
 
     // Connexion du joueur. Renvoie true si ça a marché, false sinon.
     public async Task<bool> SeConnecterAsync(string username, string password)
     {
         // 1. Envoyer l'identifiant et le mot de passe à l'API (POST auth/login).
-        //    "new { username, password }" crée un objet anonyme transformé en JSON.
         var response = await _http.PostAsJsonAsync("auth/login", new { username, password });
 
         // 2. Mémoriser l'identifiant saisi
         _username = username;
 
-        // 3. Si l'API refuse (mauvais identifiant ou mot de passe), on s'arrête.
-        //    Remarque : ici on ne sait pas POURQUOI ça a échoué, on pourrait lire
-        //    response.StatusCode pour distinguer les cas.
+        // 3. Si l'API refuse, on s'arrête.
         if (!response.IsSuccessStatusCode)
             return false;
 
         // 4. Transformer le JSON reçu en objet TokenResponse
         var result = await response.Content.ReadFromJsonAsync<TokenResponse>();
 
-        // 5. Enregistrer les jetons (dans SecureStorage et dans le HttpClient)
+        // 5. Enregistrer les jetons (via IStockageJetons et dans le HttpClient)
         if (!await SauverJetonsAsync(result))
             return false;
 
@@ -139,35 +126,31 @@ public sealed class ServiceApi
         if (result!.User == null)
             return false;
 
-        // 7. Créer le profil du joueur connecté et le garder en mémoire
-        //    (DisplayName s'il existe, sinon l'identifiant)
+        // 7. Créer le profil du joueur connecté
         Profil.Definir(new Profil(
             result.User.Id,
             result.User.DisplayName ?? result.User.Username,
             result.User.Balance,
             result.AccessToken));
 
-        // 8. Charger les cartes du joueur. Si ça échoue, la connexion reste valable :
-        //    on note juste l'erreur dans la fenêtre Sortie.
+        // 8. Charger les cartes du joueur. Une erreur n'empêche pas la connexion.
         try { await ChargerCollectionAsync(); }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Collection KO : " + ex.Message); }
 
-
-
-        // 9. Démarrer les notifications. Une erreur ici ne doit pas faire échouer la connexion.
+        // 9. Démarrer les notifications.
         try
         {
-            await ServiceNotificationsApi.Instance.DemarrerNotifications();
+            if (_notification != null)
+            {
+                await _notification.DemarrerNotificationsAsync();
+            }
         }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Notifications KO : " + ex.Message); }
 
         return true;
     }
 
-
-
-    // Création d'un compte.
-    // Renvoie null si tout s'est bien passé, sinon le message d'erreur de l'API.
+    // Création d'un compte. Renvoie null si tout s'est bien passé.
     public async Task<string?> InscrireAsync(string username, string password, string displayName)
     {
         var response = await _http.PostAsJsonAsync("auth/register", new { username, password, displayName });
@@ -179,11 +162,11 @@ public sealed class ServiceApi
     }
 
     // Demande un nouveau jeton d'accès grâce au jeton de renouvellement.
-    // Utile quand le jeton d'accès a expiré (code 401).
     public async Task<bool> RefreshAsync()
     {
-        // 1. Lire le jeton de renouvellement enregistré
-        var refreshToken = await SecureStorage.Default.GetAsync("refresh_token");
+        // 1. Lire le jeton de renouvellement via IStockageJetons (et non SecureStorage en direct,
+        //    pour que les tests puissent remplacer le stockage par StockageJetonsFaux).
+        var refreshToken = await _stockage.LireAsync("refresh_token");
         if (string.IsNullOrEmpty(refreshToken)) return false;
 
         // 2. Le présenter à l'API (POST auth/refresh)
@@ -195,24 +178,21 @@ public sealed class ServiceApi
         return await SauverJetonsAsync(result);
     }
 
-
     // Déconnexion : on oublie les jetons.
-    // Remarque : le profil en mémoire (Profil.Actuel) n'est pas vidé ici.
-    public Task SeDeconnecterAsync()
-
+    public async Task SeDeconnecterAsync()
     {
         // Retirer le jeton des requêtes suivantes
         _http.DefaultRequestHeaders.Authorization = null;
 
-        // Supprimer les jetons enregistrés
-        SecureStorage.Default.Remove("token");
-        SecureStorage.Default.Remove("refresh_token");
-        ServiceNotificationsApi.Instance.ArreterNotifications();
+        // Supprimer les jetons enregistrés (via IStockageJetons)
+        await _stockage.SupprimerAsync("token");
+        await _stockage.SupprimerAsync("refresh_token");
 
-
-
-        // La méthode n'attend rien : on renvoie une tâche déjà terminée
-        return Task.CompletedTask;
+        // Arrêter les notifications
+        if (_notification != null)
+        {
+            _notification?.ArreterNotificationsAsync();
+        }
     }
 
     // Enregistre les jetons reçus. Renvoie false s'il n'y a pas de jeton d'accès.
@@ -221,13 +201,10 @@ public sealed class ServiceApi
         if (string.IsNullOrEmpty(result?.AccessToken))
             return false;
 
-        // Jeton d'accès enregistré sous la clé "token"
-        // (c'est la même clé que lit le service de notifications)
-        await SecureStorage.Default.SetAsync("token", result.AccessToken);
+        await _stockage.SauverAsync("token", result.AccessToken);
 
-        // Jeton de renouvellement, s'il existe
         if (!string.IsNullOrEmpty(result.RefreshToken))
-            await SecureStorage.Default.SetAsync("refresh_token", result.RefreshToken);
+            await _stockage.SauverAsync("refresh_token", result.RefreshToken);
 
         // Ajouter le jeton à TOUTES les prochaines requêtes du HttpClient
         _http.DefaultRequestHeaders.Authorization =
@@ -235,43 +212,31 @@ public sealed class ServiceApi
         return true;
     }
 
-    
-    
-        // Pas de jeton d'accès = échec
-        
-
     #endregion
 
     #region Appels protégés
 
-    // Méthode utilisée pour TOUS les appels qui exigent un joueur connecté.
-    // Règle : si l'API répond 401 (jeton expiré) -> un seul renouvellement du jeton
-    // -> on renvoie la requête -> si ça échoue encore : déconnexion + exception.
-    // Le ViewModel qui appelle attrape UnauthorizedAccessException et redirige vers la connexion.
-    //
-    // "Func<Task<HttpResponseMessage>> envoyer" : on reçoit en paramètre une petite fonction
-    // qui envoie la requête. Ainsi on peut la relancer une 2e fois après le renouvellement.
+    // Utilisée pour TOUS les appels qui exigent un joueur connecté.
+    // Si l'API répond 401 -> un seul renouvellement -> on renvoie la requête
+    // -> si ça échoue encore : déconnexion + exception.
     private async Task<HttpResponseMessage> EnvoyerAvecRenouvellementAsync(
         Func<Task<HttpResponseMessage>> envoyer)
     {
         // 1. Premier essai
         var response = await envoyer();
 
-        // 2. Si ce n'est pas un 401, tout va bien : on renvoie la réponse
+        // 2. Si ce n'est pas un 401, tout va bien
         if (response.StatusCode != HttpStatusCode.Unauthorized)
             return response;
 
-        // 3. Une seule tentative de renouvellement, pas de boucle
+        // 3. Une seule tentative de renouvellement
         if (await RefreshAsync())
-            response = await envoyer();   // On renvoie la même requête avec le nouveau jeton
+            response = await envoyer();
 
         // 4. Toujours 401 : la session est vraiment expirée
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            // Déconnexion
             await ServiceApi.Instance.SeDeconnecterAsync();
-
-            // On prévient le code appelant par une exception
             throw new UnauthorizedAccessException("Session expirée.");
         }
 
@@ -286,29 +251,23 @@ public sealed class ServiceApi
         return await response.Content.ReadAsStringAsync();
     }
 
-    // Récupère la liste des cartes depuis l'API.
-    // forcer = true : on ignore le cache et on retélécharge.
+    // Récupère la liste des cartes depuis l'API. forcer = true : on ignore le cache.
     public Task<List<Carte>?> GetCartesAsync(bool forcer = false)
     {
-        // Un cache récent est directement réutilisé.
         if (!forcer && _cacheCartes != null && DateTime.UtcNow - _cacheDate < DureeCache)
         {
             _cacheEstPerime = false;
             return Task.FromResult<List<Carte>?>(_cacheCartes);
         }
 
-        // Si un cache existe mais a dépassé 10 minutes, on le marque comme périmé
-        // pendant la tentative d'actualisation.
         if (_cacheCartes != null)
             _cacheEstPerime = true;
 
-        // Un seul téléchargement à la fois.
         _chargementEnCours ??= ChargerEtMettreEnCacheAsync();
         return _chargementEnCours;
     }
 
     // Télécharge les cartes puis les garde dans le cache.
-    // Si le réseau échoue, l'ancien cache est conservé et signalé comme périmé.
     private async Task<List<Carte>?> ChargerEtMettreEnCacheAsync()
     {
         try
@@ -333,14 +292,12 @@ public sealed class ServiceApi
         }
     }
 
-    // Télécharge TOUTES les cartes. L'API les envoie par pages de 100 :
-    // on récupère la page 1, puis les suivantes (4 pages à la fois) jusqu'à la fin.
+    // Télécharge TOUTES les cartes, par pages de 100, 4 pages à la fois.
     private async Task<List<Carte>> TelechargerCartesAsync()
     {
-        const int taillePage = 100;   // Nombre de cartes demandées par page
-        const int parallele = 4;      // Nombre de pages téléchargées en même temps
+        const int taillePage = 100;
+        const int parallele = 4;
 
-        // Fonction locale : télécharge UNE page et renvoie ses cartes
         async Task<List<Carte>> Page(int numero)
         {
             var r = await EnvoyerAvecRenouvellementAsync(
@@ -348,37 +305,32 @@ public sealed class ServiceApi
 
             if (!r.IsSuccessStatusCode)
             {
-                // Erreur sur la page 1 : c'est grave, on lève une exception
                 if (numero == 1) r.EnsureSuccessStatusCode();
-                return new();   // Page au-delà de la fin : liste vide
+                return new();
             }
 
             var rep = await r.Content.ReadFromJsonAsync<ReponseCartes>();
-            return rep?.Items ?? new();   // Si rien reçu : liste vide
+            return rep?.Items ?? new();
         }
 
-        var toutes = new List<Carte>();   // Contiendra toutes les cartes
+        var toutes = new List<Carte>();
 
-        // Page 1
         var premiere = await Page(1);
         toutes.AddRange(premiere);
 
-        int taille = premiere.Count;   // Taille de page réellement appliquée par l'API
+        int taille = premiere.Count;
         if (taille == 0) return toutes;
 
-        int prochaine = 2;     // Prochaine page à télécharger
+        int prochaine = 2;
         bool fini = false;
 
-        // Sécurité : on s'arrête de toute façon avant la page 60
         while (!fini && prochaine < 60)
         {
-            // Télécharger 4 pages en même temps (Task.WhenAll attend qu'elles soient toutes terminées)
             var pages = await Task.WhenAll(
                 Enumerable.Range(prochaine, parallele).Select(Page));
 
             foreach (var items in pages)
             {
-                // Page vide, ou l'API ignore "page" et renvoie encore la première : on s'arrête
                 if (items.Count == 0 || toutes.Any(c => c.Id == items[0].Id))
                 {
                     fini = true;
@@ -387,7 +339,6 @@ public sealed class ServiceApi
 
                 toutes.AddRange(items);
 
-                // Page incomplète = c'était la dernière
                 if (items.Count < taille)
                 {
                     fini = true;
@@ -395,27 +346,24 @@ public sealed class ServiceApi
                 }
             }
 
-            prochaine += parallele;   // Passer aux 4 pages suivantes
+            prochaine += parallele;
         }
 
         return toutes;
     }
 
     // Renvoie la carte qui a le prix le plus élevé
-    public async Task<Carte> GetCartePlusChereAsync()
+    public async Task<Carte?> GetCartePlusChereAsync()
     {
-        List<Carte> cartes = await GetCartesAsync();
+        List<Carte> cartes = await GetCartesAsync() ?? new();
 
-        Carte cartePlusChere = null;
+        Carte? cartePlusChere = null;
 
-        // Parcours classique pour trouver le maximum
         foreach (Carte carte in cartes)
         {
-            // Une carte sans cote n'a pas de prix : on l'ignore
             if (carte.Quote == null)
                 continue;
 
-            // Première carte trouvée, ou carte plus chère que la meilleure actuelle
             if (cartePlusChere == null ||
                 carte.Quote.Prix > cartePlusChere.Quote.Prix)
             {
@@ -434,8 +382,6 @@ public sealed class ServiceApi
         response.EnsureSuccessStatusCode();
 
         var json = await response.Content.ReadAsStringAsync();
-
-        // Affichage dans la fenêtre Sortie de Visual Studio
         System.Diagnostics.Debug.WriteLine("=== PORTFOLIO === " + json);
         return json;
     }
@@ -453,32 +399,22 @@ public sealed class ServiceApi
     // Remplit la collection de cartes du joueur connecté (Profil.Actuel.CollCartes)
     public async Task ChargerCollectionAsync()
     {
-        // 1. Récupérer le portefeuille
         var portfolio = await GetPortfolioAsync();
 
-        // Rien à faire s'il n'y a pas de portefeuille ou de joueur connecté
         if (portfolio == null || Profil.Actuel == null) return;
 
-        // 2. Mettre à jour l'argent du joueur
         Profil.Actuel.Argent = portfolio.Balance;
 
-        // 3. Récupérer le catalogue complet (pour avoir toutes les infos des cartes)
         var catalogue = await GetCartesAsync() ?? new();
 
-        // 4. Vider l'ancienne collection avant de la reconstruire
         Profil.Actuel.CollCartes.Clear();
 
-        // 5. Parcourir chaque position du portefeuille
         foreach (var position in portfolio.Positions)
         {
-            // On ne garde que les cartes possédées ("owned")
             if (position.State != "owned") continue;
 
-            // Chercher la carte dans le catalogue ; sinon utiliser celle de la position
             var modele = catalogue.FirstOrDefault(c => c.Id == position.Card.Id) ?? position.Card;
 
-            // Une copie par position, pour pouvoir porter l'identifiant de position
-            // (si on possède 2 fois la même carte, on a 2 objets distincts)
             var carte = new Carte
             {
                 Id = modele.Id,
@@ -492,12 +428,9 @@ public sealed class ServiceApi
             };
 
             Profil.Actuel.CollCartes.Add(carte);
-
         }
     }
 
-    // Achète une carte.
-    // null = succès, sinon le message d'erreur renvoyé par l'API
     // Offres actives d'une carte (sans les miennes), de la moins chère à la plus chère
     public async Task<List<OffreDto>> GetOffresAsync(string cardId)
     {
@@ -515,24 +448,22 @@ public sealed class ServiceApi
             .ToList() ?? new();
     }
 
-    // null = succès, sinon message d'erreur
+    // Achète une carte. null = succès, sinon message d'erreur.
     public async Task<string?> AcheterOffreAsync(string offerId)
     {
         // Même joueur + même offre = même clé tant que le résultat est incertain
         var nom = $"achat_{_username}_{offerId}";
-        var cle = Preferences.Default.Get(nom, "");
+        var cle = _stockage.LireAsync(nom).Result;
         if (cle == "")
         {
             cle = Guid.NewGuid().ToString();
-            Preferences.Default.Set(nom, cle);
+            _stockage.SauverAsync(nom, cle).Wait();
         }
 
         try
         {
-            // Une requête neuve à chaque envoi (y compris après un 401), avec la même clé
             var response = await EnvoyerAvecRenouvellementAsync(() =>
             {
-                // À VÉRIFIER dans Swagger : route et corps
                 var requete = new HttpRequestMessage(HttpMethod.Post, "orders/buy")
                 {
                     Content = JsonContent.Create(new { offerId })
@@ -548,15 +479,14 @@ public sealed class ServiceApi
             if (!response.IsSuccessStatusCode)
             {
                 bool incertain = code >= 500 || code is 408 or 409 or 425 or 429;
-                if (!incertain) Preferences.Default.Remove(nom);
+                if (!incertain) _stockage.SupprimerAsync(nom).Wait();
                 return string.IsNullOrWhiteSpace(corps) ? $"Achat impossible ({code})." : corps;
             }
 
-            // Reçu invalide : pas de succès, et on GARDE la clé
             if (!RecuValide(corps))
                 return "Achat non confirmé. Vérifiez votre collection ou réessayez.";
 
-            Preferences.Default.Remove(nom);
+            _stockage.SupprimerAsync(nom).Wait();
             return null;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
@@ -565,23 +495,19 @@ public sealed class ServiceApi
         }
     }
 
-    // Met une carte en vente à un prix donné.
-    // null = succès, sinon le message d'erreur
+    // Met une carte en vente à un prix donné. null = succès.
     public async Task<string?> MettreEnVenteAsync(string copyId, decimal prix)
     {
-        // POST offers avec l'identifiant de l'exemplaire et le prix demandé
         var response = await EnvoyerAvecRenouvellementAsync(
             () => _http.PostAsJsonAsync("offers", new { copyId, price = prix }));
 
         if (response.IsSuccessStatusCode)
         {
-            // Affichage de l'offre créée dans la fenêtre Sortie (pour vérifier)
             var corps = await response.Content.ReadAsStringAsync();
             System.Diagnostics.Debug.WriteLine("=== OFFRE CREEE === " + corps);
             return null;
         }
 
-        // Échec : afficher le code et le message dans la fenêtre Sortie
         var erreur = await response.Content.ReadAsStringAsync();
         System.Diagnostics.Debug.WriteLine($"POST /offers -> {(int)response.StatusCode} : {erreur}");
         return string.IsNullOrWhiteSpace(erreur)
@@ -590,39 +516,28 @@ public sealed class ServiceApi
     }
 
     // Récupère les annonces (offres de vente) du joueur connecté.
-    // Remarque : l'API n'a pas de route « mes annonces », donc on interroge les offres
-    // de CHAQUE carte du catalogue et on garde celles dont le vendeur est le joueur.
-    // Cela fait beaucoup de requêtes : c'est lent si le catalogue est grand.
     public async Task<List<Annonce>> GetMesAnnoncesAsync()
     {
         var resultat = new List<Annonce>();
         var catalogue = await GetCartesAsync() ?? new();
 
-        // Pour chaque carte du catalogue...
         foreach (var carte in catalogue)
         {
-            // ...demander ses offres (GET cards/{id}/offers)
             var r = await EnvoyerAvecRenouvellementAsync(
                 () => _http.GetAsync($"cards/{carte.Id}/offers"));
 
-            // Erreur sur cette carte : on passe à la suivante
             if (!r.IsSuccessStatusCode) continue;
 
             var reponse = await r.Content.ReadFromJsonAsync<OffresReponse>();
             if (reponse?.Items == null) continue;
 
-            // ...et parcourir chaque offre
             foreach (var o in reponse.Items)
             {
-                // Affichage de contrôle dans la fenêtre Sortie
                 System.Diagnostics.Debug.WriteLine($"Offre de '{o.Seller}' (moi : '{_username}' / '{Profil.Actuel?.Nom}')");
 
-                // Le vendeur est-il moi ? On compare avec l'identifiant saisi et avec le nom affiché,
-                // sans tenir compte des majuscules.
                 bool estMoi = string.Equals(o.Seller, _username, StringComparison.OrdinalIgnoreCase)
                            || string.Equals(o.Seller, Profil.Actuel?.Nom, StringComparison.OrdinalIgnoreCase);
 
-                // On garde l'offre si elle est active ET si elle est à moi
                 if (o.Status == "active" && estMoi)
                 {
                     resultat.Add(new Annonce
@@ -638,27 +553,23 @@ public sealed class ServiceApi
         return resultat;
     }
 
-    // Annule une annonce (supprime l'offre de vente).
-    // null = succès, sinon le message d'erreur de l'API
+    // Annule une annonce. null = succès.
     public async Task<string?> AnnulerAnnonceAsync(string offerId)
     {
-        // DELETE offers/{id}
         var response = await EnvoyerAvecRenouvellementAsync(
             () => _http.DeleteAsync($"offers/{offerId}"));
 
         if (response.IsSuccessStatusCode)
             return null;
 
-        // Échec : afficher le détail dans la fenêtre Sortie
         var erreur = await response.Content.ReadAsStringAsync();
         System.Diagnostics.Debug.WriteLine($"DELETE /offers/{offerId} -> {(int)response.StatusCode} : {erreur}");
         return string.IsNullOrWhiteSpace(erreur)
             ? $"Annulation impossible ({(int)response.StatusCode})."
             : erreur;
     }
+
     // Réserve une offre pendant un nombre de minutes donné (5 minutes par défaut).
-    // L'API OpenAPI confirme POST /offers/{id}/reservations.
-    // Les champs de la réponse n'étant pas documentés, on renvoie le JSON brut analysé.
     public async Task<ResultatReservation> ReserverOffreAsync(
         string offerId, int durationMinutes = 5)
     {
@@ -697,7 +608,6 @@ public sealed class ServiceApi
     }
 
     // Liste les ordres conditionnels enregistrés côté serveur.
-    // La réponse n'étant pas typée dans OpenAPI, elle est conservée en JsonElement.
     public async Task<JsonElement?> GetOrdresConditionnelsAsync()
     {
         var response = await EnvoyerAvecRenouvellementAsync(
@@ -709,7 +619,6 @@ public sealed class ServiceApi
     }
 
     // Crée un ordre conditionnel côté serveur.
-    // "type" est transmis tel que défini par le serveur (ex. type d'ordre attendu par l'API).
     public async Task<ResultatReservation> CreerOrdreConditionnelAsync(
         string type,
         string cardId,
@@ -727,15 +636,7 @@ public sealed class ServiceApi
         if (quantity <= 0)
             return new ResultatReservation(null, "La quantité doit être supérieure à zéro.");
 
-        var corpsDemande = new
-        {
-            type,
-            cardId,
-            copyId,
-            threshold,
-            quantity,
-            expiresAt
-        };
+        var corpsDemande = new { type, cardId, copyId, threshold, quantity, expiresAt };
 
         var response = await EnvoyerAvecRenouvellementAsync(
             () => _http.PostAsJsonAsync("conditional-orders", corpsDemande));
@@ -748,7 +649,6 @@ public sealed class ServiceApi
     }
 
     // Modifie le seuil et/ou l'expiration d'un ordre existant.
-    // OpenAPI exige les deux propriétés, même si leur valeur peut être null.
     public async Task<string?> ModifierOrdreConditionnelAsync(
         string orderId,
         decimal? threshold,
@@ -800,6 +700,36 @@ public sealed class ServiceApi
         return AnalyserJsonOptionnel(corps);
     }
 
+    // Offre une carte à un autre joueur. null = succès.
+    public async Task<string?> OffrirCarteAsync(string copyId, string destinataire)
+    {
+        var response = await EnvoyerAvecRenouvellementAsync(
+            () => _http.PostAsJsonAsync("gifts", new { copyId, recipientUsername = destinataire }));
+
+        if (response.IsSuccessStatusCode)
+        {
+            try
+            {
+                await ChargerCollectionAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Don effectué, mais portefeuille non actualisé : " + ex.Message);
+            }
+
+            return null;
+        }
+
+        var erreur = await response.Content.ReadAsStringAsync();
+        System.Diagnostics.Debug.WriteLine($"POST /gifts -> {(int)response.StatusCode} : {erreur}");
+
+        return string.IsNullOrWhiteSpace(erreur)
+            ? $"Envoi impossible ({(int)response.StatusCode})."
+            : erreur;
+    }
+
+    // ===================== OUTILS PRIVÉS =====================
+
     private static JsonElement? AnalyserJsonOptionnel(string corps)
     {
         if (string.IsNullOrWhiteSpace(corps))
@@ -817,41 +747,6 @@ public sealed class ServiceApi
             : corps;
     }
 
-    public async Task<string?> OffrirCarteAsync(string copyId, string destinataire)
-    {
-        // Envoi de la requête. EnvoyerAvecRenouvellementAsync s'occupe du jeton expiré (401),
-        // ce que ne ferait pas un service séparé avec son propre HttpClient.
-        // L'expéditeur n'est pas dans le corps : l'API le déduit du jeton du joueur connecté.
-        var response = await EnvoyerAvecRenouvellementAsync(
-            () => _http.PostAsJsonAsync("gifts", new { copyId, recipientUsername = destinataire }));
-
-        // Succès : rafraîchir le portefeuille pour que la carte donnée disparaisse
-        // immédiatement de la collection de l'expéditeur.
-        if (response.IsSuccessStatusCode)
-        {
-            try
-            {
-                await ChargerCollectionAsync();
-            }
-            catch (Exception ex)
-            {
-                // Le don est déjà accepté côté serveur : une erreur de rafraîchissement
-                // ne doit pas faire croire que le don a échoué.
-                System.Diagnostics.Debug.WriteLine("Don effectué, mais portefeuille non actualisé : " + ex.Message);
-            }
-
-            return null;
-        }
-
-        // Échec : afficher le détail dans la fenêtre Sortie pour comprendre
-        var erreur = await response.Content.ReadAsStringAsync();
-        System.Diagnostics.Debug.WriteLine($"POST /gifts -> {(int)response.StatusCode} : {erreur}");
-
-        return string.IsNullOrWhiteSpace(erreur)
-            ? $"Envoi impossible ({(int)response.StatusCode})."
-            : erreur;
-    }
-
     private static bool RecuValide(string corps)
     {
         try
@@ -859,7 +754,6 @@ public sealed class ServiceApi
             var recu = JsonSerializer.Deserialize<RecuAchat>(
                 corps, new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
-            // L'API confirme l'achat avec "succeeded" et ne renvoie pas offerId.
             return recu is not null
                 && !string.IsNullOrWhiteSpace(recu.Id)
                 && string.Equals(recu.Status, "succeeded",
