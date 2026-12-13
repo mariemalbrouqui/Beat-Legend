@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Beat-Legend.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+45006f0737f836194b97435c37fbd339e5df1634")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c11cf66e9f29771b089ffa7456c4eab4d23fce7f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Beat-Legend.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Beat-Legend.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
