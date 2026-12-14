@@ -6,6 +6,7 @@
     xmlns:vm="clr-namespace:Beat_Legend.VuesModeles"
     xmlns:modeles="clr-namespace:Beat_Legend.Core.Modeles;assembly=Beat-Legend.Core"
     x:DataType="vm:MiseEnVenteVuesModeles"
+    xmlns:mv="clr-namespace:Beat_Legend.Modeles"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
     
@@ -95,7 +96,7 @@
 
                 <CollectionView.ItemTemplate>
 
-                    <DataTemplate x:DataType="modeles:Carte">
+                    <DataTemplate x:DataType="mv:CarteVisuelle">
 
                         <Border Margin="5"
             Padding="8"

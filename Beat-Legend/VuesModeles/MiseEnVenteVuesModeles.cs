@@ -18,7 +18,7 @@ namespace Beat_Legend.VuesModeles
 
         public ObservableCollection<CarteVisuelle> MesCartes { get; } = new();
 
-        [ObservableProperty] private Carte? carteSelectionnee;
+        [ObservableProperty] private CarteVisuelle? carteSelectionnee;
         [ObservableProperty] private string prixSaisi = string.Empty;
         [ObservableProperty] private string message = string.Empty;
         [ObservableProperty] private bool estOccupe;
@@ -66,7 +66,7 @@ namespace Beat_Legend.VuesModeles
                 return;
             }
 
-            if (string.IsNullOrEmpty(CarteSelectionnee.PositionId))
+            if (string.IsNullOrEmpty(CarteSelectionnee.Carte.PositionId))
             {
                 Message = "Carte introuvable dans votre collection.";
                 return;
@@ -76,14 +76,14 @@ namespace Beat_Legend.VuesModeles
             Message = string.Empty;
             try
             {
-                var erreur = await serviceApi.MettreEnVenteAsync(CarteSelectionnee.PositionId, prix);
+                var erreur = await serviceApi.MettreEnVenteAsync(CarteSelectionnee.Carte.PositionId, prix);
                 if (erreur != null)
                 {
                     Message = erreur;
                     return;
                 }
 
-                var nom = CarteSelectionnee.Nom;
+                var nom = CarteSelectionnee.Carte.Nom;
 
                 // recharge la collection : la carte vendue n'est plus "owned"
                 await serviceApi.ChargerCollectionAsync();
@@ -133,7 +133,7 @@ namespace Beat_Legend.VuesModeles
             }
 
             // 3. La carte doit avoir un identifiant de position
-            if (string.IsNullOrEmpty(CarteSelectionnee.PositionId))
+            if (string.IsNullOrEmpty(CarteSelectionnee.Carte.PositionId))
             {
                 MessageCadeau = "Carte introuvable dans votre collection.";
                 return;
@@ -144,11 +144,11 @@ namespace Beat_Legend.VuesModeles
             try
             {
                 // On garde le nom et le destinataire avant de vider les champs
-                var nom = CarteSelectionnee.Nom;
+                var nom = CarteSelectionnee.Carte.Nom;
                 var destinataireNettoye = Destinataire.Trim();
 
                 // 4. Envoyer le cadeau (méthode à ajouter dans ServiceApi : OffrirCarteAsync)
-                var erreur = await serviceApi.OffrirCarteAsync(CarteSelectionnee.PositionId, destinataireNettoye);
+                var erreur = await serviceApi.OffrirCarteAsync(CarteSelectionnee.Carte.PositionId, destinataireNettoye);
                 if (erreur != null)
                 {
                     MessageCadeau = erreur;

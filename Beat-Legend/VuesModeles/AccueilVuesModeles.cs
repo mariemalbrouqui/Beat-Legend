@@ -72,7 +72,7 @@ namespace Beat_Legend.VuesModeles
                 {
                     NomCarte = cartePlusChere.Nom;
                     PrixCarte = cartePlusChere.Quote.Prix.ToString();
-                    ImageCarte = cartePlusChere.ImageUrl;
+                    ImageCarte = await ServiceImages.ObtenirAsync(cartePlusChere.ImageUrl);
                 }
             }
             catch (Exception ex)
