@@ -1,11 +1,12 @@
-﻿using Beat_Legend.Modeles;
-using Beat_Legend.Core.Modeles;
+﻿using Beat_Legend.Core.Modeles;
+using Beat_Legend.Modeles;
 using Beat_Legend.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
@@ -25,6 +26,8 @@ namespace Beat_Legend.VuesModeles
         public ObservableCollection<CarteVisuelle> CartesLegendaires { get; set; } = new();
         public ObservableCollection<CarteVisuelle> CartesEpic { get; set; } = new();
         public ObservableCollection<CarteVisuelle> CartesTriees { get; set; } = new();
+        private string? ordreId;
+
 
         [ObservableProperty]
         private string argentUtilisateur = string.Empty;
@@ -284,6 +287,67 @@ namespace Beat_Legend.VuesModeles
                 if (erreur == null) reservationId = null;
             }
             catch (Exception ex) { Message = ex.Message; }
+        }
+        [RelayCommand]
+        private async Task GererOrdreAsync(CarteVisuelle? element)
+        {
+            if (element == null) return;
+            var page = Shell.Current;
+            try
+            {
+                var action = await page.DisplayActionSheet("Ordre conditionnel", "Annuler", null,
+                    "Créer", "Voir", "Modifier", "Supprimer");
+
+                if (action == "Voir")
+                {
+                    var liste = await serviceApi.GetOrdresConditionnelsAsync();
+                    await page.DisplayAlert("Mes ordres", liste?.ToString() ?? "Aucun", "OK");
+                }
+                else if (action == "Créer")
+                {
+                    var type = await page.DisplayPromptAsync("Ordre", "Type d'ordre ?");
+                    if (string.IsNullOrWhiteSpace(type)) return;
+                    var seuil = await DemanderSeuilAsync();
+                    if (seuil == null) return;
+
+                    // votre exemplaire, utile pour un ordre de vente
+                    var copie = Profil.Actuel?.CollCartes
+                        .FirstOrDefault(c => c.Id == element.Carte.Id)?.PositionId;
+                    if (copie != null && !await page.DisplayAlert("Ordre", "Joindre mon exemplaire ?", "Oui", "Non"))
+                        copie = null;
+
+                    var r = await serviceApi.CreerOrdreConditionnelAsync(type, element.Carte.Id, copie, seuil.Value);
+                    if (r.Succes && r.Donnees is JsonElement json && json.TryGetProperty("id", out var id))
+                        ordreId = id.ToString();
+                    await page.DisplayAlert("Résultat", r.Erreur ?? r.Donnees?.ToString() ?? "Ordre créé", "OK");
+                }
+                else if (action is "Modifier" or "Supprimer")
+                {
+                    if (ordreId == null) { Message = "Créez d'abord un ordre."; return; }
+
+                    string? erreur;
+                    if (action == "Modifier")
+                    {
+                        var seuil = await DemanderSeuilAsync();
+                        if (seuil == null) return;
+                        erreur = await serviceApi.ModifierOrdreConditionnelAsync(ordreId, seuil, null);
+                    }
+                    else
+                    {
+                        erreur = await serviceApi.SupprimerOrdreConditionnelAsync(ordreId);
+                        if (erreur == null) ordreId = null;
+                    }
+                    Message = erreur ?? "Opération réussie.";
+                }
+            }
+            catch (Exception ex) { Message = ex.Message; }
+        }
+
+        private async Task<decimal?> DemanderSeuilAsync()
+        {
+            var texte = await Shell.Current.DisplayPromptAsync("Ordre", "Seuil de prix ?", keyboard: Keyboard.Numeric);
+            return decimal.TryParse(texte?.Replace(',', '.'), NumberStyles.Number,
+                CultureInfo.InvariantCulture, out var v) && v > 0 ? v : null;
         }
         #endregion
 
