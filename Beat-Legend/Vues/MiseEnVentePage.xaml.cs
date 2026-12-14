@@ -1,4 +1,3 @@
-
 using Beat_Legend.VuesModeles;
 
 namespace Beat_Legend.Vues;

@@ -27,6 +27,9 @@ namespace Beat_Legend.VuesModeles
 
         [ObservableProperty]
         private int nbNotifications;
+
+        [ObservableProperty] 
+        private string fraicheur = string.Empty;
         #endregion
 
         #region Constructeurs
@@ -49,6 +52,10 @@ namespace Beat_Legend.VuesModeles
             try
             {
                 var cartes = await ServiceApi.Instance.GetCartesAsync();
+                var date = ServiceApi.Instance!.DerniereMajCartesUtc;
+                if (date != null)
+                    Fraicheur = $"Cours de {date.Value.ToLocalTime():HH:mm}"
+                        + (ServiceApi.Instance.CartesPerimees ? " (périmés)" : "");
                 Carte cartePlusChere = null;
 
                 if (cartes == null)

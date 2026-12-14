@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using System.Text.Json;
 
 namespace Beat_Legend.VuesModeles
 {
@@ -14,6 +15,7 @@ namespace Beat_Legend.VuesModeles
     {
         #region Attributs
         private readonly ServiceApi serviceApi = ServiceApi.Instance;
+        private string? reservationId;
         private ObservableCollection<Carte> cartesEnVente = new();
 
         public ObservableCollection<CarteVisuelle> CartesCommunes { get; set; } = new();
@@ -248,6 +250,40 @@ namespace Beat_Legend.VuesModeles
         public void TrierParPrixDecroissant()
         {
             Retrier(CartesEnVente.OrderByDescending(c => c.Quote?.Prix ?? 0));
+        }
+
+        [RelayCommand]
+        private async Task ReserverAsync(CarteVisuelle? element)
+        {
+            if (element == null || EstOccupe) return;
+            EstOccupe = true;
+            try
+            {
+                var offres = await serviceApi.GetOffresAsync(element.Carte.Id);
+                if (offres.Count == 0) { Message = "Aucune offre disponible."; return; }
+
+                var resultat = await serviceApi.ReserverOffreAsync(offres[0].Id); // la moins chère
+                if (!resultat.Succes) { Message = resultat.Erreur!; return; }
+
+                if (resultat.Donnees is JsonElement json && json.TryGetProperty("id", out var id))
+                    reservationId = id.ToString();
+                Message = $"{element.Carte.Nom} réservée 5 minutes.";
+            }
+            catch (Exception ex) { Message = ex.Message; }
+            finally { EstOccupe = false; }
+        }
+
+        [RelayCommand]
+        private async Task AnnulerReservationAsync()
+        {
+            if (reservationId == null) { Message = "Aucune réservation à annuler."; return; }
+            try
+            {
+                var erreur = await serviceApi.AnnulerReservationAsync(reservationId);
+                Message = erreur ?? "Réservation annulée.";
+                if (erreur == null) reservationId = null;
+            }
+            catch (Exception ex) { Message = ex.Message; }
         }
         #endregion
 

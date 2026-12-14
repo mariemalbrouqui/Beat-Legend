@@ -185,7 +185,7 @@
 
                                 <!-- PRIX -->
                                 <Grid Grid.Row="3"
-                                      ColumnDefinitions="*,Auto">
+                                      ColumnDefinitions="*,Auto, Auto">
 
                                     <Label Grid.Column="0"
                                            Text="{Binding Quote.Prix, StringFormat='{0:F2}'}"
@@ -194,7 +194,11 @@
                                            TextColor="Black"
                                            VerticalOptions="Center"/>
 
-                                    <Button Grid.Column="1"
+                                    <Button Grid.Column="1" Text="Réserver" FontSize="9" Padding="5,2"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ReserverCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Button Grid.Column="2"
                                             Text="Acheter"
                                             FontSize="9"
                                             Padding="5,2"
@@ -212,7 +216,10 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Label Grid.Row="3" Text="{Binding Message}" TextColor="Gray" HorizontalOptions="Center"/>
+            <VerticalStackLayout Grid.Row="3">
+                <Button Text="Annuler ma réservation" Command="{Binding AnnulerReservationCommand}"/>
+                <Label Text="{Binding Message}" TextColor="Gray" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
 
         </Grid>
 

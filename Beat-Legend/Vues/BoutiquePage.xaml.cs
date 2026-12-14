@@ -1,5 +1,6 @@
 using Beat_Legend.VuesModeles;
 using Beat_Legend.Core.Services;
+using Beat_Legend.Services;
 
 namespace Beat_Legend.Vues;
 
@@ -43,6 +44,7 @@ public partial class BoutiquePage : ContentPage
 
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
+        await ServiceApi.Instance!.SeDeconnecterAsync();
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
     private async void MesAnnonces_Clicked(object sender, EventArgs e)
