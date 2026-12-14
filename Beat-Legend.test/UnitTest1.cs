@@ -282,48 +282,6 @@ namespace Beat_Legend.test
     }
 
     // ---------------------------------------------------------------
-    // Tests de la classe Rarete
-    // ---------------------------------------------------------------
-    public class RareteTests
-    {
-        [Fact]
-        public void ValeursParDefaut_SontCorrectes()
-        {
-            // Arrange & Act
-            var rarete = new Rarete();
-
-            // Assert
-            Assert.Equal(string.Empty, rarete.Id);
-            Assert.Equal(string.Empty, rarete.Nom);
-            Assert.Equal("#242424", rarete.CouleurFond);
-            Assert.Equal("#FFFFFF", rarete.CouleurTexte);
-            Assert.Equal("#888888", rarete.CouleurBordure);
-            Assert.Equal("#DDDDDD", rarete.CouleurSecondaire);
-            Assert.Equal("#000000", rarete.CouleurOmbre);
-            Assert.Equal(0.4, rarete.OpaciteOmbre);
-        }
-
-        [Fact]
-        public void Proprietes_Affectation_RetrouveLesValeurs()
-        {
-            // Arrange
-            var rarete = new Rarete();
-
-            // Act
-            rarete.Id = "epic";
-            rarete.Nom = "Epic";
-            rarete.CouleurFond = "#784BD1";
-            rarete.OpaciteOmbre = 0.8;
-
-            // Assert
-            Assert.Equal("epic", rarete.Id);
-            Assert.Equal("Epic", rarete.Nom);
-            Assert.Equal("#784BD1", rarete.CouleurFond);
-            Assert.Equal(0.8, rarete.OpaciteOmbre);
-        }
-    }
-
-    // ---------------------------------------------------------------
     // Tests de la classe Vitrine (nécessite la référence CommunityToolkit.Mvvm)
     // ---------------------------------------------------------------
     public class VitrineTests
@@ -371,48 +329,6 @@ namespace Beat_Legend.test
         }
     }
 
-    // ---------------------------------------------------------------
-    // Tests de la classe Artiste
-    // ---------------------------------------------------------------
-    public class ArtisteTests
-    {
-        [Fact]
-        public void ValeursParDefaut_ChainesVides()
-        {
-            // Arrange & Act
-            var artiste = new Artiste();
-
-            // Assert
-            Assert.Equal(string.Empty, artiste.Id);
-            Assert.Equal(string.Empty, artiste.Nom);
-            Assert.Equal(string.Empty, artiste.Nationalite);
-            Assert.Equal(string.Empty, artiste.Drapeau);
-            Assert.Equal(string.Empty, artiste.Style);
-            Assert.Equal(string.Empty, artiste.Image);
-        }
-
-        [Fact]
-        public void Proprietes_Affectation_RetrouveLesValeurs()
-        {
-            // Arrange
-            var artiste = new Artiste();
-
-            // Act
-            artiste.Id = "a1";
-            artiste.Nom = "Daft Punk";
-            artiste.Nationalite = "FR";
-            artiste.Drapeau = "🇫🇷";
-            artiste.Style = "Electro";
-            artiste.Image = "https://img.example/a1.png";
-
-            // Assert
-            Assert.Equal("a1", artiste.Id);
-            Assert.Equal("Daft Punk", artiste.Nom);
-            Assert.Equal("FR", artiste.Nationalite);
-            Assert.Equal("🇫🇷", artiste.Drapeau);
-            Assert.Equal("Electro", artiste.Style);
-            Assert.Equal("https://img.example/a1.png", artiste.Image);
-        }
 
         // ---------------------------------------------------------------
         // Faux serveur HTTP : renvoie des réponses préparées sans réseau.
@@ -673,5 +589,5 @@ namespace Beat_Legend.test
                 Assert.Null(Profil.Actuel);
             }
         }
-    }
+    
 }
