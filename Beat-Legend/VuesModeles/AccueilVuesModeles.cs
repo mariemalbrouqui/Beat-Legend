@@ -104,7 +104,7 @@ namespace Beat_Legend.VuesModeles
                 }
             }
 
-        private void ActualiserArgent()
+        public void ActualiserArgent()
         {
             ArgentUtilisateur = Profil.Actuel?.Argent.ToString() ?? "0";
         }

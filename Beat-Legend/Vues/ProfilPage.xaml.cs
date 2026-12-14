@@ -1,3 +1,4 @@
+using Beat_Legend.Services;
 using Beat_Legend.VuesModeles;
 
 namespace Beat_Legend.Vues;
@@ -41,6 +42,7 @@ public partial class ProfilPage : ContentPage
     }
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
+        await ServiceApi.Instance!.SeDeconnecterAsync();
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 

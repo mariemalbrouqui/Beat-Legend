@@ -71,7 +71,6 @@ namespace Beat_Legend.Core.Modeles
         {
             Actuel = null;
         }
-
         #endregion
     }
 }

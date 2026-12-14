@@ -12,7 +12,7 @@ namespace Beat_Legend.Services
         public const int NbSlots = 6;
 
         // une vitrine par compte, sur cet appareil
-        private static string Cle => $"vitrine_{Profil.Actuel?.Nom}";
+        private static string Cle => $"vitrine_{Profil.Actuel?.Id}";   // ← avant : .Nom
 
         public static string?[] Charger()
         {

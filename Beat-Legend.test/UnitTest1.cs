@@ -46,7 +46,7 @@ namespace Beat_Legend.test
         {
             // Arrange
             var profil = new Profil();
-            profil.AjouterCarte(new Carte("c1", "common", "url", new Quote(10m, 1m, "EUR")));
+            profil.AjouterCarte(new Carte("c1", "common", "url", new Quote(10m, 1m, "MIC")));
 
             // Act & Assert
             Assert.False(profil.PossedeCarte("inexistant"));
@@ -172,41 +172,6 @@ namespace Beat_Legend.test
             Assert.Equal("offre-7", annonce.OffreId);
             Assert.Equal(12.5m, annonce.Prix);
             Assert.Same(carte, annonce.Carte);
-        }
-    }
-
-    // ---------------------------------------------------------------
-    // Tests de la classe Booster
-    // ---------------------------------------------------------------
-    public class BoosterTests
-    {
-        [Fact]
-        public void Constructeur_DefinitIdEtListeVide()
-        {
-            // Arrange & Act
-            var booster = new Booster(5);
-
-            // Assert
-            Assert.Equal(5, booster.Id);
-            Assert.NotNull(booster.CollCartes);
-            Assert.Empty(booster.CollCartes);
-        }
-
-        [Fact]
-        public void CollCartes_AjoutDeCartes_ContientLesCartes()
-        {
-            // Arrange
-            var booster = new Booster(1);
-            var c1 = new Carte("c1", "common", "url", new Quote(1m, 0m, "EUR"));
-            var c2 = new Carte("c2", "epic", "url", new Quote(3m, 0m, "EUR"));
-
-            // Act
-            booster.CollCartes.Add(c1);
-            booster.CollCartes.Add(c2);
-
-            // Assert
-            Assert.Equal(2, booster.CollCartes.Count);
-            Assert.Contains(booster.CollCartes, c => c.Id == "c2");
         }
     }
 

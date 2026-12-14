@@ -59,6 +59,7 @@ public sealed class ServiceApi : IServiceApi
 
     private readonly IStockageJetons _stockage;
     private readonly IServiceNotificationsApi? _notification;
+    private readonly SemaphoreSlim _verrou = new(1, 1);
 
     // Objet qui envoie les requêtes HTTP à l'API.
     private readonly HttpClient _http = new()
@@ -193,6 +194,8 @@ public sealed class ServiceApi : IServiceApi
         {
             _notification?.ArreterNotificationsAsync();
         }
+        _username = "";
+        Profil.Vider();
     }
 
     // Enregistre les jetons reçus. Renvoie false s'il n'y a pas de jeton d'accès.
@@ -220,26 +223,53 @@ public sealed class ServiceApi : IServiceApi
     // Si l'API répond 401 -> un seul renouvellement -> on renvoie la requête
     // -> si ça échoue encore : déconnexion + exception.
     private async Task<HttpResponseMessage> EnvoyerAvecRenouvellementAsync(
-        Func<Task<HttpResponseMessage>> envoyer)
+    Func<Task<HttpResponseMessage>> envoyer)
     {
-        // 1. Premier essai
+        // Sauvegarde le jeton actuellement utilisé avant l'envoi de la requête
+        var jetonAvant = _http.DefaultRequestHeaders.Authorization?.Parameter;
+
+        // Exécute la requête HTTP passée en paramètre
         var response = await envoyer();
 
-        // 2. Si ce n'est pas un 401, tout va bien
+        // Si la réponse n'est pas "401 Unauthorized",
+        // le jeton est valide et on retourne directement la réponse
         if (response.StatusCode != HttpStatusCode.Unauthorized)
             return response;
 
-        // 3. Une seule tentative de renouvellement
-        if (await RefreshAsync())
-            response = await envoyer();
+        bool ok;
 
-        // 4. Toujours 401 : la session est vraiment expirée
-        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        // Empêche plusieurs requêtes de renouveler le jeton en même temps
+        await _verrou.WaitAsync();
+        try
         {
-            await ServiceApi.Instance.SeDeconnecterAsync();
-            throw new UnauthorizedAccessException("Session expirée.");
+            // Vérifie si une autre requête a déjà renouvelé le jeton
+            // Si le jeton a changé, inutile de refaire un RefreshAsync()
+            // Sinon, tente de renouveler le jeton
+            ok = _http.DefaultRequestHeaders.Authorization?.Parameter != jetonAvant
+                 || await RefreshAsync();
+        }
+        finally
+        {
+            // Libère le verrou pour permettre aux autres requêtes de continuer
+            _verrou.Release();
         }
 
+        // Si le renouvellement a réussi,
+        // on réessaie la requête avec le nouveau jeton
+        if (ok)
+            response = await envoyer();
+
+        // Si même après le renouvellement la réponse est toujours 401,
+        // l'utilisateur doit être déconnecté
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            await SeDeconnecterAsync();
+
+            throw new UnauthorizedAccessException(
+                "Session expirée.");
+        }
+
+        // Retourne la réponse finale
         return response;
     }
 
@@ -453,11 +483,11 @@ public sealed class ServiceApi : IServiceApi
     {
         // Même joueur + même offre = même clé tant que le résultat est incertain
         var nom = $"achat_{_username}_{offerId}";
-        var cle = _stockage.LireAsync(nom).Result;
-        if (cle == "")
+        var cle = await _stockage.LireAsync(nom);
+        if (string.IsNullOrEmpty(cle))
         {
             cle = Guid.NewGuid().ToString();
-            _stockage.SauverAsync(nom, cle).Wait();
+            await _stockage.SauverAsync(nom, cle);
         }
 
         try
@@ -479,14 +509,14 @@ public sealed class ServiceApi : IServiceApi
             if (!response.IsSuccessStatusCode)
             {
                 bool incertain = code >= 500 || code is 408 or 409 or 425 or 429;
-                if (!incertain) _stockage.SupprimerAsync(nom).Wait();
+                if (!incertain) await _stockage.SupprimerAsync(nom);
                 return string.IsNullOrWhiteSpace(corps) ? $"Achat impossible ({code})." : corps;
             }
 
             if (!RecuValide(corps))
                 return "Achat non confirmé. Vérifiez votre collection ou réessayez.";
 
-            _stockage.SupprimerAsync(nom).Wait();
+            await _stockage.SupprimerAsync(nom);
             return null;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)

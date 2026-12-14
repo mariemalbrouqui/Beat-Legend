@@ -50,6 +50,7 @@ public partial class AccueilPage : ContentPage
 
     private async void Deconnexion_Clicked(object sender, EventArgs e)
     {
+        await ServiceApi.Instance!.SeDeconnecterAsync();
         await Shell.Current.GoToAsync("//ConnexionPage");
     }
 
@@ -86,6 +87,12 @@ public partial class AccueilPage : ContentPage
     private async void Parametre_Clicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new ParametresPage());
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is AccueilVuesModeles vm) vm.ActualiserArgent();
     }
 }
 

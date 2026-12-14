@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj": {}
+    "C:\\Users\\mmalb\\source\\repos\\Beat_Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj": {
+    "C:\\Users\\mmalb\\source\\repos\\Beat_Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj",
+        "projectUniqueName": "C:\\Users\\mmalb\\source\\repos\\Beat_Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj",
         "projectName": "Beat-Legend.Core",
-        "projectPath": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj",
-        "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Utilisateur\\Documents\\Beat-Legend\\Beat-Legend.Core\\obj\\",
+        "projectPath": "C:\\Users\\mmalb\\source\\repos\\Beat_Legend\\Beat-Legend.Core\\Beat-Legend.Core.csproj",
+        "packagesPath": "C:\\Users\\mmalb\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\mmalb\\source\\repos\\Beat_Legend\\Beat-Legend.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\mmalb\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
